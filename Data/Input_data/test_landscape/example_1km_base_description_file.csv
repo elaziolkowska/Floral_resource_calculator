@@ -1,0 +1,17 @@
+﻿Value;Hab;LE_name;RGB
+5;-1;Building;255-000-000
+8;-1;Urban;156-156-156
+9;-1;Urban;156-156-156
+13;RVMEDIUM_PL;Roadside Verge;215-176-158
+33;FALLOWS1_2YRS_PL;Fallows abandoned for 1-2 years;235-227-255
+35;-1;Pasture;211-255-190
+41;WOODLOTS_PL;Copse;038-115-000
+60;CON_G4;Mixed Forest;128-255-000
+90;-1;Freshwater;128-242-230
+110;CON_E3;Natural Wet and Seasonally Wet Grassland;230-230-077
+122;-1;Small Road;000-000-000
+123;-1;Track;000-000-000
+160;FM6_10HA_PL;Field Boundary;230-230-077
+207;-1;Stream;128-242-230
+213;-1;Individual Tree;038-115-000
+1;-1;Arable Land;255-255-168

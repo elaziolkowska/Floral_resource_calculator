@@ -1,0 +1,7 @@
+services:
+  frc-tool:
+    build: .
+    ports:
+      - "8866:8866"
+    volumes:
+      - ./Data/Output_data:/app/Data/Output_data

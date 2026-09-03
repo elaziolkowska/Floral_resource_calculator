@@ -1,0 +1,53 @@
+Plant;PlantNo;AverageCover
+Acer campestre;3;1.9
+Acer pseudoplatanus;6;2.2
+Alnus glutinosa;25;6.5
+Anemone nemorosa;37;2
+Betula pendula;65;2.4
+Betula pubescens;66;3
+Calluna vulgaris;76;0.8
+Carpinus betulus;1026;5.3
+Castanea sativa;91;4.9
+Cornus sanguinea;128;2
+Corylus avellana;132;7.1
+Crataegus monogyna;140;4.2
+Euonymus europaeus;2228;0.7
+Fagus sylvatica;188;10.3
+Ficaria verna;191;1.5
+Filipendula ulmaria;194;0.7
+Frangula alnus;1061;1.1
+Fraxinus excelsior;4108;8.4
+Galium aparine;202;1.3
+Geranium robertianum;217;1
+Geum urbanum;220;0.9
+Glechoma hederacea;223;1.2
+Hedera helix;224;13.5
+Hyacinthoides non-scripta;236;1.8
+Ilex aquifolium;243;2.1
+Lamium galeobdolon;1083;1.2
+Ligustrum vulgare;275;2.5
+Lonicera periclymenum;283;4.3
+Mercurialis perennis;1097;1.8
+Prunus avium;425;0.7
+Prunus spinosa;432;2.3
+Pteridium aquilinum;1112;5.8
+Quercus petraea;1115;9.1
+Quercus pubescens;1116;4.6
+Quercus robur;495;18.7
+Robinia pseudoacacia;516;1.8
+Rosa arvensis;2553;0.7
+Rosa canina;518;0.7
+Rubia peregrina;1124;1.2
+Rubus fruticosus;526;10.9
+Rubus ulmifolius;1126;1.5
+Ruscus aculeatus;1130;1.6
+Salix cinerea subsp. cinerea;537;1
+Sambucus nigra;557;1.3
+Sorbus aucuparia;610;0.9
+Sorbus torminalis;611;1.2
+Stellaria holostea;618;0.7
+Teucrium scorodonia;641;0.7
+Ulmus minor;2689;0.8
+Vaccinium myrtillus;685;1.6
+
+

@@ -1,0 +1,32 @@
+Plant;PlantNo;AverageCover
+Calluna vulgaris;76;0.9
+Cirsium arvense;110;0.7
+Clematis vitalba;120;1.3
+Cornus sanguinea;128;2.8
+Corylus avellana;132;10
+Crataegus monogyna;140;11.2
+Cytisus scoparius;151;3.3
+Dactylis glomerata;152;1.4
+Fraxinus excelsior;4108;0.8
+Galium aparine;202;1.8
+Geranium robertianum;217;0.8
+Glechoma hederacea;223;1.5
+Hedera helix;224;7.8
+Heracleum sphondylium;230;0.6
+Ligustrum vulgare;275;2.6
+Lonicera periclymenum;283;1.5
+Prunus spinosa;432;9.4
+Pteridium aquilinum;1112;2.4
+Quercus robur;495;1.7
+Ranunculus repens;500;1
+Rosa canina;518;1.7
+Rubus caesius;1125;3.7
+Rubus fruticosus;526;17.4
+Rubus ulmifolius;1126;2.7
+Salix caprea;535;10.9
+Sambucus nigra;557;3
+Teucrium scorodonia;641;0.7
+Ulex europaeus;679;1.2
+
+
+

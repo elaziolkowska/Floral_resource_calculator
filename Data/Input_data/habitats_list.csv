@@ -1,0 +1,62 @@
+Habitat_code;Habitat_name;GoogleDrive_ID;RGB
+ATL_D1;Atlantic raised and blanket bogs;1BunRZ7dsag02OxrYzLc1x2igpKyfLJfh;101-081-089
+ATL_D2;Atlantic valley mires, poor fens and transition mires;1aAoHucCUyVzyrZxMlVETQHgCm8EHJK3U;109-089-102
+ATL_D4;Atlantic base-rich fens and calcareous spring mires;1zXuPWBQMi7exFW0egZ7tgF6o3UWAckAz;143-115-143
+ATL_E1;Atlantic dry grasslands;1Qh_yWx7SasygkapFmd_djcwdPz2E1MHE;247-239-191
+ATL_E2;Atlantic mesic grasslands;1OfbLu-TePEx2F92WGpIG1jG3oguWBc7l;242-224-166
+ATL_E3;Atlantic seasonally wet and wet grasslands;1l9NmEohLHVrtDOkG5BvxGDloNTdSOHDr;232-216-129
+ATL_E4;Atlantic alpine and subalpine grasslands;1ImjyclQbzwLF3aRedEFxDDBmaAMiRABh;208-199-128
+ATL_F1;Atlantic tundra;10srTFJsLI-41Opl22wtJSLTtXLsHVVV6;123-080-042
+ATL_F2;Atlantic arctic, alpine and subalpine scrub;1-mya2fb_6UQfF2T8kT18CETL53Ey3c_u;135-091-059
+ATL_F3;Atlantic temperate and mediterranean-montane scrub;1IFVxGG5a5EETOgeHPGRyyaK5wH1tXhOE;167-094-062
+ATL_F4;Atlantic temperate shrub heathland;1HeW0jTFelVKmtLsHI40d_ucOF3N1mlav;194-096-058
+ATL_F9;Atlantic riverine and fen scrubs;1EsL8RgxWAKK0Sh2IKdk9OdH2ObenmxiY;255-214-079
+ATL_G1;Atlantic broadleaved deciduous woodland;1VeRohU0dWGpn-xZd7XPJ6F9JUT6AxNnA;191-215-048
+ATL_G2;Atlantic broadleaved evergreen woodland;1mQugnXSGVGdA-OIx3pDw33kKamOKWNW9;136-174-059
+ATL_G3;Atlantic coniferous woodland;1Flp8TLCXK2eetV6Y4oPJ_9C3OBUiWg7S;069-102-056
+ATL_G4;Atlantic mixed deciduous and coniferous woodland;1nCXo637CIQ4YMe8jLkhXu2bLzbJ4Pq2z;081-138-059
+BOR_D1;Boreal raised and blanket bogs;1qaHrjIj-uxvrirrDS7FpKmMJ2A5TfVsL;101-081-089
+BOR_D2;Boreal valley mires, poor fens and transition mires;1gS88rDeZVLf24iUIDixmekXdoeuZSiFw;109-089-102
+BOR_D3;Boreal aapa, palsa and polygon mires;1g5liNhNduksF6RDrVNxnqXgERSQPd6Vk;141-124-135
+BOR_D4;Boreal base-rich fens and calcareous spring mires;1T9fDd-sJzR_hqPXB0yXve0Dle4Ce4-2E;143-115-143
+BOR_D5;Boreal sedge and reedbeds, normally without free-standing water;1fsx6xTPhw2rasUMXVm0hBGV8lfVu4GQ-;156-141-195
+BOR_E1;Boreal dry grasslands;1gsFakhN1uC6uqzPruh-sK3BkLfc9BLe-;247-239-191
+BOR_E2;Boreal mesic grasslands;1Pd8BBjdKHEwJTEjW3c2WVUKnUGSrJ8ki;242-224-166
+BOR_E3;Boreal seasonally wet and wet grasslands;1MOw3k8L-g-mlrMYZJy4HvWpn0Kvi-zg1;232-216-129
+BOR_F4;Boreal temperate shrub heathland;1U5QcSkIBuA1bFh5P1nF3G-LzuIYr7nA6;194-096-058
+BOR_F9;Boreal riverine and fen scrubs;1R4PM0d70e2vRlK3DmUiG-AK0ixsLGTZo;255-214-079
+BOR_G1;Boreal broadleaved deciduous woodland;1Df7pKEhEGWiByzvVOZMSfm2HkH7cbRmy;191-215-048
+BOR_G3;Borealc coniferous woodland;1WcfyRHEMtEF2-bITtOHp_2kQZVMVWX7r;069-102-056
+BOR_G4;Boreal mixed deciduous and coniferous woodland;1B20Jtl0Ry67rMhW_yia-uTRjIqCr0V9p;081-138-059
+CON_D1;Continental raised and blanket bogs;1f7bR0diWtNX_yzDXQUaw9Jmgeph9Q0zx;101-081-089
+CON_D2;Continental valley mires, poor fens and transition mires;1PZQqKqBk6Ftr5tAnyMVC7XHari_O_Uye;109-089-102
+CON_D4;Continental base-rich fens and calcareous spring mires;1TQj2zRLU1k0dllRjRjJa9QrezEKXeKnX;143-115-143
+CON_D5;Continental sedge and reedbeds, normally without free-standing water;1WM-6d_EIGZLuQChE1H5W-TkRZAhryjVQ;156-141-195
+CON_E1;Continental dry grasslands;12XMms1hAfuuuHbCnG8eszs_w4GFJKs7r;247-239-191
+CON_E2;Continental mesic grasslands;1YG9FXcfGgkDOmNeSDcSBymjufb_-qHpO;242-224-166
+CON_E3;Continental seasonally wet and wet grasslands;1E1a23BW8b4bX2mJqXqGcTgBikx0j0bW0;232-216-129
+CON_E4;Continental alpine and subalpine grasslands;1ZoU14bNcNfnZGnlkkx3yt5DOpXM528Pk;208-199-128
+CON_F2;Continental arctic, alpine and subalpine scrub;1M50878rIXBo_ezP7s4LMStCmLt1gTk7l;135-091-059
+CON_F3;Continental temperate and mediterranean-montane scrub;1MF4z8t65Ja5Gam6ElSi5nPL-5Nx25qFJ;167-094-062
+CON_F4;Continental temperate shrub heathland;1Sspzcze2ZiTYYHWpfhlKaepAy35SBPrp;194-096-058
+CON_F9;Continental riverine and fen scrubs;1TFVT8J1ZdtZRHp3MTKkaR0uWrb7bKvAY;255-214-079
+CON_G1;Continental broadleaved deciduous woodland;1gEuDfQLzlPAfrBpqtcfV2qbW7wTiOFff;191-215-048
+CON_G2;Continental broadleaved evergreen woodland;18LdO8GVJxCUI-15zdQAjbnSEqtFpuO9M;136-174-059
+CON_G3;Continental coniferous woodland;19Yi9-m-tt6dfcXuDp7zvtKXHqrwGN6AZ;069-102-056
+CON_G4;Continental mixed deciduous and coniferous woodland;1Aij3V51TNcalnBisQvpctAGkcmBAW011;081-138-059
+RELOW_PL;Railway embankments along railways with low traffic volume (ca. 5 trains per day);1pIi_aIi3qDPuxMxSLZ5OiM7EtbTiP5tm;215-216-219
+REMEDIUM_PL;Railway embankments along railways with medium traffic volume (ca. 20 trains per day);1tcUiy_DLk8l70EvnXxdxXkegyELuqdw8;177-179-181
+REHIGH_PL;Railway embankments along railways with high traffic volume (ca. 50 trains per day);1gTN-wTxCf32tnf38n7cj9hhJiIhLf6uc;130-131-133
+RVLOW_PL;Road verges along roads with low traffic volume (ca. 30 vehicles per hour);1G4zdhLdIuDh4eeWyykTlCwABzPkPQfDI;242-218-196
+RVMEDIUM_PL;Road verges along roads with medium traffic volume (ca. 150 vehicles per hour);1Dd2x49widwgrVkHvskXlkfvxaMiClJtW;242-199-162
+RVMEDIUM_HIGH_PL;Road verges along roads with medium-high traffic volume (ca. 350 vehicles per hour);12eswideJXFbyhMtLOZ51WjNfNzQWsDwD;245-181-125
+RVHIGH_PL;Road verges along roads with high traffic volume (ca. 500 vehicles per hour);1heSsAUmw6CAFh-EOa2X1fbdctAfTSMvF;247-160-084
+WOODLOTS_PL;Woodlots;1r8Ro6PFl1zd1xGjnqAOCr8450OnVUau-;097-163-117
+TREEROWS_PL;Tree rows;1slVR4uFm2y2lwvtTlVfJJDTWaSbXBwJ0;076-137-123
+FM0_5HA_PL;Field margins along fields of 0-5 ha;1dFg3qxR8N14OZJUgSzlGGI_PCOFcVdIA;234-222-123
+FM6_10HA_PL;Field margins along fields of 6-10 ha;19-BL_aTYBljEsw0wT5XhjHmzfY7hitH6;197-186-085
+FM11_15HA_PL;Field margins along fields of 11-15 ha;1AqDmGxkeA2zCK0BCwhv0g2L5n-ht_9D8;174-162-056
+FALLOWS1_2YRS_PL;Fallows abandoned for 1-2 years;12vUcI6zs_XVf4D5kihDSuUAbiaCShSK3;242-199-142
+FALLOWS3_5YRS_PL;Fallows abandoned for 3-5 years;1JjHfucGg-h42ovhNekdq4a_rE6lOD6nK;214-167-105
+FALLOWS6_10YRS_PL;Fallows abandoned for 6-10 years;1MrOjPt2iMO44YZ4Hoyk_NrhUkyxN7fJo;171-130-077
+FALLOWS11_15YRS_PL;Fallows abandoned for 11-15 years;1_n1BiyOxIOhuIOg6Q_dL1tsAA63khBLE;135-098-050

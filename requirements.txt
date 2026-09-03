@@ -1,0 +1,15 @@
+voila
+ipykernel
+ipywidgets
+ipyleaflet
+numpy
+pandas
+matplotlib
+plotly
+netCDF4
+xarray
+rasterio
+tqdm
+scipy
+pillow
+requests

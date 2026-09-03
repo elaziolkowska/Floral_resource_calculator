@@ -1,0 +1,26 @@
+name: FRC_environment
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # python=3.11: matches the Dockerfile (python:3.11-slim). numpy>=2.3,
+  # matplotlib>=3.11, and pandas 3.x (all pinned below to match
+  # requirements-lock.txt exactly) don't ship Python 3.10 wheels at all,
+  # so this interpreter version is what makes an identical pin set
+  # possible on both install paths (conda and Docker).
+  - python=3.11
+  - voila
+  - ipykernel
+  - ipywidgets
+  - ipyleaflet
+  - numpy=2.4.6       # pinned to match requirements-lock.txt
+  - pandas=3.0.5       # pinned to match requirements-lock.txt
+  - matplotlib=3.11.1  # pinned to match requirements-lock.txt
+  - plotly
+  - netcdf4
+  - xarray
+  - rasterio=1.4.4
+  - tqdm
+  - scipy=1.15.2
+  - pillow
+  - requests

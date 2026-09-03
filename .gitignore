@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Data/Output_data/*
+!Data/Output_data/.gitkeep

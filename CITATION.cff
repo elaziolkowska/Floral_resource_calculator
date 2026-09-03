@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Floral Resource Calculator (FRC Tool)"
+abstract: >-
+  A Python-based tool for calculating daily nectar, sugar, and pollen
+  production at the species, habitat, and landscape levels, delivered
+  as an interactive web application powered by Voila. Flowering
+  phenology is modelled using a two-stage Growing Degree Day (GDD)
+  approach driven by automatically fetched ERA5-Land temperature data
+  (via Open-Meteo), site-specific temperature records, or observed
+  phenological dates.
+authors:
+  - family-names: "Ziółkowska"
+    given-names: "Elżbieta"
+    affiliation: "Institute of Geography and Spatial Management, Jagiellonian University"
+    email: "e.ziolkowska@uj.edu.pl"
+# TODO before publishing: add any co-authors who contributed to the tool
+# itself (as opposed to the underlying production/phenology datasets,
+# which are covered separately in LICENSE and README.md's References).
+version: 1.0.0
+# TODO: set this to the actual date you tag/publish the release.
+date-released: "2026-09-03"
+license: MIT
+repository-code: "https://github.com/elaziolkowska/Floral_resource_calculator"
+keywords:
+  - pollinators
+  - floral resources
+  - phenology
+  - growing degree days
+  - landscape ecology
+  - nectar
+  - pollen
+  - agri-environment
+# TODO: once you have full bibliographic details for Jachuła et al.
+# 2021 (the source of Equation 1 and the field-observation data - see
+# README.md's References section), add it here as a `references:`
+# entry with type, title, journal, volume, and DOI, so citing tools
+# pick it up as related work. Left out for now rather than filled in
+# with incomplete/guessed details.

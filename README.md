@@ -488,16 +488,6 @@ The databases are versioned and will be updated as new data become available; pl
 
 ---
 
-## 📖 How to Cite
-
-If you use this tool, please cite:
-
-> Ziółkowska, E. (2026). *Floral Resource Calculator (FRC) Tool* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.22643445
-
-[![DOI](https://zenodo.org/badge/1013040044.svg)](https://doi.org/10.5281/zenodo.22643445)
-
----
-
 ## 📄 License
 
 This tool is released under the [MIT License](LICENSE) – see the `LICENSE` file for the full text.

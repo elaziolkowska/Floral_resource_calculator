@@ -481,7 +481,7 @@ detailed walkthrough under *If you get a rasterio "DLL load failed" error* below
 
 Please cite both the tool and the accompanying manuscript:
 
-- Ziółkowska, E. (2026). *Floral Resource Calculator (FRC Tool)*, version 1.1.0. Zenodo. [https://doi.org/10.5281/zenodo.22643445](https://doi.org/10.5281/zenodo.22643445). Citation metadata are in [`CITATION.cff`](CITATION.cff).
+- Ziółkowska, E. (2026). *Floral Resource Calculator (FRC Tool)*, version 1.1.0. Zenodo. [https://doi.org/10.5281/zenodo.25330603](https://doi.org/10.5281/zenodo.25330603). Citation metadata are in [`CITATION.cff`](CITATION.cff).
 - Ziółkowska, E., Jachuła, J., Filipiak, Z., Walczyńska, A., Sowa, G., Mikołajczyk, Ł. & Filipiak, M. (2026). From plants to landscapes: a daily-resolution framework for modelling floral resource dynamics under land-use and climate change. Manuscript.
 
 The databases are versioned and will be updated as new data become available; please state the version you used.

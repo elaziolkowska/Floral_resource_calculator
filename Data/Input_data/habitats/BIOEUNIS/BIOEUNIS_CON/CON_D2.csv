@@ -1,11 +1,10 @@
 Plant;PlantNo;AverageCover
-Comarum palustre;2151;3
-Erica tetralix;177;1
-Galium palustre;205;1
-Lysimachia vulgaris;1095;1
-Menyanthes trifoliata;2423;4
-Potentilla erecta;417;1
-Vaccinium oxycoccos;686;4
-Valeriana dioica;1163;1
-Viola palustris;702;2
-
+Comarum palustre;666;3
+Erica tetralix;905;1
+Galium palustre;807;1
+Lysimachia vulgaris;689;1
+Menyanthes trifoliata;173;4
+Potentilla erecta;857;1
+Vaccinium oxycoccos;323;4
+Valeriana dioica;;1
+Viola palustris;815;2

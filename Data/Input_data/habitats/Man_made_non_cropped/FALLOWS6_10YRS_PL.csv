@@ -1,9 +1,6 @@
 Plant;PlantNo;AverageCover
-Cirsium arvense;110;4.2
-Hypericum perforatum;1081;3.1
-Solidago canadensis;604;23.5
-Solidago gigantea;605;9
-Tanacetum vulgare;3004;13.2
-
-
-
+Cirsium arvense;619;4.2
+Hypericum perforatum;131;3.1
+Solidago canadensis;551;23.5
+Solidago gigantea = Solidago serotina;552;9
+Tanacetum vulgare;647;13.2

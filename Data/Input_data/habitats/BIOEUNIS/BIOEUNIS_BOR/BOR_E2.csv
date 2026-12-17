@@ -1,34 +1,30 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;3.8
-Agrostis capillaris;1000;7.3
-Anthriscus sylvestris;41;1.4
-Avenula pubescens;4095;2.2
-Briza media;4076;2.2
-Centaurea jacea;94;1.7
-Cerastium fontanum;102;0.7
-Dactylis glomerata;152;4.2
-Deschampsia cespitosa aggr.;2189;1.9
-Festuca rubra;1060;8.5
-Galium mollugo;204;2.1
-Knautia arvensis;252;0.8
-Lathyrus pratensis;261;1.2
-Leucanthemum vulgare;270;1
-Phleum pratense;2472;3.3
-Pimpinella saxifraga;2480;1.1
-Plantago lanceolata;401;1.9
-Poa pratensis aggr.;2495;5.1
-Prunella vulgaris;424;1.1
-Ranunculus acris;496;1.4
-Ranunculus repens;500;1.2
-Rumex acetosa;1127;0.8
-Scorzoneroides autumnalis;1139;0.9
-Stellaria graminea;617;0.8
-Taraxacum sect. Taraxacum;634;1.8
-Trifolium pratense;664;3
-Trifolium repens;666;3.8
-Veronica chamaedrys;689;2.2
-Vicia cracca;693;1.8
-
-
-
-
+Achillea millefolium;607;3.8
+Agrostis capillaris;988;7.3
+Anthriscus sylvestris;355;1.4
+Avenula pubescens;764;2.2
+Briza media;742;2.2
+Centaurea jacea;48;1.7
+Cerastium fontanum aggr.;888;0.7
+Dactylis glomerata;80;4.2
+Deschampsia cespitosa aggr.;839;1.9
+Festuca rubra;1037;8.5
+Galium mollugo;626;2.1
+Knautia arvensis;424;0.8
+Lathyrus pratensis;832;1.2
+Leucanthemum vulgare;148;1
+Phleum pratense;194;3.3
+Pimpinella saxifraga;1076;1.1
+Plantago lanceolata;681;1.9
+Poa pratensis;1079;5.1
+Prunella vulgaris;499;1.1
+Ranunculus acris;234;1.4
+Ranunculus repens;637;1.2
+Rumex acetosa;840;0.8
+Scorzoneroides autumnalis = Leontodon autumnalis;964;0.9
+Stellaria graminea;645;0.8
+Taraxacum sect. Taraxacum;1107;1.8
+Trifolium pratense;310;3
+Trifolium repens;311;3.8
+Veronica chamaedrys;327;2.2
+Vicia cracca;651;1.8

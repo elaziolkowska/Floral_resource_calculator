@@ -5,3 +5,4 @@ services:
       - "8866:8866"
     volumes:
       - ./Data/Output_data:/app/Data/Output_data
+      - ./Data/Input_data:/app/Data/Input_data

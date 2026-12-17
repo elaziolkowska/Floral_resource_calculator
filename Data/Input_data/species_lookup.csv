@@ -1,13 +1,13 @@
-gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
+gss_id,PlantNo,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1000100.0,1,Abies alba,,,Abies,Pinaceae
 1010000.0,2,Acer,,,Acer,Sapindaceae
 1010100.0,3,Acer campestre,,,Acer,Sapindaceae
 1010200.0,4,Acer negundo,,,Acer,Sapindaceae
 1010300.0,5,Acer platanoides,,,Acer,Sapindaceae
 1010400.0,6,Acer pseudoplatanus,,,Acer,Sapindaceae
-1020101.0,7,Actinidia deliciosa,1.0,Actinidia deliciosa Bruno,Actinidia,Actinidiaceae
-1020102.0,7,Actinidia deliciosa,2.0,Actinidia deliciosa Hayward,Actinidia,Actinidiaceae
+1020102.0,7,Actinidia deliciosa,2,Actinidia deliciosa Hayward,Actinidia,Actinidiaceae
 1020100.0,7,Actinidia deliciosa,,,Actinidia,Actinidiaceae
+1020101.0,7,Actinidia deliciosa,1,Actinidia deliciosa Bruno,Actinidia,Actinidiaceae
 1030100.0,8,Aesculus hippocastanum,,,Aesculus,Sapindaceae
 1040100.0,9,Ajuga reptans,,,Ajuga,Lamiaceae
 3250100.0,10,Alliaria petiolata,,,Alliaria,Brassicaceae
@@ -47,14 +47,14 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1260100.0,44,Castanea sativa,,,Castanea,Fagaceae
 1270100.0,45,Catalpa bignonioides,,,Catalpa,Bignoniaceae
 2700100.0,46,Celtis australis,,,Celtis,Cannabaceae
-2510100.0,47,Centaurea cyanus,,,Centaurea,Asteraceae
+2510100.0,47,Centaurea cyanus = Cyanus segetum,,,Centaurea,Asteraceae
 2510200.0,48,Centaurea jacea,,,Centaurea,Asteraceae
 2510300.0,49,Centaurea montana,,,Centaurea,Asteraceae
 2860100.0,50,Cerastium pumilum,,,Cerastium,Caryophyllaceae
 1290100.0,51,Chelidonium majus,,,Chelidonium,Papaveraceae
 1300100.0,52,Cistus albidus,,,Cistus,Cistaceae
 1310100.0,53,Citrus aurantium,,,Citrus,Rutaceae
-1310201.0,54,Citrus limon,1.0,Citrus limon Lunario,Citrus,Rutaceae
+1310201.0,54,Citrus limon,1,Citrus limon Lunario,Citrus,Rutaceae
 1310200.0,54,Citrus limon,,,Citrus,Rutaceae
 1310300.0,55,Citrus reticulata,,,Citrus,Rutaceae
 1310400.0,56,Citrus sinensis,,,Citrus,Rutaceae
@@ -78,7 +78,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1380100.0,74,Crocus vernus,,,Crocus,Iridaceae
 1390100.0,75,Cuscuta epithymum,,,Cuscuta,Convolvulaceae
 1400100.0,76,Cyclamen purpurascens,,,Cyclamen,Primulaceae
-1410101.0,77,Cydonia oblonga,1.0,Cydonia oblonga Portuguese,Cydonia,Rosaceae
+1410101.0,77,Cydonia oblonga,1,Cydonia oblonga Portuguese,Cydonia,Rosaceae
 1410100.0,77,Cydonia oblonga,,,Cydonia,Rosaceae
 3020100.0,78,Cymbalaria muralis,,,Cymbalaria,Plantaginaceae
 1420100.0,79,Cytisus scoparius,,,Cytisus,Fabaceae
@@ -91,18 +91,18 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1460100.0,86,Dipsacus sativus,,,Dipsacus,Caprifoliaceae
 1470100.0,87,Dittrichia viscosa,,,Dittrichia,Asteraceae
 2910100.0,88,Echinops sphaerocephalus,,,Echinops,Asteraceae
-1480100.0,89,Epilobium angustifolium,,,Epilobium,Onagraceae
+1480100.0,89,Epilobium angustifolium = Chamaenerion angustifolium,,,Epilobium,Onagraceae
 1490100.0,90,Eranthis hyemalis,,,Eranthis,Ranunculaceae
 1500100.0,91,Euonymus europaeus,,,Euonymus,Celastraceae
 2920100.0,92,Eupatorium cannabinum,,,Eupatorium,Asteraceae
 2930100.0,93,Euphorbia cyparissias,,,Euphorbia,Euphorbiaceae
 1510000.0,94,Fagus,,,Fagus,Fagaceae
-1510103.0,95,Fagus sylvatica,1.0,Fagus sylvatica (Trippstadt),Fagus,Fagaceae
+1510103.0,95,Fagus sylvatica,1,Fagus sylvatica (Trippstadt),Fagus,Fagaceae
 1510100.0,95,Fagus sylvatica,,,Fagus,Fagaceae
 1530000.0,96,Ficus,,,Ficus,Moraceae
-1530101.0,97,Ficus carica,1.0,Ficus carica Petrovaca,Ficus,Moraceae
-1530102.0,97,Ficus carica,2.0,Ficus carica Rezavica,Ficus,Moraceae
-1530104.0,97,Ficus carica,3.0,Ficus carica Zamorcica,Ficus,Moraceae
+1530101.0,97,Ficus carica,1,Ficus carica Petrovaca,Ficus,Moraceae
+1530104.0,97,Ficus carica,3,Ficus carica Zamorcica,Ficus,Moraceae
+1530102.0,97,Ficus carica,2,Ficus carica Rezavica,Ficus,Moraceae
 1530100.0,97,Ficus carica,,,Ficus,Moraceae
 2530100.0,98,Filipendula ulmaria,,,Filipendula,Rosaceae
 2530200.0,99,Filipendula vulgaris,,,Filipendula,Rosaceae
@@ -123,7 +123,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1610500.0,114,Geranium molle,,,Geranium,Geraniaceae
 1610600.0,115,Geranium robertianum,,,Geranium,Geraniaceae
 1610700.0,116,Geranium rotundifolium,,,Geranium,Geraniaceae
-1610300.0,117,Geranium sylvaticum,,,Geranium,Geraniaceae
+1610300.0,117,Geranium sylvaticum aggr.,,,Geranium,Geraniaceae
 2960100.0,118,Geum urbanum,,,Geum,Rosaceae
 3090100.0,119,Glechoma hederacea,,,Glechoma,Lamiaceae
 1630100.0,120,Hedera helix,,,Hedera,Araliaceae
@@ -143,8 +143,8 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1710100.0,134,Iris germanica,,,Iris,Iridaceae
 1710200.0,135,Iris pseudacorus,,,Iris,Iridaceae
 1710300.0,136,Iris pumila,,,Iris,Iridaceae
-1720101.0,137,Juglans regia,1.0,Juglans regia Novosadski,Juglans,Juglandaceae
 1720100.0,137,Juglans regia,,,Juglans,Juglandaceae
+1720101.0,137,Juglans regia,1,Juglans regia Novosadski,Juglans,Juglandaceae
 1730100.0,138,Juniperus communis,,,Juniperus,Cupressaceae
 1730200.0,139,Juniperus oxycedrus,,,Juniperus,Cupressaceae
 1740100.0,140,Laburnum anagyroides,,,Laburnum,Fabaceae
@@ -170,27 +170,27 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 1840400.0,160,Lonicera periclymenum,,,Lonicera,Caprifoliaceae
 1840600.0,161,Lonicera xylosteum,,,Lonicera,Caprifoliaceae
 3030100.0,162,Lunaria annua,,,Lunaria,Brassicaceae
-1860124.0,163,Malus domestica,1.0,Malus domestica Api,Malus,Rosaceae
-1860101.0,163,Malus domestica,2.0,Malus domestica Bobovec,Malus,Rosaceae
-1860128.0,163,Malus domestica,3.0,Malus domestica Calville blanc,Malus,Rosaceae
-1860103.0,163,Malus domestica,4.0,Malus domestica Charlamowsky,Malus,Rosaceae
-1860104.0,163,Malus domestica,5.0,Malus domestica Cox Orange,Malus,Rosaceae
-1860108.0,163,Malus domestica,6.0,Malus domestica Gloster,Malus,Rosaceae
-1860109.0,163,Malus domestica,7.0,Malus domestica Golden Delicious,Malus,Rosaceae
-1860110.0,163,Malus domestica,8.0,Malus domestica Goldparmäne,Malus,Rosaceae
-1860111.0,163,Malus domestica,9.0,Malus domestica Granny Smith,Malus,Rosaceae
-1860114.0,163,Malus domestica,10.0,Malus domestica Idared,Malus,Rosaceae
-1860115.0,163,Malus domestica,11.0,Malus domestica James Grieve,Malus,Rosaceae
-1860116.0,163,Malus domestica,12.0,Malus domestica Jonagold,Malus,Rosaceae
-1860117.0,163,Malus domestica,13.0,Malus domestica Jonathan,Malus,Rosaceae
-1860130.0,163,Malus domestica,14.0,Malus domestica Ontario,Malus,Rosaceae
-1860125.0,163,Malus domestica,15.0,Malus domestica Reinette Grise,Malus,Rosaceae
-1860127.0,163,Malus domestica,16.0,Malus domestica Reinette Rouge Etoilee,Malus,Rosaceae
-1860120.0,163,Malus domestica,17.0,Malus domestica Royal Gala,Malus,Rosaceae
-1860131.0,163,Malus domestica,18.0,Malus domestica Transparente de Croncels,Malus,Rosaceae
-1860123.0,163,Malus domestica,19.0,Malus domestica Weißer Klarapfel,Malus,Rosaceae
-1860126.0,163,Malus domestica,20.0,Malus domestica Yellow Bellflower,Malus,Rosaceae
-1860129.0,163,Malus domestica,21.0,Reinette du Canada,Malus,Rosaceae
+1860115.0,163,Malus domestica,11,Malus domestica James Grieve,Malus,Rosaceae
+1860111.0,163,Malus domestica,9,Malus domestica Granny Smith,Malus,Rosaceae
+1860114.0,163,Malus domestica,10,Malus domestica Idared,Malus,Rosaceae
+1860109.0,163,Malus domestica,7,Malus domestica Golden Delicious,Malus,Rosaceae
+1860108.0,163,Malus domestica,6,Malus domestica Gloster,Malus,Rosaceae
+1860104.0,163,Malus domestica,5,Malus domestica Cox Orange,Malus,Rosaceae
+1860103.0,163,Malus domestica,4,Malus domestica Charlamowsky,Malus,Rosaceae
+1860128.0,163,Malus domestica,3,Malus domestica Calville blanc,Malus,Rosaceae
+1860101.0,163,Malus domestica,2,Malus domestica Bobovec,Malus,Rosaceae
+1860124.0,163,Malus domestica,1,Malus domestica Api,Malus,Rosaceae
+1860110.0,163,Malus domestica,8,Malus domestica Goldparmäne,Malus,Rosaceae
+1860116.0,163,Malus domestica,12,Malus domestica Jonagold,Malus,Rosaceae
+1860117.0,163,Malus domestica,13,Malus domestica Jonathan,Malus,Rosaceae
+1860130.0,163,Malus domestica,14,Malus domestica Ontario,Malus,Rosaceae
+1860125.0,163,Malus domestica,15,Malus domestica Reinette Grise,Malus,Rosaceae
+1860127.0,163,Malus domestica,16,Malus domestica Reinette Rouge Etoilee,Malus,Rosaceae
+1860120.0,163,Malus domestica,17,Malus domestica Royal Gala,Malus,Rosaceae
+1860131.0,163,Malus domestica,18,Malus domestica Transparente de Croncels,Malus,Rosaceae
+1860123.0,163,Malus domestica,19,Malus domestica Weißer Klarapfel,Malus,Rosaceae
+1860126.0,163,Malus domestica,20,Malus domestica Yellow Bellflower,Malus,Rosaceae
+1860129.0,163,Malus domestica,21,Reinette du Canada,Malus,Rosaceae
 1860100.0,163,Malus domestica,,,Malus,Rosaceae
 1860300.0,164,Malus sylvestris,,,Malus,Rosaceae
 1870000.0,165,Malva,,,Malva,Malvaceae
@@ -210,9 +210,9 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 2560100.0,179,Nuphar lutea,,,Nuphar,Nymphaeaceae
 1940100.0,180,Nymphaea alba,,,Nymphaea,Nymphaeaceae
 3080100.0,181,Oenothera biennis,,,Oenothera,Onagraceae
-1950101.0,182,Olea europaea,1.0,Olea europaea Oblica,Olea,Oleaceae
-1950102.0,182,Olea europaea,2.0,Olea europaea Zutica,Olea,Oleaceae
+1950102.0,182,Olea europaea,2,Olea europaea Zutica,Olea,Oleaceae
 1950100.0,182,Olea europaea,,,Olea,Oleaceae
+1950101.0,182,Olea europaea,1,Olea europaea Oblica,Olea,Oleaceae
 1960000.0,183,Onobrychis,,,Onobrychis,Fabaceae
 1970100.0,184,Orchis mascula,,,Orchis,Orchidaceae
 3100100.0,185,Ornithogalum umbellatum,,,Ornithogalum,Asparagaceae
@@ -246,76 +246,76 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 2080100.0,213,Primula veris,,,Primula,Primulaceae
 2080300.0,214,Primula vulgaris,,,Primula,Primulaceae
 2090100.0,215,Prunus amygdalus,,,Prunus,Rosaceae
-2090201.0,216,Prunus armeniaca,1.0,Prunus armeniaca Krupna rana,Prunus,Rosaceae
+2090201.0,216,Prunus armeniaca,1,Prunus armeniaca Krupna rana,Prunus,Rosaceae
 2090200.0,216,Prunus armeniaca,,,Prunus,Rosaceae
-2090313.0,217,Prunus avium,1.0,Prunus avium Bigarreau Napoleon,Prunus,Rosaceae
-2090301.0,217,Prunus avium,2.0,Prunus avium Bovenden,Prunus,Rosaceae
-2090303.0,217,Prunus avium,3.0,Prunus avium Germersdorfer,Prunus,Rosaceae
-2090314.0,217,Prunus avium,4.0,Prunus avium Guigne de mai,Prunus,Rosaceae
-2090315.0,217,Prunus avium,5.0,Prunus avium Guignier,Prunus,Rosaceae
-2090305.0,217,Prunus avium,6.0,Prunus avium Hedelfinger Riesenkirsche,Prunus,Rosaceae
-2090306.0,217,Prunus avium,7.0,Prunus avium Lutter,Prunus,Rosaceae
-2090307.0,217,Prunus avium,8.0,Prunus avium Majska rana,Prunus,Rosaceae
-2090310.0,217,Prunus avium,9.0,Prunus avium Stella,Prunus,Rosaceae
-2090311.0,217,Prunus avium,10.0,Prunus avium Sunburst,Prunus,Rosaceae
-2090300.0,217,Prunus avium,,,Prunus,Rosaceae
+2090315.0,217,Prunus avium = Cerasus avium,5,Prunus avium Guignier,Prunus,Rosaceae
+2090307.0,217,Prunus avium = Cerasus avium,8,Prunus avium Majska rana,Prunus,Rosaceae
+2090305.0,217,Prunus avium = Cerasus avium,6,Prunus avium Hedelfinger Riesenkirsche,Prunus,Rosaceae
+2090314.0,217,Prunus avium = Cerasus avium,4,Prunus avium Guigne de mai,Prunus,Rosaceae
+2090306.0,217,Prunus avium = Cerasus avium,7,Prunus avium Lutter,Prunus,Rosaceae
+2090310.0,217,Prunus avium = Cerasus avium,9,Prunus avium Stella,Prunus,Rosaceae
+2090303.0,217,Prunus avium = Cerasus avium,3,Prunus avium Germersdorfer,Prunus,Rosaceae
+2090311.0,217,Prunus avium = Cerasus avium,10,Prunus avium Sunburst,Prunus,Rosaceae
+2090300.0,217,Prunus avium = Cerasus avium,,,Prunus,Rosaceae
+2090313.0,217,Prunus avium = Cerasus avium,1,Prunus avium Bigarreau Napoleon,Prunus,Rosaceae
+2090301.0,217,Prunus avium = Cerasus avium,2,Prunus avium Bovenden,Prunus,Rosaceae
 2090400.0,218,Prunus cerasifera,,,Prunus,Rosaceae
-2090504.0,219,Prunus cerasus,1.0,Prunus cerasus Anglaise hâtive,Prunus,Rosaceae
-2090505.0,219,Prunus cerasus,2.0,Prunus cerasus Cœur de pigeon,Prunus,Rosaceae
-2090501.0,219,Prunus cerasus,3.0,Prunus cerasus Marasca,Prunus,Rosaceae
-2090506.0,219,Prunus cerasus,4.0,Prunus cerasus Montmorency,Prunus,Rosaceae
-2090507.0,219,Prunus cerasus,5.0,Prunus cerasus Royal anglaise hâtive,Prunus,Rosaceae
-2090508.0,219,Prunus cerasus,6.0,Prunus cerasus Royal hâtive,Prunus,Rosaceae
-2090502.0,219,Prunus cerasus,7.0,Prunus cerasus acida,Prunus,Rosaceae
+2090506.0,219,Prunus cerasus,4,Prunus cerasus Montmorency,Prunus,Rosaceae
+2090508.0,219,Prunus cerasus,6,Prunus cerasus Royal hâtive,Prunus,Rosaceae
+2090502.0,219,Prunus cerasus,7,Prunus cerasus acida,Prunus,Rosaceae
+2090505.0,219,Prunus cerasus,2,Prunus cerasus Cœur de pigeon,Prunus,Rosaceae
+2090504.0,219,Prunus cerasus,1,Prunus cerasus Anglaise hâtive,Prunus,Rosaceae
 2090500.0,219,Prunus cerasus,,,Prunus,Rosaceae
-2090601.0,220,Prunus domestica,1.0,Prunus domestica Besztercei,Prunus,Rosaceae
-2090602.0,220,Prunus domestica,2.0,Prunus domestica Bosanska,Prunus,Rosaceae
-2090610.0,220,Prunus domestica,3.0,Prunus domestica Claudiana,Prunus,Rosaceae
-2090603.0,220,Prunus domestica,4.0,Prunus domestica Dzenarika,Prunus,Rosaceae
-2090611.0,220,Prunus domestica,5.0,Prunus domestica Eute,Prunus,Rosaceae
-2090608.0,220,Prunus domestica,6.0,Prunus domestica Mirabelle de Nancy,Prunus,Rosaceae
-2090612.0,220,Prunus domestica,7.0,Prunus domestica Mirabellier,Prunus,Rosaceae
-2090604.0,220,Prunus domestica,8.0,Prunus domestica Pozegaca,Prunus,Rosaceae
-2090613.0,220,Prunus domestica,9.0,Prunus domestica Reine Claude,Prunus,Rosaceae
-2090614.0,220,Prunus domestica,10.0,Prunus domestica Reine Claude dorée,Prunus,Rosaceae
-2090605.0,220,Prunus domestica,11.0,Prunus domestica Stanlay,Prunus,Rosaceae
-2090606.0,220,Prunus domestica,12.0,Prunus domestica italica,Prunus,Rosaceae
-2090607.0,220,Prunus domestica,13.0,Prunus domestica syriaca,Prunus,Rosaceae
+2090507.0,219,Prunus cerasus,5,Prunus cerasus Royal anglaise hâtive,Prunus,Rosaceae
+2090501.0,219,Prunus cerasus,3,Prunus cerasus Marasca,Prunus,Rosaceae
+2090606.0,220,Prunus domestica,12,Prunus domestica italica,Prunus,Rosaceae
+2090603.0,220,Prunus domestica,4,Prunus domestica Dzenarika,Prunus,Rosaceae
+2090604.0,220,Prunus domestica,8,Prunus domestica Pozegaca,Prunus,Rosaceae
+2090614.0,220,Prunus domestica,10,Prunus domestica Reine Claude dorée,Prunus,Rosaceae
+2090613.0,220,Prunus domestica,9,Prunus domestica Reine Claude,Prunus,Rosaceae
 2090600.0,220,Prunus domestica,,,Prunus,Rosaceae
+2090607.0,220,Prunus domestica,13,Prunus domestica syriaca,Prunus,Rosaceae
+2090605.0,220,Prunus domestica,11,Prunus domestica Stanlay,Prunus,Rosaceae
+2090610.0,220,Prunus domestica,3,Prunus domestica Claudiana,Prunus,Rosaceae
+2090608.0,220,Prunus domestica,6,Prunus domestica Mirabelle de Nancy,Prunus,Rosaceae
+2090611.0,220,Prunus domestica,5,Prunus domestica Eute,Prunus,Rosaceae
+2090602.0,220,Prunus domestica,2,Prunus domestica Bosanska,Prunus,Rosaceae
+2090601.0,220,Prunus domestica,1,Prunus domestica Besztercei,Prunus,Rosaceae
+2090612.0,220,Prunus domestica,7,Prunus domestica Mirabellier,Prunus,Rosaceae
 2091000.0,221,Prunus laurocerasus,,,Prunus,Rosaceae
 2091100.0,222,Prunus mahaleb,,,Prunus,Rosaceae
 2090700.0,223,Prunus padus,,,Prunus,Rosaceae
-2090801.0,224,Prunus persica,1.0,Prunus persica Alberta,Prunus,Rosaceae
-2090802.0,224,Prunus persica,2.0,Prunus persica Dixi Red,Prunus,Rosaceae
-2090803.0,224,Prunus persica,3.0,Prunus persica Hale Haven,Prunus,Rosaceae
-2090804.0,224,Prunus persica,4.0,Prunus persica Red Haven,Prunus,Rosaceae
-2090805.0,224,Prunus persica,5.0,Prunus persica Springtime,Prunus,Rosaceae
+2090805.0,224,Prunus persica,5,Prunus persica Springtime,Prunus,Rosaceae
 2090800.0,224,Prunus persica,,,Prunus,Rosaceae
+2090803.0,224,Prunus persica,3,Prunus persica Hale Haven,Prunus,Rosaceae
+2090804.0,224,Prunus persica,4,Prunus persica Red Haven,Prunus,Rosaceae
+2090801.0,224,Prunus persica,1,Prunus persica Alberta,Prunus,Rosaceae
+2090802.0,224,Prunus persica,2,Prunus persica Dixi Red,Prunus,Rosaceae
 2090900.0,225,Prunus spinosa,,,Prunus,Rosaceae
-2100101.0,226,Punica granatum,1.0,Punica granatum Barski,Punica,Lythraceae
+2100101.0,226,Punica granatum,1,Punica granatum Barski,Punica,Lythraceae
 2100100.0,226,Punica granatum,,,Punica,Lythraceae
 2890100.0,227,Pyracantha coccinea,,,Pyracantha,Rosaceae
-2110119.0,228,Pyrus communis,1.0,Duchesse d’Angoulême,Pyrus,Rosaceae
-2110113.0,228,Pyrus communis,2.0,Pyrus communis Beurré Diel,Pyrus,Rosaceae
-2110111.0,228,Pyrus communis,3.0,Pyrus communis Beurré d’Amanlis,Pyrus,Rosaceae
-2110112.0,228,Pyrus communis,4.0,Pyrus communis Beurré d’Hardenpont,Pyrus,Rosaceae
-2110101.0,228,Pyrus communis,5.0,Pyrus communis Bunte Julibirne,Pyrus,Rosaceae
-2110115.0,228,Pyrus communis,6.0,Pyrus communis Comtesse de Paris,Pyrus,Rosaceae
-2110116.0,228,Pyrus communis,7.0,Pyrus communis Conférence,Pyrus,Rosaceae
-2110117.0,228,Pyrus communis,8.0,Pyrus communis Doyenné de Comice,Pyrus,Rosaceae
-2110118.0,228,Pyrus communis,9.0,Pyrus communis Doyenné d’hiver,Pyrus,Rosaceae
-2110114.0,228,Pyrus communis,10.0,Pyrus communis Giffard,Pyrus,Rosaceae
-2110102.0,228,Pyrus communis,11.0,Pyrus communis Grüne Magdalene,Pyrus,Rosaceae
-2110104.0,228,Pyrus communis,12.0,Pyrus communis Jakobsbirne,Pyrus,Rosaceae
-2110105.0,228,Pyrus communis,13.0,Pyrus communis Junsko Zlato,Pyrus,Rosaceae
-2110106.0,228,Pyrus communis,14.0,Pyrus communis Karamanka,Pyrus,Rosaceae
-2110120.0,228,Pyrus communis,15.0,Pyrus communis Louise Bonne,Pyrus,Rosaceae
-2110121.0,228,Pyrus communis,16.0,Pyrus communis Passe Crassane,Pyrus,Rosaceae
-2110107.0,228,Pyrus communis,17.0,Pyrus communis Pastorenbirne,Pyrus,Rosaceae
-2110108.0,228,Pyrus communis,18.0,Pyrus communis Tepka,Pyrus,Rosaceae
-2110109.0,228,Pyrus communis,19.0,Pyrus communis Viljamovka,Pyrus,Rosaceae
-2110110.0,228,Pyrus communis,20.0,Pyrus communis Williams Christ,Pyrus,Rosaceae
+2110105.0,228,Pyrus communis,13,Pyrus communis Junsko Zlato,Pyrus,Rosaceae
+2110106.0,228,Pyrus communis,14,Pyrus communis Karamanka,Pyrus,Rosaceae
+2110112.0,228,Pyrus communis,4,Pyrus communis Beurré d’Hardenpont,Pyrus,Rosaceae
+2110111.0,228,Pyrus communis,3,Pyrus communis Beurré d’Amanlis,Pyrus,Rosaceae
+2110113.0,228,Pyrus communis,2,Pyrus communis Beurré Diel,Pyrus,Rosaceae
+2110119.0,228,Pyrus communis,1,Duchesse d’Angoulême,Pyrus,Rosaceae
+2110117.0,228,Pyrus communis,8,Pyrus communis Doyenné de Comice,Pyrus,Rosaceae
+2110116.0,228,Pyrus communis,7,Pyrus communis Conférence,Pyrus,Rosaceae
+2110115.0,228,Pyrus communis,6,Pyrus communis Comtesse de Paris,Pyrus,Rosaceae
+2110101.0,228,Pyrus communis,5,Pyrus communis Bunte Julibirne,Pyrus,Rosaceae
+2110118.0,228,Pyrus communis,9,Pyrus communis Doyenné d’hiver,Pyrus,Rosaceae
+2110114.0,228,Pyrus communis,10,Pyrus communis Giffard,Pyrus,Rosaceae
+2110102.0,228,Pyrus communis,11,Pyrus communis Grüne Magdalene,Pyrus,Rosaceae
+2110104.0,228,Pyrus communis,12,Pyrus communis Jakobsbirne,Pyrus,Rosaceae
 2110100.0,228,Pyrus communis,,,Pyrus,Rosaceae
+2110108.0,228,Pyrus communis,18,Pyrus communis Tepka,Pyrus,Rosaceae
+2110120.0,228,Pyrus communis,15,Pyrus communis Louise Bonne,Pyrus,Rosaceae
+2110121.0,228,Pyrus communis,16,Pyrus communis Passe Crassane,Pyrus,Rosaceae
+2110107.0,228,Pyrus communis,17,Pyrus communis Pastorenbirne,Pyrus,Rosaceae
+2110110.0,228,Pyrus communis,20,Pyrus communis Williams Christ,Pyrus,Rosaceae
+2110109.0,228,Pyrus communis,19,Pyrus communis Viljamovka,Pyrus,Rosaceae
 2120000.0,229,Quercus,,,Quercus,Fagaceae
 2120300.0,230,Quercus faginea,,,Quercus,Fagaceae
 2120100.0,231,Quercus ilex,,,Quercus,Fagaceae
@@ -359,8 +359,8 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 2220200.0,269,Salvia officinalis,,,Salvia,Lamiaceae
 2220100.0,270,Salvia rosmarinus,,,Salvia,Lamiaceae
 2230000.0,271,Sambucus,,,Sambucus,Viburnaceae
-2230201.0,272,Sambucus nigra,1.0,Sambucus nigra var. laciniata L.,Sambucus,Viburnaceae
 2230200.0,272,Sambucus nigra,,,Sambucus,Viburnaceae
+2230201.0,272,Sambucus nigra,1,Sambucus nigra var. laciniata L.,Sambucus,Viburnaceae
 2230300.0,273,Sambucus racemosa,,,Sambucus,Viburnaceae
 3210100.0,274,Saponaria officinalis,,,Saponaria,Caryophyllaceae
 2240100.0,275,Satureja montana,,,Satureja,Lamiaceae
@@ -377,10 +377,10 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 3260100.0,286,Sisymbrium officinale,,,Sisymbrium,Brassicaceae
 2280200.0,287,Solanum dulcamara,,,Solanum,Solanaceae
 2280300.0,288,Solanum nigrum,,,Solanum,Solanaceae
-2280103.0,289,Solanum tuberosum,1.0,Solanum tuberosum Agria,Solanum,Solanaceae
-2280101.0,289,Solanum tuberosum,2.0,Solanum tuberosum Desire,Solanum,Solanaceae
-2280102.0,289,Solanum tuberosum,3.0,Solanum tuberosum Jaerla,Solanum,Solanaceae
+2280102.0,289,Solanum tuberosum,3,Solanum tuberosum Jaerla,Solanum,Solanaceae
 2280100.0,289,Solanum tuberosum,,,Solanum,Solanaceae
+2280103.0,289,Solanum tuberosum,1,Solanum tuberosum Agria,Solanum,Solanaceae
+2280101.0,289,Solanum tuberosum,2,Solanum tuberosum Desire,Solanum,Solanaceae
 2680200.0,290,Solidago virgaurea,,,Solidago,Asteraceae
 2290000.0,291,Sorbus,,,Sorbus,Rosaceae
 2290100.0,292,Sorbus aucuparia,,,Sorbus,Rosaceae
@@ -403,20 +403,20 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 2400000.0,309,Trifolium,,,Trifolium,Fabaceae
 2400100.0,310,Trifolium pratense,,,Trifolium,Fabaceae
 2400200.0,311,Trifolium repens,,,Trifolium,Fabaceae
-2410102.0,312,Triticum aestivum,1.0,Triticum aestivum ABODANCA,Triticum,Poaceae
-2410103.0,312,Triticum aestivum,2.0,Triticum aestivum AUTONOMIJA,Triticum,Poaceae
-2410104.0,312,Triticum aestivum,3.0,Triticum aestivum BISTRA,Triticum,Poaceae
-2410105.0,312,Triticum aestivum,4.0,Triticum aestivum LIBELULA,Triticum,Poaceae
-2410106.0,312,Triticum aestivum,5.0,Triticum aestivum MARIJA,Triticum,Poaceae
-2410107.0,312,Triticum aestivum,6.0,Triticum aestivum PRODUTORE,Triticum,Poaceae
-2410108.0,312,Triticum aestivum,7.0,Triticum aestivum SAN PASTORE,Triticum,Poaceae
-2410109.0,312,Triticum aestivum,8.0,Triticum aestivum SOASON,Triticum,Poaceae
-2410110.0,312,Triticum aestivum,9.0,Triticum aestivum SUPER ZITARKA,Triticum,Poaceae
-2410111.0,312,Triticum aestivum,10.0,Triticum aestivum VULKAN,Triticum,Poaceae
-2410112.0,312,Triticum aestivum,11.0,Triticum aestivum ZAGREPCANKA,Triticum,Poaceae
-2410113.0,312,Triticum aestivum,12.0,Triticum aestivum ZITARKA,Triticum,Poaceae
-2410114.0,312,Triticum aestivum,13.0,Triticum aestivum ZLATNA DOLINA,Triticum,Poaceae
+2410105.0,312,Triticum aestivum,4,Triticum aestivum LIBELULA,Triticum,Poaceae
+2410104.0,312,Triticum aestivum,3,Triticum aestivum BISTRA,Triticum,Poaceae
+2410108.0,312,Triticum aestivum,7,Triticum aestivum SAN PASTORE,Triticum,Poaceae
+2410109.0,312,Triticum aestivum,8,Triticum aestivum SOASON,Triticum,Poaceae
 2410100.0,312,Triticum aestivum,,,Triticum,Poaceae
+2410114.0,312,Triticum aestivum,13,Triticum aestivum ZLATNA DOLINA,Triticum,Poaceae
+2410110.0,312,Triticum aestivum,9,Triticum aestivum SUPER ZITARKA,Triticum,Poaceae
+2410111.0,312,Triticum aestivum,10,Triticum aestivum VULKAN,Triticum,Poaceae
+2410113.0,312,Triticum aestivum,12,Triticum aestivum ZITARKA,Triticum,Poaceae
+2410112.0,312,Triticum aestivum,11,Triticum aestivum ZAGREPCANKA,Triticum,Poaceae
+2410103.0,312,Triticum aestivum,2,Triticum aestivum AUTONOMIJA,Triticum,Poaceae
+2410102.0,312,Triticum aestivum,1,Triticum aestivum ABODANCA,Triticum,Poaceae
+2410107.0,312,Triticum aestivum,6,Triticum aestivum PRODUTORE,Triticum,Poaceae
+2410106.0,312,Triticum aestivum,5,Triticum aestivum MARIJA,Triticum,Poaceae
 2590100.0,313,Trollius europaeus,,,Trollius,Ranunculaceae
 2420100.0,314,Tussilago farfara,,,Tussilago,Asteraceae
 2430000.0,315,Ulmus,,,Ulmus,Ulmaceae
@@ -435,25 +435,25 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 2460100.0,328,Viburnum lantana,,,Viburnum,Adoxaceae
 2460200.0,329,Viburnum opulus,,,Viburnum,Adoxaceae
 2460300.0,330,Viburnum tinus,,,Viburnum,Adoxaceae
-2620101.0,331,Vicia sativa,1.0,Vicia sativa var. sativa,Vicia,Fabaceae
+2620101.0,331,Vicia sativa,1,Vicia sativa var. sativa,Vicia,Fabaceae
 3290100.0,332,Vinca major,,,Vinca,Apocynaceae
 2470000.0,333,Viola,,,Viola,Violaceae
 2470100.0,334,Viola odorata,,,Viola,Violaceae
 2470200.0,335,Viola tricolor,,,Viola,Violaceae
-2480125.0,336,Vitis vinifera,1.0,Vitis vinifera Blatina,Vitis,Vitaceae
-2480102.0,336,Vitis vinifera,2.0,Vitis vinifera CABERNET SAUVIGNON,Vitis,Vitaceae
-2480104.0,336,Vitis vinifera,3.0,Vitis vinifera CHASSELAS BLANC,Vitis,Vitaceae
-2480124.0,336,Vitis vinifera,4.0,Vitis vinifera KOENIGIN DER WEINGAERTEN,Vitis,Vitaceae
-2480106.0,336,Vitis vinifera,5.0,Vitis vinifera MALVASIA ISTRIANA,Vitis,Vitaceae
-2480107.0,336,Vitis vinifera,6.0,Vitis vinifera MERLOT NOIR,Vitis,Vitaceae
-2480121.0,336,Vitis vinifera,7.0,Vitis vinifera MOSTOSA,Vitis,Vitaceae
-2480108.0,336,Vitis vinifera,8.0,Vitis vinifera MUELLER THURGAU WEISS,Vitis,Vitaceae
-2480113.0,336,Vitis vinifera,9.0,Vitis vinifera PLAVAC MALI,Vitis,Vitaceae
-2480114.0,336,Vitis vinifera,10.0,Vitis vinifera PRIMITIVO,Vitis,Vitaceae
-2480115.0,336,Vitis vinifera,11.0,Vitis vinifera Riesling,Vitis,Vitaceae
-2480123.0,336,Vitis vinifera,12.0,Vitis vinifera VRANAC,Vitis,Vitaceae
-2480122.0,336,Vitis vinifera,13.0,Vitis vinifera WELSCHRIESLING,Vitis,Vitaceae
+2480125.0,336,Vitis vinifera,1,Vitis vinifera Blatina,Vitis,Vitaceae
+2480102.0,336,Vitis vinifera,2,Vitis vinifera CABERNET SAUVIGNON,Vitis,Vitaceae
+2480104.0,336,Vitis vinifera,3,Vitis vinifera CHASSELAS BLANC,Vitis,Vitaceae
+2480113.0,336,Vitis vinifera,9,Vitis vinifera PLAVAC MALI,Vitis,Vitaceae
+2480108.0,336,Vitis vinifera,8,Vitis vinifera MUELLER THURGAU WEISS,Vitis,Vitaceae
+2480121.0,336,Vitis vinifera,7,Vitis vinifera MOSTOSA,Vitis,Vitaceae
+2480107.0,336,Vitis vinifera,6,Vitis vinifera MERLOT NOIR,Vitis,Vitaceae
+2480106.0,336,Vitis vinifera,5,Vitis vinifera MALVASIA ISTRIANA,Vitis,Vitaceae
+2480124.0,336,Vitis vinifera,4,Vitis vinifera KOENIGIN DER WEINGAERTEN,Vitis,Vitaceae
+2480123.0,336,Vitis vinifera,12,Vitis vinifera VRANAC,Vitis,Vitaceae
+2480122.0,336,Vitis vinifera,13,Vitis vinifera WELSCHRIESLING,Vitis,Vitaceae
+2480114.0,336,Vitis vinifera,10,Vitis vinifera PRIMITIVO,Vitis,Vitaceae
 2480100.0,336,Vitis vinifera,,,Vitis,Vitaceae
+2480115.0,336,Vitis vinifera,11,Vitis vinifera Riesling,Vitis,Vitaceae
 2490000.0,337,Wisteria,,,Wisteria,Fabaceae
 2500100.0,338,Zea mays,,,Zea,Poaceae
 ,339,Betula alba,,,Betula,Betulaceae
@@ -617,7 +617,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,497,Populus sp.,,,Populus,Salicaceae
 ,498,Potentilla fruticosa,,,Potentilla,Rosaceae
 ,499,Prunella vulgaris,,,Prunella,Lamiaceae
-,500,Prunus serotina,,,Prunus,Rosaceae
+,500,Prunus serotina = Padus serotina,,,Prunus,Rosaceae
 ,501,Prunus serrulata,,,Prunus,Rosaceae
 ,502,Ptelea trifoliata,,,Ptelea,Rutaceae
 ,503,Pulsatilla hallerii,,,Pulsatilla,Ranunculaceae
@@ -635,13 +635,13 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,515,Rubus fruticosus,,,Rubus,Rosaceae
 ,516,Rumex bucephalophorus,,,Rumex,Polygonaceae
 ,517,Sagina apetala,,,Sagina,Caryophyllaceae
-,518,Salix Elaeagnos,,,Salix,Salicaceae
+,518,Salix eleagnos,,,Salix,Salicaceae
 ,519,Salix Erdingeri,,,Salix,Salicaceae
 ,520,Salix fragilis,,,Salix,Salicaceae
 ,521,Salix inticensis,,,Salix,Salicaceae
 ,522,Salix pentandra,,,Salix,Salicaceae
 ,523,Salix purpurea,,,Salix,Salicaceae
-,524,Salix trianda,,,Salix,Salicaceae
+,524,Salix triandra,,,Salix,Salicaceae
 ,525,Salvia glutinosa,,,Salvia,Lamiaceae
 ,526,Salvia przewalskii,,,Salvia,Lamiaceae
 ,527,Satureja hortensis,,,Satureja,Lamiaceae
@@ -669,7 +669,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,549,Sisymbrium loeselii,,,Sisymbrium,Brassicaceae
 ,550,Sisymbrium polymorphum,,,Sisymbrium,Brassicaceae
 ,551,Solidago canadensis,,,Solidago,Asteraceae
-,552,Solidago gigantea,,,Solidago,Asteraceae
+,552,Solidago gigantea = Solidago serotina,,,Solidago,Asteraceae
 ,553,Sophora japonica,,,Sophora,Fabaceae
 ,554,Stachys recta,,,Stachys,Lamiaceae
 ,555,Symphyotrichum novae-angliae,,,Symphyotrichum,Asteraceae
@@ -734,7 +734,6 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,614,Cardaria draba,,,Cardaria,Brassicaceae
 ,615,Cerastium arvense,,,Cerastium,Caryophyllaceae
 ,616,Cerastium holosteoides,,,Cerastium,Caryophyllaceae
-,617,Chamaenerion angustifolium,,,Chamaenerion,Onagraceae
 ,618,Cichorium intybus,,,Cichorium,Asteraceae
 ,619,Cirsium arvense,,,Cirsium,Asteraceae
 ,620,Cirsium vulgare,,,Cirsium,Asteraceae
@@ -782,7 +781,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,662,Oxycoccus palustris,,,Oxycoccus,Ericaceae
 ,663,Luzula pilosa,,,Luzula,Juncaceae
 ,664,Eriophorum vaginatum,,,Eriophorum,Cyperaceae
-,665,Ledum palustre,,,Ledum,Ericaceae
+,665,Rhododendron tomentosum = Ledum palustre,,,Ledum,Ericaceae
 ,666,Comarum palustre,,,Comarum,Rosaceae
 ,667,Lathraea squamaria,,,Lathraea,Orobanchaceae
 ,668,Pulmonaria obscura,,,Pulmonaria,Boraginaceae
@@ -887,7 +886,7 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,767,Platanthera bifolia,,,Platanthera,Orchidaceae
 ,768,Malus baccata,,,Malus,Rosaceae
 ,769,Chamaedaphne calyculata,,,Chamaedaphne,Ericaceae
-,770,Lamium galeobdolon,,,Lamium,Lamiaceae
+,770,Lamium galeobdolon = Galeobdolon luteum,,,Lamium,Lamiaceae
 ,771,Gagea minima,,,Gagea,Liliaceae
 ,772,Impatiens noli-tangere,,,Impatiens,Balsaminaceae
 ,773,Barbarea vulgaris,,,Barbarea,Brassicaceae
@@ -955,8 +954,8 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,835,Polygonum viviparum,,,Polygonum,Polygonaceae
 ,836,Hieracium caespitosum,,,Hieracium,Asteraceae
 ,837,Galeopsis speciosa,,,Galeopsis,Lamiaceae
-,838,Empetrum nigrum,,,Empetrum,Ericaceae
-,839,Deschampsia cespitosa,,,Deschampsia,Poaceae
+,838,Empetrum nigrum aggr.,,,Empetrum,Ericaceae
+,839,Deschampsia cespitosa aggr.,,,Deschampsia,Poaceae
 ,840,Rumex acetosa,,,Rumex,Polygonaceae
 ,841,Carex acuta,,,Carex,Cyperaceae
 ,842,Lysimachia thyrsiflora,,,Lysimachia,Primulaceae
@@ -1003,13 +1002,14 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,883,Brassica oleracea,,,Brassica,Brassicaceae
 ,884,Buddleja davidii,,,Buddleja,Scrophulariaceae
 ,885,Calystegia sepium,,,Calystegia,Convolvulaceae
-,886,Cardamine hirsuta,,,Cardamine,Brassicaceae
+,886,Cardamine hirsuta/flexuosa,,,Cardamine,Brassicaceae
 ,887,Centaurea nigra,,,Centaurea,Asteraceae
-,888,Cerastium fontanum,,,Cerastium,Caryophyllaceae
+,888,Cerastium fontanum subsp. vulgare,,,Cerastium,Caryophyllaceae
+,888,Cerastium fontanum aggr.,,,Cerastium,Caryophyllaceae
 ,889,Cerastium glomeratum,,,Cerastium,Caryophyllaceae
 ,890,Chrysosplenium oppositifolium,,,Chrysosplenium,Saxifragaceae
 ,891,Circaea lutetiana,,,Circaea,Onagraceae
-,892,Cirsium acaule,,,Cirsium,Asteraceae
+,892,Cirsium acaulon,,,Cirsium,Asteraceae
 ,893,Cirsium palustre,,,Cirsium,Asteraceae
 ,894,Conopodium majus,,,Conopodium,Apiaceae
 ,895,Crepis capillaris,,,Crepis,Asteraceae
@@ -1055,13 +1055,13 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,935,Onobrychis viciifolia,,,Onobrychis,Fabaceae
 ,936,Papaver dubium,,,Papaver,Papaveraceae
 ,937,Pedicularis sylvatica,,,Pedicularis,Orobanchaceae
-,938,Persicaria lapathifolium,,,Persicaria,Polygonaceae
+,938,Persicaria lapathifolia,,,Persicaria,Polygonaceae
 ,939,Persicaria maculosa,,,Persicaria,Polygonaceae
 ,940,Petasites hybridus,,,Petasites,Asteraceae
 ,941,Phlomoides tuberosa,,,Phlomoides,Lamiaceae
 ,942,Picris echioides,,,Picris,Asteraceae
 ,943,Pinguicula vulgaris,,,Pinguicula,Lentibulariaceae
-,944,Plantago coronopus,,,Plantago,Plantaginaceae
+,944,Plantago coronopus aggr.,,,Plantago,Plantaginaceae
 ,945,Plantago maritima,,,Plantago,Plantaginaceae
 ,946,Polygala vulgaris,,,Polygala,Polygalaceae
 ,947,Polygonum aviculare aggr.,,,Polygonum,Polygonaceae
@@ -1076,12 +1076,13 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,956,Rosa canina agg.,,,Rosa,Rosaceae
 ,957,Sagina sp.,,,Sagina,Caryophyllaceae
 ,958,Salix caprea x fragilis,,,Salix,Salicaceae
-,959,Salix cinerea,,,Salix,Salicaceae
+,959,Salix cinerea subsp. cinerea,,,Salix,Salicaceae
+,959,Salix cinerea subsp. oleifolia,,,Salix,Salicaceae
 ,960,Salix daphnoides v. pomeranica,,,Salix,Salicaceae
 ,961,Salix inticensis (daphnoides x nigricans),,,Salix,Salicaceae
 ,962,Salix repens agg.,,,Salix,Salicaceae
 ,963,Sanguisorba minor,,,Sanguisorba,Rosaceae
-,964,Scorzoneroides autumnalis,,,Scorzoneroides,Asteraceae
+,964,Scorzoneroides autumnalis = Leontodon autumnalis,,,Scorzoneroides,Asteraceae
 ,965,Senecio erucifolius,,,Senecio,Asteraceae
 ,966,Sherardia arvensis,,,Sherardia,Rubiaceae
 ,967,Sison amomum,,,Sison,Apiaceae
@@ -1105,3 +1106,133 @@ gss_id,SPECIES_ID,SPECIES_NAME,SUBSPECIES_ID,SUBSPECIES_NAME,genus,family
 ,985,Veronica arvensis,,,Veronica,Plantaginaceae
 ,986,Veronica montana,,,Veronica,Plantaginaceae
 ,987,Veronica serpyllifolia,,,Veronica,Plantaginaceae
+,988,Agrostis capillaris,,,Agrostis,Poaceae
+,989,Agrostis stolonifera,,,Agrostis,Poaceae
+,990,Alnus viridis,,,Alnus,Betulaceae
+,991,Angelica archangelica,,,Angelica,Apiaceae
+,992,Anthemis arvensis,,,Anthemis,Asteraceae
+,993,Aphyllanthes monspeliensis,,,Aphyllanthes,Asparagaceae
+,994,Argyranthemum frutescens,,,Argyranthemum,Asteraceae
+,995,Artemisia campestris,,,Artemisia,Asteraceae
+,996,Artemisia santonicum,,,Artemisia,Asteraceae
+,997,Asparagus acutifolius,,,Asparagus,Asparagaceae
+,998,Astilbe rubra,,,Astilbe,Saxifragaceae
+,999,Astragalus angustifolius,,,Astragalus,Fabaceae
+,1000,Atriplex prostrata,,,Atriplex,Amaranthaceae
+,1001,Berberis cretica,,,Berberis,Berberidaceae
+,1002,Betula humilis,,,Betula,Betulaceae
+,1003,Bituminaria bituminosa = Psoralea bituminosa,,,Bituminaria,Fabaceae
+,1004,Bromus hordeaceus,,,Bromus,Poaceae
+,1005,Bromus inermis,,,Bromus,Poaceae
+,1006,Bromus tectorum,,,Bromus,Poaceae
+,1007,Calicotome villosa,,,Calicotome,Fabaceae
+,1008,Campanula scheuchzeri,,,Campanula,Campanulaceae
+,1009,Carum carvi,,,Carum,Apiaceae
+,1010,Cirsium dissectum,,,Cirsium,Asteraceae
+,1011,Cistus monspeliensis,,,Cistus,Cistaceae
+,1012,Cistus salviifolius,,,Cistus,Cistaceae
+,1013,Crambe maritima,,,Crambe,Brassicaceae
+,1014,Crepis biennis,,,Crepis,Asteraceae
+,1015,Echium nervosum,,,Echium,Boraginaceae
+,1016,Erica arborea,,,Erica,Ericaceae
+,1017,Erica carnea,,,Erica,Ericaceae
+,1018,Erica manipuliflora,,,Erica,Ericaceae
+,1019,Erica multiflora,,,Erica,Ericaceae
+,1020,Erica scoparia,,,Erica,Ericaceae
+,1021,Erica vagans,,,Erica,Ericaceae
+,1022,Eryngium campestre,,,Eryngium,Apiaceae
+,1023,Eryngium maritimum,,,Eryngium,Apiaceae
+,1024,Erysimum diffusum,,,Erysimum,Brassicaceae
+,1025,Euphorbia amygdaloides,,,Euphorbia,Euphorbiaceae
+,1026,Euphorbia aphylla,,,Euphorbia,Euphorbiaceae
+,1027,Euphorbia balsamifera,,,Euphorbia,Euphorbiaceae
+,1028,Euphorbia canariensis,,,Euphorbia,Euphorbiaceae
+,1029,Euphorbia dendroides,,,Euphorbia,Euphorbiaceae
+,1030,Euphorbia esula,,,Euphorbia,Euphorbiaceae
+,1031,Euphorbia helioscopia,,,Euphorbia,Euphorbiaceae
+,1032,Euphorbia paralias,,,Euphorbia,Euphorbiaceae
+,1033,Euphorbia peplus,,,Euphorbia,Euphorbiaceae
+,1034,Euphorbia regis-jubae,,,Euphorbia,Euphorbiaceae
+,1035,Festuca arundinacea,,,Festuca,Poaceae
+,1036,Festuca ovina,,,Festuca,Poaceae
+,1037,Festuca rubra,,,Festuca,Poaceae
+,1038,Galium boreale,,,Galium,Rubiaceae
+,1039,Galium uliginosum,,,Galium,Rubiaceae
+,1040,Genista acanthoclada,,,Genista,Fabaceae
+,1041,Genista corsica,,,Genista,Fabaceae
+,1042,Genista hispanica,,,Genista,Fabaceae
+,1043,Genista lobelii,,,Genista,Fabaceae
+,1044,Genista pilosa,,,Genista,Fabaceae
+,1045,Genista scorpius,,,Genista,Fabaceae
+,1046,Geum montanum,,,Geum,Rosaceae
+,1047,Globularia salicina,,,Globularia,Globulariaceae
+,1048,Helianthemum canariense,,,Helianthemum,Cistaceae
+,1049,Helichrysum melaleucum,,,Helichrysum,Asteraceae
+,1050,Helichrysum stoechas,,,Helichrysum,Asteraceae
+,1051,Hieracium murorum,,,Hieracium,Asteraceae
+,1052,Hippophae rhamnoides,,,Hippophae,Elaeagnaceae
+,1053,Holcus lanatus,,,Holcus,Poaceae
+,1054,Juncus effusus,,,Juncus,Juncaceae
+,1055,Lactuca serriola,,,Lactuca,Asteraceae
+,1056,Lathyrus japonicus,,,Lathyrus,Fabaceae
+,1057,Lavandula canariensis,,,Lavandula,Lamiaceae
+,1059,Linum catharticum,,,Linum,Linaceae
+,1060,Linum suffruticosum aggr.,,,Linum,Linaceae
+,1061,Lolium perenne,,,Lolium,Poaceae
+,1062,Lonicera implexa,,,Lonicera,Caprifoliaceae
+,1063,Lotus cytisoides,,,Lotus,Fabaceae
+,1064,Lotus tenuis,,,Lotus,Fabaceae
+,1065,Lycium intricatum,,,Lycium,Solanaceae
+,1066,Matricaria maritima = Tripleurospermum maritimum aggr.,,,Matricaria,Asteraceae
+,1067,Medicago marina,,,Medicago,Fabaceae
+,1068,Mercurialis perennis,,,Mercurialis,Euphorbiaceae
+,1069,Myosotis scorpioides aggr.,,,Myosotis,Boraginaceae
+,1070,Myrica gale,,,Myrica,Myricaceae
+,1071,Narcissus assoanus,,,Narcissus,Amaryllidaceae
+,1072,Persicaria amphibia,,,Persicaria,Polygonaceae
+,1073,Phillyrea angustifolia,,,Phillyrea,Oleaceae
+,1074,Phillyrea latifolia,,,Phillyrea,Oleaceae
+,1075,Picea sitchensis,,,Picea,Pinaceae
+,1076,Pimpinella saxifraga,,,Pimpinella,Apiaceae
+,1077,Pinus mugo subsp. mugo,,,Pinus,Pinaceae
+,1078,Pinus pinaster,,,Pinus,Pinaceae
+,1079,Poa pratensis,,,Poa,Poaceae
+,1080,Poa trivialis,,,Poa,Poaceae
+,1081,Primula farinosa,,,Primula,Primulaceae
+,1082,Pseudotsuga menziesii,,,Pseudotsuga,Pinaceae
+,1083,Quercus coccifera,,,Quercus,Fagaceae
+,1084,Quercus pubescens,,,Quercus,Fagaceae
+,1085,Quercus rotundifolia,,,Quercus,Fagaceae
+,1086,Quercus suber,,,Quercus,Fagaceae
+,1087,Rhododendron hirsutum,,,Rhododendron,Ericaceae
+,1088,Rorippa amphibia,,,Rorippa,Brassicaceae
+,1089,Rosa arvensis,,,Rosa,Rosaceae
+,1090,Rubus ulmifolius,,,Rubus,Rosaceae
+,1091,Rumex crispus,,,Rumex,Polygonaceae
+,1092,Rumex obtusifolius,,,Rumex,Polygonaceae
+,1093,Ruscus aculeatus,,,Ruscus,Asparagaceae
+,1094,Salix glauca,,,Salix,Salicaceae
+,1095,Salix herbacea,,,Salix,Salicaceae
+,1096,Salix repens,,,Salix,Salicaceae
+,1097,Salix reticulata,,,Salix,Salicaceae
+,1098,Salix retusa,,,Salix,Salicaceae
+,1099,Sanguisorba officinalis,,,Sanguisorba,Rosaceae
+,1100,Senecio vulgaris,,,Senecio,Asteraceae
+,1101,Silene acaulis,,,Silene,Caryophyllaceae
+,1102,Silene uniflora,,,Silene,Caryophyllaceae
+,1103,Sonchus leptocephalus,,,Sonchus,Asteraceae
+,1104,Sonchus oleraceus,,,Sonchus,Asteraceae
+,1105,Stellaria nemorum,,,Stellaria,Caryophyllaceae
+,1106,Taraxacum besarabicum,,,Taraxacum,Asteraceae
+,1107,Taraxacum sect. Taraxacum,,,Taraxacum,Asteraceae
+,1108,Thlaspi arvense,,,Thlaspi,Brassicaceae
+,1109,Thymbra capitata,,,Thymbra,Lamiaceae
+,1110,Thymus praecox,,,Thymus,Lamiaceae
+,1111,Trifolium alpinum,,,Trifolium,Fabaceae
+,1113,Ulex minor,,,Ulex,Fabaceae
+,1114,Ulex parviflorus,,,Ulex,Fabaceae
+,1115,Vaccinium microcarpum,,,Vaccinium,Ericaceae
+,1116,Veronica hederifolia,,,Veronica,Plantaginaceae
+,1117,Veronica spicata,,,Veronica,Plantaginaceae
+,1118,Vicia angustifolia,,,Vicia,Fabaceae
+,1119,Viola sylvestris,,,Viola,Violaceae

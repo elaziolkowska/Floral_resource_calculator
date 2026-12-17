@@ -1,13 +1,9 @@
 Plant;PlantNo;AverageCover
-Acer negundo;3016;5.66
+Acer negundo;4;5.66
 Acer platanoides;5;11.30
-Elymus repens;3015;12.32
-Hypericum perforatum;1081;4.00
-Lamium album;255;4.40
-Prunus divaricata;3009;11.30
-Prunus spinosa;432;15.40
-Tilia cordata;649;12.50
-
-
-
-
+Elymus repens;812;12.32
+Hypericum perforatum;131;4.00
+Lamium album;142;4.40
+Prunus divaricata;636;11.30
+Prunus spinosa;225;15.40
+Tilia cordata;304;12.50

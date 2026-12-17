@@ -1,28 +1,26 @@
 Plant;PlantNo;AverageCover
-Aegopodium podagraria;15;0.7
-Betula pendula;65;1.4
-Cirsium arvense;110;0.5
-Cornus sanguinea;128;3.7
-Corylus avellana;132;6.8
-Crataegus monogyna;140;3.6
-Cytisus scoparius;151;3.6
-Epilobium angustifolium;1043;0.5
-Euonymus europaeus;2228;0.9
-Fragaria vesca;198;0.8
-Galium aparine;202;1.1
-Galium mollugo;204;0.7
-Glechoma hederacea;223;0.6
-Hedera helix;224;1.3
-Hypericum perforatum;1081;0.5
-Ligustrum vulgare;275;1.7
-Prunus mahaleb;428;1
-Prunus spinosa;432;12.2
-Rhamnus cathartica;2545;0.9
-Rosa canina;518;2
-Rubus caesius;1125;6.7
-Rubus fruticosus;526;5.6
-Rubus idaeus;528;5.4
-Salix caprea;535;3.7
-Sambucus nigra;557;3.2
-
-
+Aegopodium podagraria;345;0.7
+Betula pendula;32;1.4
+Cirsium arvense;619;0.5
+Cornus sanguinea;63;3.7
+Corylus avellana;68;6.8
+Crataegus monogyna;72;3.6
+Cytisus scoparius;79;3.6
+Epilobium angustifolium = Chamaenerion angustifolium;89;0.5
+Euonymus europaeus;91;0.9
+Fragaria vesca;104;0.8
+Galium aparine;909;1.1
+Galium mollugo;626;0.7
+Glechoma hederacea;119;0.6
+Hedera helix;120;1.3
+Hypericum perforatum;131;0.5
+Ligustrum vulgare;150;1.7
+Prunus mahaleb;222;1
+Prunus spinosa;225;12.2
+Rhamnus cathartica;239;0.9
+Rosa canina;252;2
+Rubus caesius;639;6.7
+Rubus fruticosus;515;5.6
+Rubus idaeus;258;5.4
+Salix caprea;265;3.7
+Sambucus nigra;272;3.2

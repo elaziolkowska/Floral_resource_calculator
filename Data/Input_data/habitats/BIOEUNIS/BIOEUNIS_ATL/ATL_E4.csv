@@ -1,18 +1,17 @@
 Plant;PlantNo;AverageCover
-Alchemilla alpigena;2024;0.8
-Calluna vulgaris;76;0.3
-Campanula rotundifolia;85;0.5
-Dethawia splendens;2190;0.7
-Galium saxatile;206;1.3
-Jasione laevis;2348;0.5
-Lotus corniculatus;286;0.5
-Pilosella officinarum;393;0.4
-Plantago alpina;2492;2.8
-Salix herbacea;1132;0.7
-Sibbaldia procumbens;2609;3
-Silene acaulis;1140;2.4
-Thalictrum alpinum;2655;1
-Thymus praecox;1152;2.6
-Trifolium alpinum;1155;1.2
-Vaccinium myrtillus;685;0.6
-
+Alchemilla alpigena;;0.8
+Calluna vulgaris;39;0.3
+Campanula rotundifolia;821;0.5
+Dethawia splendens;;0.7
+Galium saxatile;910;1.3
+Jasione laevis;;0.5
+Lotus corniculatus;630;0.5
+Pilosella officinarum;196;0.4
+Plantago alpina;;2.8
+Salix herbacea;1095;0.7
+Sibbaldia procumbens;;3
+Silene acaulis;1101;2.4
+Thalictrum alpinum;;1
+Thymus praecox;1110;2.6
+Trifolium alpinum;1111;1.2
+Vaccinium myrtillus;322;0.6

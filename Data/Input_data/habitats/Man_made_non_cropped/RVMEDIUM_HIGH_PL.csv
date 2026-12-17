@@ -1,13 +1,12 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;7.92
-Anthriscus sylvestris;41;5.2
-Artemisia vulgaris;54;12.2
-Bromus inermis  ;3018;16.5
-Capsella bursa-pastoris;1025;5.28
-Dactylis glomerata;152;14.6
-Leontodon autumnalis ;3012;7.48
-Plantago major;402;6.3
-Potentilla anserina;416;7.3
-Taraxacum officinale;634;10.9
-Trifolium repens;666;6.6
-
+Achillea millefolium;607;7.92
+Anthriscus sylvestris;355;5.2
+Artemisia vulgaris;24;12.2
+Bromus inermis;1005;16.5
+Capsella bursa-pastoris;612;5.28
+Dactylis glomerata;80;14.6
+Scorzoneroides autumnalis = Leontodon autumnalis;964;7.48
+Plantago major;853;6.3
+Potentilla anserina;635;7.3
+Taraxacum officinale;300;10.9
+Trifolium repens;311;6.6

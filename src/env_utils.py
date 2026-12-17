@@ -8,7 +8,7 @@ Public API
 ----------
 load_project_data   : load all input CSVs into a DataDirHolder
 phen_model_data_readin, prod_model_data_readin, dens_model_data_readin
-find_habitat_file
+find_habitat_file, read_habitat_composition, resolve_species_table, InputDataError
 fetch_openmeteo_temperature
 """
 
@@ -40,7 +40,7 @@ REQUIRED_INPUT_FILES = [
 
 #: Expected columns per CSV (used for validation)
 EXPECTED_COLUMNS = {
-    "species_lookup.csv":  {"SPECIES_ID", "SPECIES_NAME", "genus", "family"},
+    "species_lookup.csv":  {"PlantNo", "SPECIES_NAME", "genus", "family"},
     "FRC_phenology_input.csv": {"PlantNo", "Tbase_start", "GDD_start", "Tbase_duration", "Tupper_duration",
                                       "GDD_duration", "RELIABILITY_start", "RELIABILITY_end"},
     "production_per_floral_unit.csv": {"PlantNo", "Plant", "Pollen_ug", "Nectar_ug", "Sugar_ug"},
@@ -154,13 +154,14 @@ def read_input_data(input_data):
     input_data = Path(input_data)
 
     # --- Load CSVs -----------------------------------------------------------
-    # species_lookup.csv uses SPECIES_ID/SPECIES_NAME (the phenology pipeline's
-    # own naming) -- renamed to PlantNo/Plant here so every other function keeps
-    # working unchanged. Also contains genus and family, so no separate taxonomy
-    # file is needed. One row per SPECIES_ID is kept (subspecies entries share a
-    # SPECIES_ID and would otherwise create duplicate index values).
+    # species_lookup.csv lists every species by PlantNo (the same identifier as
+    # in the production, density, phenology and habitat files). SPECIES_NAME is
+    # renamed to Plant here so every other function keeps working unchanged.
+    # Also contains genus and family, so no separate taxonomy file is needed.
+    # One row per PlantNo is kept (name variants and subspecies entries share a
+    # PlantNo and would otherwise create duplicate index values).
     look = (pd.read_csv(input_data / "species_lookup.csv", encoding="unicode_escape")
-              .rename(columns={"SPECIES_ID": "PlantNo", "SPECIES_NAME": "Plant"})
+              .rename(columns={"SPECIES_NAME": "Plant"})
               .drop_duplicates(subset="PlantNo")
               .set_index("PlantNo"))
 
@@ -258,10 +259,10 @@ def diagnose_missing_plants(plant_names, look, prod, dens, phen):
     -------
     dict[str, list[tuple[str, str]]]
         Plant name -> list of (category_key, human-readable reason) pairs.
-        category_key is one of: "unknown", "no_production", "no_density",
-        "no_phenology", "unreliable_start", "unreliable_end" - stable keys
-        for grouping/counting, independent of the message wording. A name
-        that turns out to be fully usable after all is omitted.
+        category_key is one of: "unknown", "no_production", "no_resources",
+        "no_density", "no_phenology", "unreliable_start", "unreliable_end" -
+        stable keys for grouping/counting, independent of the message wording.
+        A name that turns out to be fully usable after all is omitted.
     """
     lookup_by_name = look.reset_index().drop_duplicates(subset="Plant").set_index("Plant")["PlantNo"]
     prod_names = set(prod["Plant"])
@@ -293,6 +294,20 @@ def diagnose_missing_plants(plant_names, look, prod, dens, phen):
             reasons.append(("no_production",
                            "No floral resource production data (missing from "
                            "production_per_floral_unit.csv)."))
+        elif plant_no in prod.index:
+            # Even if the plant name is in the production file, every resource
+            # value might have been -1 (now NaN) in the raw CSV, which
+            # read_input_data() silently excludes from df_plants_all.  Mirror
+            # that check here so the user gets an informative message.
+            prow = prod.loc[plant_no]
+            has_pollen       = pd.notna(prow["Pollen_ug"])
+            has_nectar_sugar = pd.notna(prow["Nectar_ug"]) and pd.notna(prow["Sugar_ug"])
+            if not (has_pollen or has_nectar_sugar):
+                reasons.append(("no_resources",
+                               "All floral resource production values are unknown "
+                               "(recorded as -1 in production_per_floral_unit.csv) — "
+                               "pollen must be known, or both nectar and sugar must be "
+                               "known, for the species to contribute anything to simulate."))
         if plant not in dens_names:
             reasons.append(("no_density",
                            "No floral unit density data (missing from "
@@ -452,6 +467,15 @@ def days_in_year(year):
 # ---------------------------------------------------------------------------
 
 _habitat_file_cache: dict = {}
+#: Habitats added in the current session (code -> path of a temporary file).
+#: They stay available until the app is closed unless saved permanently.
+_session_habitat_files: dict = {}
+
+
+def register_session_habitat(code, path):
+    """Make a habitat composition file known to find_habitat_file()."""
+    _session_habitat_files[code] = str(path)
+    _habitat_file_cache[code] = str(path)
 
 
 def build_habitat_file_cache(input_data):
@@ -466,6 +490,7 @@ def build_habitat_file_cache(input_data):
         return
     for path in habitats_root.rglob("*.csv"):
         _habitat_file_cache[path.stem] = str(path)
+    _habitat_file_cache.update(_session_habitat_files)
 
 
 def find_habitat_file(input_data, hab):
@@ -490,6 +515,244 @@ def find_habitat_file(input_data, hab):
             return path
 
     raise FileNotFoundError(f"Habitat file '{target}' not found under {habitats_root}.")
+
+
+# ---------------------------------------------------------------------------
+# Species identity: every user-facing species table is matched by PlantNo
+# ---------------------------------------------------------------------------
+# Habitat composition files and observed-phenology files must carry a PlantNo
+# column (the identifier used in species_lookup.csv, the production, density
+# and phenology files). Matching by the integer ID rather than by the species
+# name means a spelling difference (case, a trailing space, a synonym) can no
+# longer silently drop a species from a simulation.
+#
+# resolve_species_table() checks each row:
+#   1. a valid PlantNo is used as is, and the Plant name is replaced by the
+#      FRC name for that PlantNo (a misspelt name is reported); if the name is
+#      a DIFFERENT database species, the row is contradictory and is skipped;
+#   2. an empty or unknown PlantNo is looked up from the name (ignoring case,
+#      extra spaces and listed synonyms) and reported;
+#   3. a species that cannot be resolved keeps its name, gets no PlantNo and
+#      is later reported as "not in the database".
+
+#: Columns that must be present in user species tables.
+HABITAT_REQUIRED_COLUMNS = ("Plant", "PlantNo", "AverageCover")
+PHENOLOGY_REQUIRED_COLUMNS = ("Plant", "PlantNo", "Year", "Fstart_DOY", "Fend_DOY",
+                              "Fstartpeak_DOY", "Fendpeak_DOY")
+
+
+
+class InputDataError(ValueError):
+    """A user input file has the wrong structure. The app shows only the
+    message (no traceback), since it is a problem with the file, not a bug."""
+
+
+_species_index_cache: dict = {}
+_habitat_read_cache: dict = {}
+_ambiguous_names: dict = {}
+
+
+def _norm_name(s):
+    """Case- and whitespace-insensitive key for a species name."""
+    return " ".join(str(s).replace("\xa0", " ").split()).casefold()
+
+
+def _name_variants(name):
+    """The name itself plus each part of 'A = B' / 'A (= B)' synonym names."""
+    name = str(name)
+    out = {name}
+    if "=" in name:
+        for part in name.replace("(", " ").replace(")", " ").split("="):
+            if part.strip():
+                out.add(part.strip())
+    return out
+
+
+def species_index(input_data):
+    """
+    Build (once per Input_data folder) the PlantNo -> FRC name map and the
+    normalised-name -> PlantNo map used by resolve_species_table().
+
+    Returns
+    -------
+    canon : dict[int, str]
+        PlantNo -> name used throughout the tool (the name in
+        production_per_floral_unit.csv; species_lookup.csv if absent there).
+    by_name : dict[str, int]
+        Normalised name (and synonym) -> PlantNo. Names shared by two
+        PlantNo values are left out, so they can only be matched by PlantNo.
+    """
+    input_data = Path(input_data)
+    key = str(input_data.resolve())
+    if key in _species_index_cache:
+        return _species_index_cache[key]
+
+    sources = []   # (PlantNo, name), in priority order
+    prod_path = input_data / "production_per_floral_unit.csv"
+    dens_path = input_data / "floral_unit_density.csv"
+    look_path = input_data / "species_lookup.csv"
+    if prod_path.exists():
+        p = pd.read_csv(prod_path, sep=";")
+        sources += list(zip(p["PlantNo"], p["Plant"]))
+    if dens_path.exists():
+        d = pd.read_csv(dens_path, sep=";")
+        sources += list(zip(d["PlantNo"], d["Plant"]))
+    if look_path.exists():
+        lk = pd.read_csv(look_path, encoding="unicode_escape")
+        sources += list(zip(lk["PlantNo"], lk["SPECIES_NAME"]))
+        if "SUBSPECIES_NAME" in lk.columns:
+            sources += [(n, s) for n, s in zip(lk["PlantNo"], lk["SUBSPECIES_NAME"])
+                        if pd.notna(s) and str(s).strip()]
+
+    canon, by_name, ambiguous = {}, {}, set()
+    for pno, name in sources:
+        if pd.isna(pno) or pd.isna(name):
+            continue
+        pno = int(pno)
+        canon.setdefault(pno, " ".join(str(name).split()))
+        for v in _name_variants(name):
+            k = _norm_name(v)
+            if k in by_name and by_name[k] != pno:
+                ambiguous.add(k)
+            by_name.setdefault(k, pno)
+    for k in ambiguous:
+        by_name.pop(k, None)
+    _ambiguous_names[key] = ambiguous
+
+    _species_index_cache[key] = (canon, by_name)
+    return canon, by_name
+
+
+def resolve_species_table(df, input_data, required=HABITAT_REQUIRED_COLUMNS,
+                          what="file"):
+    """
+    Check the required columns and resolve every row to a PlantNo.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Habitat composition or observed-phenology table.
+    input_data : str or Path
+        Input_data folder (for species_lookup.csv and the production file).
+    required : sequence of str
+        Columns that must be present (PlantNo is always required).
+    what : str
+        Short description of the file, used in messages.
+
+    Returns
+    -------
+    df : pd.DataFrame
+        Copy with PlantNo as a nullable integer and Plant set to the FRC name.
+    messages : list[str]
+        Warnings and notes about rows that were corrected or not resolved.
+
+    Raises
+    ------
+    InputDataError
+        If a required column (including PlantNo) is missing.
+    """
+    df = df.copy()
+    df.columns = [str(c).strip() for c in df.columns]
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        raise InputDataError(
+            f"The {what} is missing the required column(s) {', '.join(missing)}. "
+            f"Required columns: {', '.join(required)}. "
+            f"Found: {', '.join(map(str, df.columns))}. PlantNo is the species "
+            "identifier from species_lookup.csv; leave it empty only for species "
+            "that are not in the FRC database.")
+
+    canon, by_name = species_index(input_data)
+    df["Plant"] = df["Plant"].astype("string").str.replace("\xa0", " ").str.strip()
+    raw_no = pd.to_numeric(df["PlantNo"], errors="coerce")
+
+    msgs, new_names, new_nos = [], [], []
+    for name, raw, pno in zip(df["Plant"], df["PlantNo"], raw_no):
+        name_s = "" if pd.isna(name) else str(name)
+        by_nm = by_name.get(_norm_name(name_s)) if name_s else None
+        if pd.notna(pno) and float(pno).is_integer() and int(pno) in canon:
+            pno = int(pno)
+            if name_s and by_nm is not None and by_nm != pno:
+                # The name is a different database species: the row is
+                # contradictory, so neither is guessed and it is skipped.
+                msgs.append(f"'{name_s}' has PlantNo {pno}, which is "
+                            f"'{canon[pno]}' in the database ('{name_s}' is PlantNo "
+                            f"{by_nm}). The row was NOT used - please correct "
+                            f"the PlantNo or the name.")
+                new_names.append(None); new_nos.append(pd.NA)
+                continue
+            if name_s and _norm_name(name_s) != _norm_name(canon[pno]) and by_nm is None:
+                msgs.append(f"'{name_s}' (PlantNo {pno}) is named "
+                            f"'{canon[pno]}' in the database; PlantNo {pno} was used.")
+            new_names.append(canon[pno]); new_nos.append(pno)
+            continue
+        given = "" if pd.isna(raw) or str(raw).strip() == "" else str(raw).strip()
+        if pd.notna(pno) and float(pno).is_integer():
+            given = str(int(pno))
+        if by_nm is not None:
+            if given:
+                msgs.append(f"'{name_s}': PlantNo {given} is not in the database; "
+                            f"PlantNo {by_nm} was taken from the species name.")
+            else:
+                msgs.append(f"'{name_s}': PlantNo was empty; PlantNo {by_nm} "
+                            f"('{canon[by_nm]}') was taken from the species name.")
+            new_names.append(canon[by_nm]); new_nos.append(by_nm)
+        elif name_s and _norm_name(name_s) in _ambiguous_names.get(
+                str(Path(input_data).resolve()), set()):
+            msgs.append(f"'{name_s}'" + (f" (PlantNo {given})" if given else "")
+                        + " matches more than one PlantNo in the database; please "
+                        "give a valid PlantNo. It will not be simulated.")
+            new_names.append(name_s); new_nos.append(pd.NA)
+        else:
+            if name_s:
+                msgs.append(f"'{name_s}'" + (f" (PlantNo {given})" if given else "")
+                            + " is not in the FRC database and will not be simulated.")
+            new_names.append(name_s or None); new_nos.append(pd.NA)
+
+    df["Plant"] = new_names
+    df["PlantNo"] = pd.array(new_nos, dtype="Int64")
+    return df, msgs
+
+
+def _read_species_csv(path):
+    """Read a CSV whose separator (; , or tab) is detected from the header."""
+    raw = Path(path).read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("latin-1")
+    header = text.splitlines()[0] if text.strip() else ""
+    counts = {s: header.count(s) for s in (";", ",", "\t")}
+    sep = max(counts, key=counts.get) if max(counts.values()) > 0 else ";"
+    import io
+    return pd.read_csv(io.StringIO(text), sep=sep)
+
+
+def read_habitat_composition(path, input_data, with_messages=False):
+    """
+    Read a habitat composition CSV (Plant; PlantNo; AverageCover) and resolve
+    its species by PlantNo (see resolve_species_table). Rows that end up with
+    the same species (e.g. two names of one PlantNo) are merged and their
+    covers summed. Results are cached per file and modification time.
+    """
+    path = Path(path)
+    key = (str(path.resolve()), path.stat().st_mtime_ns, str(Path(input_data).resolve()))
+    if key not in _habitat_read_cache:
+        raw = _read_species_csv(path)
+        df, msgs = resolve_species_table(raw, input_data, HABITAT_REQUIRED_COLUMNS,
+                                         what=f"habitat file {path.name}")
+        df["AverageCover"] = pd.to_numeric(df["AverageCover"], errors="coerce")
+        df = df[df["Plant"].notna()]
+        if df["Plant"].duplicated().any():
+            dups = sorted(df.loc[df["Plant"].duplicated(), "Plant"].unique())
+            msgs.append("Rows for the same species were merged (covers summed): "
+                        + ", ".join(dups) + ".")
+            df = (df.groupby(["Plant"], sort=False, as_index=False)
+                    .agg(PlantNo=("PlantNo", "first"), AverageCover=("AverageCover", "sum")))
+        df = df[["Plant", "PlantNo", "AverageCover"]].reset_index(drop=True)
+        _habitat_read_cache[key] = (df, msgs)
+    df, msgs = _habitat_read_cache[key]
+    return (df.copy(), list(msgs)) if with_messages else df.copy()
 
 
 # ---------------------------------------------------------------------------

@@ -1,17 +1,14 @@
 Plant;PlantNo;AverageCover
 Acer platanoides;5;13.8
-Aegopodium podagraria;15;9
-Ballota nigra;2084;4.2
-Betula pendula;65;11.7
-Dactylis glomerata;152;4.1
-Elymus repens;3015;5
-Fragaria vesca;198;5.7
-Glechoma hederacea;223;10
-Lamium album;255;5.28
-Prunus divaricata;3009;16
-Prunus spinosa;432;8.8
-Salix caprea;535;8.52
-Tilia cordata;649;9.02
-
-
-
+Aegopodium podagraria;345;9
+Ballota nigra;609;4.2
+Betula pendula;32;11.7
+Dactylis glomerata;80;4.1
+Elymus repens;812;5
+Fragaria vesca;104;5.7
+Glechoma hederacea;119;10
+Lamium album;142;5.28
+Prunus divaricata;636;16
+Prunus spinosa;225;8.8
+Salix caprea;265;8.52
+Tilia cordata;304;9.02

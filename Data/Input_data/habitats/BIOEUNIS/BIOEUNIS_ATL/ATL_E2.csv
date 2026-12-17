@@ -1,31 +1,28 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;1.6
-Agrostis capillaris;1000;7.8
-Anthriscus sylvestris;41;0.5
-Bellis perennis;1015;1.2
-Cardamine pratensis;89;0.3
-Centaurea nigra;97;0.9
-Cirsium arvense;110;0.7
-Dactylis glomerata;152;3.9
-Festuca rubra aggr.;1060;12.5
-Heracleum sphondylium;230;0.8
-Holcus lanatus;1080;6.5
-Hypochaeris radicata;240;1.2
-Leucanthemum vulgare;270;0.5
-Lolium perenne;1090;6.2
-Lotus corniculatus;286;1.9
-Plantago lanceolata;401;4.1
-Plantago major;402;0.8
-Poa trivialis;2496;3.5
-Polygonum aviculare aggr.;409;1.3
-Prunella vulgaris;424;0.8
-Ranunculus acris;496;1.3
-Ranunculus repens;500;2
-Rumex acetosa;1127;1.4
-Scorzoneroides autumnalis;1139;0.7
-Taraxacum officinale;634;1.3
-Trifolium pratense;664;2.1
-Trifolium repens;666;4.7
-
-
-
+Achillea millefolium;607;1.6
+Agrostis capillaris;988;7.8
+Anthriscus sylvestris;355;0.5
+Bellis perennis;29;1.2
+Cardamine pratensis;42;0.3
+Centaurea nigra;887;0.9
+Cirsium arvense;619;0.7
+Dactylis glomerata;80;3.9
+Festuca rubra;1037;12.5
+Heracleum sphondylium;915;0.8
+Holcus lanatus;1053;6.5
+Hypochaeris radicata;921;1.2
+Leucanthemum vulgare;148;0.5
+Lolium perenne;1061;6.2
+Lotus corniculatus;630;1.9
+Plantago lanceolata;681;4.1
+Plantago major;853;0.8
+Poa trivialis;1080;3.5
+Polygonum aviculare aggr.;947;1.3
+Prunella vulgaris;499;0.8
+Ranunculus acris;234;1.3
+Ranunculus repens;637;2
+Rumex acetosa;840;1.4
+Scorzoneroides autumnalis = Leontodon autumnalis;964;0.7
+Taraxacum officinale;300;1.3
+Trifolium pratense;310;2.1
+Trifolium repens;311;4.7

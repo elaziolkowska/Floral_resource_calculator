@@ -1,10 +1,10 @@
 Plant;PlantNo;AverageCover
-Andromeda polifolia;2036;2.0
-Betula pubescens;66;1.0
-Calluna vulgaris;76;10.0
-Pinus sylvestris;396;1.0
-Rhododendron tomentosum;1121;3.0
-Vaccinium myrtillus;685;3.0
-Vaccinium oxycoccos;686;8.0
-Vaccinium uliginosum;1162;6.0
-Vaccinium vitis-idaea;687;2.0
+Andromeda polifolia;590;2.0
+Betula pubescens;33;1.0
+Calluna vulgaris;39;10.0
+Pinus sylvestris;199;1.0
+Rhododendron tomentosum = Ledum palustre;665;3.0
+Vaccinium myrtillus;322;3.0
+Vaccinium oxycoccos;323;8.0
+Vaccinium uliginosum;673;6.0
+Vaccinium vitis-idaea;324;2.0

@@ -26,29 +26,31 @@ _QUAL_BADGE, _QUAL_LEGEND            : phenology-model quality-tier styling/lege
 _make_quality_html                   : per-species phenology quality table
 _filtered_species                    : species list filtered by quality tier
 _hab_filter_counts                   : per-quality-tier species counts for a set of habitats
+_not_simulated_html                  : species -> reason(s) table for one habitat's unusable species
 _hab_quality_summary_html            : per-habitat summary table wrapper (habitat-code aware)
-_landscape_quality_html              : per-habitat summary table + collapsible detail (name-based)
+_landscape_quality_html              : per-habitat summary table + per-habitat detail data (name-based)
 """
 
 import pandas as pd
 
-from env_utils import find_habitat_file, diagnose_missing_plants
+from env_utils import find_habitat_file, diagnose_missing_plants, read_habitat_composition
 
 
 # ---------------------------------------------------------------------------
 # HTML status helpers
 # ---------------------------------------------------------------------------
 
-def _ok(msg):   return f'<span style="color:#2a7a2a">✅ {msg}</span>'
+def _ok(msg):   return f'<span style="color:#5E6B2A">✅ {msg}</span>'
 def _warn(msg): return f'<span style="color:#b85c00">⚠️  {msg}</span>'
 def _err(msg):  return f'<span style="color:#c0392b">❌ {msg}</span>'
 
 _TABLE_BORDER    = "1px solid #ddd"     # very light gray cell boundaries, shared by all tables below
-_TABLE_HEADER_BG = "#e4eaf7"            # header row background, matching the habitat summary table
+_TABLE_HEADER_BG = "#EFE0BE"            # header row background, matching the habitat summary table
 
 _EXCLUSION_CATEGORY_LABELS = [
     ("unknown",           "Species outside of pre-defined list"),
     ("no_production",     "No production data"),
+    ("no_resources",      "No pollen, nectar or sugar value known"),
     ("no_density",         "No density data"),
     ("no_phenology",       "No phenology data"),
     ("unreliable_start",   "Unreliable flowering-start model"),
@@ -127,6 +129,36 @@ def _missing_plants_html(plant_names, holder, heading="Species excluded from sim
         f"<tr>{detail_header}</tr>{''.join(detail_rows)}</table></details>"
         f"</div>")
 
+
+def _not_simulated_html(plant_names, holder):
+    """
+    Simple species -> reason(s) table for species that are listed in a
+    single habitat's composition but can't be modelled (missing or
+    unreliable data - see diagnose_missing_plants). One row per species
+    with its reason(s) joined together; at single-habitat scope the list
+    is usually short enough not to need _missing_plants_html's fuller
+    category-count + tick-matrix treatment (that one is still used for the
+    combined, cross-habitat exclusions breakdown elsewhere).
+    """
+    if not plant_names:
+        return ""
+    diagnosis = diagnose_missing_plants(sorted(plant_names), holder.look, holder.prod,
+                                        holder.dens, holder.phen)
+    if not diagnosis:
+        return ""
+
+    _th = (f"padding:4px 8px;text-align:left;background:{_TABLE_HEADER_BG};"
+          f"border:{_TABLE_BORDER}")
+    _td = f"padding:4px 8px;border:{_TABLE_BORDER}"
+    rows = "".join(
+        f"<tr><td style='{_td}'><b>{plant}</b></td>"
+        f"<td style='{_td}'>{'; '.join(msg for _key, msg in reasons)}</td></tr>"
+        for plant, reasons in sorted(diagnosis.items()))
+    return (
+        f"<table style='margin:4px 0;border-collapse:collapse;font-size:12px;"
+        f"max-width:780px'><tr><th style='{_th}'>Species</th>"
+        f"<th style='{_th}'>Reason</th></tr>{rows}</table>")
+
 def _gdd_fallback_html(fallbacks):
     """
     Render the "used end-of-year fallback" plant-year list as a collapsed
@@ -169,10 +201,18 @@ def _gdd_fallback_html(fallbacks):
         f"<tr>{header}</tr>{rows}</table></details>"
         f"</div>")
 
-def _step_html(n, title):
-    return (f'<div style="border-left:3px solid #4A90D9;padding:4px 10px;'
+def _step_html(n, title, status="", status_kind=""):
+    """Step header. `status` (optional) is shown after the title; status_kind
+    is 'ok' (green), 'req' (amber) or '' (grey). The id lets the step
+    navigator bar link to the header."""
+    col = {"ok": "#5E6B2A", "req": "#8a5a00"}.get(status_kind, "#666")
+    st = (f'<span style="font-size:12px;font-weight:400;color:{col};margin-left:10px">'
+          f'{status}</span>') if status else ""
+    return (f'<a id="frc-step-{n}" style="display:block;height:0;position:relative;top:-70px;'
+            f'visibility:hidden"></a>'
+            f'<div style="border-left:3px solid #A03232;padding:4px 10px;'
             f'margin:14px 0 6px;font-size:14px;font-weight:500;">'
-            f'Step {n}: {title}</div>')
+            f'Step {n}: {title}{st}</div>')
 
 
 # ---------------------------------------------------------------------------
@@ -187,10 +227,7 @@ _QUAL_BADGE = {
     "unreliable_no_valid_fit": "<span style='color:#dc2626;font-weight:bold'>⛔ no valid fit - use with caution</span>",
 }
 
-_QUAL_LEGEND = (
-    "<div style='font-size:12px;background:#f8f9fa;border:1px solid #dee2e6;"
-    "border-radius:6px;padding:8px 12px;margin:4px 0;max-width:780px'>"
-    "<b>Phenology model quality legend</b><br>"
+_QUAL_LEGEND_INNER = (
     "<span style='color:#1a7f37;font-weight:bold'>✅ reliable</span>"
     " - real per-species fit; good fit quality; RMSE- and MAE-based selection agree"
     " &nbsp;|&nbsp;"
@@ -225,6 +262,24 @@ _QUAL_LEGEND = (
     "<b>T_upper</b>: temperature above which growth is suppressed (End stage only)"
     "<br><b>RMSE / MAE</b>: model prediction error in days (lower = better)"
     " &nbsp;|&nbsp; <b>n</b>: number of observations used to fit the model"
+)
+
+# Wrapped version used where the legend stands alone with its own visible
+# title (e.g. printed inline in the simulation log) - the Accordion-based
+# one in the species-selection UI uses _QUAL_LEGEND_BODY instead, since the
+# Accordion's own header already carries the title.
+_QUAL_LEGEND = (
+    "<div style='font-size:12px;background:#F6EFD9;border:1px solid #E3D6B0;"
+    "border-radius:6px;padding:8px 12px;margin:4px 0;max-width:780px'>"
+    "<b>Phenology model quality legend</b><br>"
+    + _QUAL_LEGEND_INNER +
+    "</div>"
+)
+
+_QUAL_LEGEND_BODY = (
+    "<div style='font-size:12px;background:#F6EFD9;border:1px solid #E3D6B0;"
+    "border-radius:6px;padding:8px 12px;margin:4px 0;max-width:780px'>"
+    + _QUAL_LEGEND_INNER +
     "</div>"
 )
 
@@ -253,16 +308,16 @@ def _make_quality_html(selected_plants, df_plants_all, phen_gdd):
         rows.append(
             f"<tr>"
             f"<td rowspan='2' style='font-weight:bold;padding:4px 8px;"
-            f"border:{_TABLE_BORDER};border-top:2px solid #c0cfe8;vertical-align:middle'>{plant}</td>"
-            f"<td style='padding:2px 8px;color:#555;border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>Onset</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_QUAL_BADGE.get(rs, rs)}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_f(p.get('RMSE_start_days'), 'd')}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_f(p.get('MAE_start_days'), 'd')}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_n(p.get('n_used_start'))}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_f(p.get('GDD_start'), ' GDD')}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>{_f(p.get('Tbase_start'), '°C')}</td>"
-            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #c0cfe8'>-</td></tr>"
-            f"<tr style='background:#fafafa'>"
+            f"border:{_TABLE_BORDER};border-top:2px solid #D9CFAE;vertical-align:middle'>{plant}</td>"
+            f"<td style='padding:2px 8px;color:#555;border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>Onset</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_QUAL_BADGE.get(rs, rs)}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_f(p.get('RMSE_start_days'), 'd')}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_f(p.get('MAE_start_days'), 'd')}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_n(p.get('n_used_start'))}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_f(p.get('GDD_start'), ' GDD')}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>{_f(p.get('Tbase_start'), '°C')}</td>"
+            f"<td style='border:{_TABLE_BORDER};border-top:2px solid #D9CFAE'>-</td></tr>"
+            f"<tr style='background:#FBF7EA'>"
             f"<td style='padding:2px 8px 5px;color:#555;border:{_TABLE_BORDER}'>End</td>"
             f"<td style='border:{_TABLE_BORDER}'>{_QUAL_BADGE.get(re, re)}</td>"
             f"<td style='border:{_TABLE_BORDER}'>{_f(p.get('RMSE_end_days'), 'd')}</td>"
@@ -324,24 +379,25 @@ def _filtered_species(df_plants_all, phen_gdd, qual_level):
             out.append(row["plant"])
     return sorted(out)
 
-def _hab_quality_summary_html(hab_codes, hab_list, input_data, full_sp, phen_gdd):
+def _hab_quality_summary_html(hab_codes, hab_list, input_data, holder):
     """
-    Per-habitat quality table + per-species detail tables, one per habitat.
+    Per-habitat quality table + per-habitat detail data, one entry per
+    habitat.
 
     Returns
     -------
-    (summary_html, details_html, note_html) : tuple[str, str, str]
+    (summary_html, detail_items, note_html) : tuple[str, list[dict], str]
         See _landscape_quality_html() - this is a thin pass-through that
         just resolves habitat codes to display names first.
     """
-    if phen_gdd is None or phen_gdd.empty or full_sp.empty:
-        return "", "", ""
+    if holder.phen is None or holder.phen.empty or holder.df_plants_all.empty:
+        return "", [], ""
 
     code_to_name = dict(zip(hab_list["Habitat_code"], hab_list["Habitat_name"]))
     hab_names    = [code_to_name.get(str(c), str(c)) for c in hab_codes]
 
     return _landscape_quality_html(
-        hab_codes, hab_names, input_data, full_sp, phen_gdd)
+        hab_codes, hab_names, input_data, holder)
 
 
 def _hab_filter_counts(hab_codes, input_data, full_sp, phen_gdd):
@@ -357,7 +413,7 @@ def _hab_filter_counts(hab_codes, input_data, full_sp, phen_gdd):
     for code in hab_codes:
         try:
             hf = find_habitat_file(input_data, code)
-            hdf = pd.read_csv(hf, sep=";")
+            hdf = read_habitat_composition(hf, input_data)
             hab_plants.update(p for p in hdf["Plant"] if p in sp_set)
         except Exception:
             pass
@@ -375,32 +431,45 @@ def _hab_filter_counts(hab_codes, input_data, full_sp, phen_gdd):
     }
 
 
-def _landscape_quality_html(hab_codes, hab_names, input_data, full_sp, phen_gdd):
+def _landscape_quality_html(hab_codes, hab_names, input_data, holder):
     """
-    Per-habitat quality summary table + collapsible per-species detail
-    blocks, returned as separate pieces so callers can interleave other
-    content (e.g. an exclusions breakdown) between them.
+    Per-habitat quality summary table + per-habitat detail data, returned
+    as separate pieces so callers can interleave other content (e.g. an
+    exclusions breakdown) and render the per-habitat details as widgets
+    (composition pie chart, not-simulated species, quality table) rather
+    than static HTML.
 
     Returns
     -------
-    (summary_html, details_html, note_html) : tuple[str, str, str]
-        Any piece may be "" if there's nothing to show for it.
+    (summary_html, detail_items, note_html) : tuple[str, list[dict], str]
+        summary_html and note_html may be "" if there's nothing to show.
+        detail_items is a list of dicts, one per habitat that has data:
+            {"code": str, "name": str, "n_sim": int, "cover_map": dict,
+             "not_sim_html": str, "n_not_sim": int, "table_html": str}
+        - cover_map is {plant_name: average_cover_percent} for ALL
+          species listed in that habitat's own CSV (simulated or not),
+          for a full composition pie chart.
+        - table_html / n_sim cover only species that could be simulated;
+          not_sim_html / n_not_sim cover the rest, with reasons.
     """
+    full_sp, phen_gdd = holder.df_plants_all, holder.phen
     if phen_gdd is None or phen_gdd.empty or full_sp.empty:
-        return "", "", ""
+        return "", [], ""
 
     sp_set = set(full_sp["plant"])
     CATS   = ["reliable", "assumed_default", "low_confidence", "unreliable_poor_fit"]
     rows_html  = []
-    detail_blocks = []
+    detail_items = []
     any_poor   = False
 
     for code, name in zip(hab_codes, hab_names):
         try:
             hf  = find_habitat_file(input_data, code)
-            hdf = pd.read_csv(hf, sep=";")
+            hdf = read_habitat_composition(hf, input_data)
             total_in_hab = len(hdf["Plant"].dropna())
             plants = [p for p in hdf["Plant"] if p in sp_set]
+            not_sim_plants = [p for p in hdf["Plant"] if p not in sp_set]
+            full_cover_map = dict(zip(hdf["Plant"], hdf["AverageCover"]))
         except Exception:
             continue
 
@@ -441,18 +510,24 @@ def _landscape_quality_html(hab_codes, hab_names, input_data, full_sp, phen_gdd)
             + "".join(_cell(counts[c], c) for c in CATS) +
             "</tr>")
 
-        # Collapsible per-species detail for this habitat
-        sp_table = _make_quality_html(sorted(plants), full_sp, phen_gdd)
-        if sp_table:
-            detail_blocks.append(
-                f"<details style='margin:3px 0'>"
-                f"<summary style='cursor:pointer;font-size:12px;color:#2a5fa5'>"
-                f"{name} ({n_sim} species)</summary>"
-                + sp_table +
-                "</details>")
+        # Per-habitat detail data: quality table for simulated species,
+        # reasons for the rest, and the full composition for the pie
+        # chart. The caller renders these as widgets (see
+        # _make_hab_detail_accordions in io_utils.py).
+        sp_table     = _make_quality_html(sorted(plants), full_sp, phen_gdd)
+        not_sim_html = _not_simulated_html(not_sim_plants, holder)
+        detail_items.append({
+            "code": code,
+            "name": name,
+            "n_sim": n_sim,
+            "cover_map": full_cover_map,
+            "not_sim_html": not_sim_html,
+            "n_not_sim": len(not_sim_plants),
+            "table_html": sp_table,
+        })
 
     if not rows_html:
-        return "", "", ""
+        return "", [], ""
 
     note_html = ("<div style='font-size:12px;margin:6px 0'><i>Note: ⛔ poor fit "
                 "species are included but their phenology predictions may be "
@@ -462,15 +537,15 @@ def _landscape_quality_html(hab_codes, hab_names, input_data, full_sp, phen_gdd)
         "<div style='font-size:12px;max-width:900px;margin:4px 0'>"
         "<table style='border-collapse:collapse;width:100%'>"
         "<thead>"
-        "<tr style='background:#e4eaf7;text-align:center'>"
+        "<tr style='background:#EFE0BE;text-align:center'>"
         f"<th rowspan='2' style='text-align:left;padding:4px 8px;border:{_TABLE_BORDER}'>Habitat</th>"
         f"<th rowspan='2' style='padding:4px 8px;border:{_TABLE_BORDER}'>Total species<br>in habitat</th>"
         f"<th rowspan='2' style='padding:4px 8px;border:{_TABLE_BORDER}'>Species<br>in simulation</th>"
-        f"<th colspan='4' style='padding:4px 8px;border:{_TABLE_BORDER};border-left:2px solid #c0c8e0'>"
+        f"<th colspan='4' style='padding:4px 8px;border:{_TABLE_BORDER};border-left:2px solid #D9CFAE'>"
         "Phenology model reliability</th>"
         "</tr>"
-        "<tr style='background:#eef0f8;text-align:center'>"
-        f"<th style='padding:3px 8px;border:{_TABLE_BORDER};border-left:2px solid #c0c8e0;"
+        "<tr style='background:#F6EFD9;text-align:center'>"
+        f"<th style='padding:3px 8px;border:{_TABLE_BORDER};border-left:2px solid #D9CFAE;"
         f"color:#1a7f37'>✅ reliable</th>"
         f"<th style='padding:3px 8px;border:{_TABLE_BORDER};color:#856404'>≈ assumed default</th>"
         f"<th style='padding:3px 8px;border:{_TABLE_BORDER};color:#9a3412'>⚠ low conf.</th>"
@@ -480,11 +555,4 @@ def _landscape_quality_html(hab_codes, hab_names, input_data, full_sp, phen_gdd)
         "</tbody></table></div>"
     )
 
-    details_html = (
-        "<div style='margin-top:8px;font-size:12px'>"
-        "<b>Phenology modelling details by habitat</b> (click to expand):<br>"
-        + "".join(detail_blocks) +
-        "</div>" if detail_blocks else ""
-    )
-
-    return summary_html, details_html, note_html
+    return summary_html, detail_items, note_html

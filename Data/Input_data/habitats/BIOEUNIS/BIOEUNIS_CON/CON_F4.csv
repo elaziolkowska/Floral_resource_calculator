@@ -1,17 +1,14 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;0.6
-Calluna vulgaris;76;40.4
-Campanula rotundifolia;85;0.4
-Cytisus scoparius;151;0.4
-Erica tetralix;177;3
-Galium saxatile;206;0.7
-Genista pilosa;1070;4.8
-Hypericum perforatum;1081;0.3
-Pilosella officinarum;393;1.2
-Potentilla erecta;417;1.6
-Ulex minor;1159;1.3
-Vaccinium myrtillus;685;10.1
-Vaccinium vitis-idaea;687;2.4
-
-
-
+Achillea millefolium;607;0.6
+Calluna vulgaris;39;40.4
+Campanula rotundifolia;821;0.4
+Cytisus scoparius;79;0.4
+Erica tetralix;905;3
+Galium saxatile;910;0.7
+Genista pilosa;1044;4.8
+Hypericum perforatum;131;0.3
+Pilosella officinarum;196;1.2
+Potentilla erecta;857;1.6
+Ulex minor;1113;1.3
+Vaccinium myrtillus;322;10.1
+Vaccinium vitis-idaea;324;2.4

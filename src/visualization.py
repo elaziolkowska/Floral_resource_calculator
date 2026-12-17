@@ -1,6 +1,7 @@
 ### This includes visualizations
 
 import datetime
+import re
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
@@ -49,12 +50,18 @@ def _make_doy_slider(value, description):
     lbl = widgets.Label(
         value=f"DOY {value} - {_doy_to_date(value)}",
         layout=widgets.Layout(min_width="120px"))
+    info_icon = widgets.HTML(
+        "<span title='Calendar date uses a fixed non-leap-year reference, so day "
+        "numbers and dates run one day apart from a leap year’s own calendar "
+        "(e.g. DOY 365 = Dec 30, DOY 366 = Dec 31).' "
+        "style='cursor:help;color:#888;font-size:13px;'>ⓘ</span>",
+        layout=widgets.Layout(width="18px"))
 
     def _update(change):
         lbl.value = f"DOY {change['new']} - {_doy_to_date(change['new'])}"
 
     slider.observe(_update, names="value")
-    return slider, widgets.HBox([slider, lbl])
+    return slider, widgets.HBox([slider, lbl, info_icon])
 
 
 # ---------------------------------------------------------------------------
@@ -121,6 +128,49 @@ def _build_hover_text(hab_name_grid, prod_map):
     return text.values.reshape(hab_name_grid.shape)
 
 
+#: Percentile used to cap the colorbar's upper bound (see _clipped_zmax) -
+#: 98 means the top 2% of values are compressed into the top colour rather
+#: than stretching the whole scale out to whatever the single highest pixel
+#: (static view) or single highest day (animation) happens to be.
+_COLORSCALE_CLIP_PERCENTILE = 98
+
+
+def _clipped_zmax(values, percentile=_COLORSCALE_CLIP_PERCENTILE, floor=1e-6):
+    """
+    Colorbar upper bound for a production heatmap/animation, capped at a
+    high percentile of the valid (non-NaN) values rather than their raw
+    max.
+
+    One outlier - a single unusually productive pixel in a static map, or
+    a single unusually productive day shared across a whole animation's
+    common colour scale - would otherwise stretch zmax out so far that
+    every other, more typical pixel/day reads as pale/washed-out on the
+    same scale. Capping at a high percentile keeps the scale representative
+    of the bulk of the data; genuinely higher values are still shown, just
+    clamped to the top colour instead of each getting their own shade.
+
+    Returns
+    -------
+    zmax : float
+    is_clipped : bool - True if the true max exceeds the returned zmax
+        (i.e. clipping actually changed anything), so callers can decide
+        whether to flag it (e.g. an "extend" colorbar arrow, or a note in
+        the title) - no point flagging it when nothing was actually capped.
+    """
+    values = np.asarray(values, dtype=float).ravel()
+    values = values[~np.isnan(values)]
+    if values.size == 0:
+        return floor, False
+    true_max = float(values.max())
+    zmax = max(float(np.percentile(values, percentile)), floor)
+    # Never clip below the true max for tiny samples (e.g. a single-habitat
+    # landscape on one day) - a percentile of a handful of points can land
+    # right at or above the max anyway, but guard against float rounding
+    # putting it a hair under.
+    is_clipped = true_max > zmax * 1.0001
+    return zmax, is_clipped
+
+
 def _build_single_day_figure(raster_array, val_to_hab, curves_year,
                               resource_col, doy, colorscale, title):
     """
@@ -170,7 +220,9 @@ def _build_single_day_figure(raster_array, val_to_hab, curves_year,
     hab_name_grid = _build_hab_name_grid(ra, val_to_hab)
     pm = _build_production_raster(ra, val_to_hab, hab_prod)
     valid = pm[~np.isnan(pm)]
-    zmax  = max(float(valid.max()) if valid.size else 1.0, 1e-6)
+    zmax, is_clipped = _clipped_zmax(valid)
+    cbar_title = (f"mg/m²<br><sup>(top {100 - _COLORSCALE_CLIP_PERCENTILE}% clipped)</sup>"
+                  if is_clipped else "mg/m²")
 
     try:
         import plotly.colors as _pc
@@ -185,7 +237,7 @@ def _build_single_day_figure(raster_array, val_to_hab, curves_year,
     fig = go.Figure(
         data=[go.Heatmap(
             z=pm, zmin=0, zmax=zmax, colorscale=cs,
-            colorbar=dict(title=dict(text="mg/m²", side="right")),
+            colorbar=dict(title=dict(text=cbar_title, side="right")),
             text=_build_hover_text(hab_name_grid, pm), hoverinfo="text")],
         layout=go.Layout(
             title=dict(text=f"{title}<br>DOY {doy} - {_doy_to_date(doy)}",
@@ -260,9 +312,13 @@ def _render_animation_frames(raster_array, val_to_hab, curves_year, resource_col
         hab_prod  = dict(zip(day_slice["hab"].astype(str), day_slice[resource_col]))
         all_maps.append(_build_production_raster(ra, val_to_hab, hab_prod))
 
-    valid = [m for m in all_maps if not np.all(np.isnan(m))]
-    zmax  = float(np.nanmax(valid)) if valid else 1.0
-    zmax  = max(zmax, 1e-6)
+    # Flatten every frame's valid (non-NaN) pixels together: zmax is one
+    # shared scale across the whole animation (frames must stay comparable
+    # to each other), so the percentile needs to see the full distribution
+    # across all days at once, not just one frame at a time.
+    all_valid = np.concatenate([m[~np.isnan(m)] for m in all_maps
+                                 if not np.all(np.isnan(m))]) if all_maps else np.array([])
+    zmax, is_clipped = _clipped_zmax(all_valid)
 
     cmap_name = {"YlOrRd": "YlOrRd", "Viridis": "viridis", "Plasma": "plasma",
                  "RdYlGn": "RdYlGn", "Blues": "Blues"}.get(colorscale, colorscale)
@@ -308,7 +364,8 @@ def _render_animation_frames(raster_array, val_to_hab, curves_year, resource_col
         ax.set_yticks([])
         for spine in ax.spines.values():
             spine.set_visible(False)
-        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03,
+                            extend="max" if is_clipped else "neither")
         cbar.set_label("mg/m²", fontsize=8)
         cbar.ax.tick_params(labelsize=7)
         fig.tight_layout()
@@ -319,6 +376,117 @@ def _render_animation_frames(raster_array, val_to_hab, curves_year, resource_col
         png_bytes.append(buf.getvalue())
 
     return doys, png_bytes
+
+
+def _sanitize_filename_part(label):
+    """Collapse a user-typed label into safe filename characters only."""
+    cleaned = re.sub(r"[^A-Za-z0-9_-]+", "_", label.strip())
+    return cleaned.strip("_")
+
+
+def _unique_save_path(output_dir, stem, ext, label=None):
+    """
+    Build a save path that never overwrites an existing file. Same naming
+    rule as io_utils._unique_output_path (CSV/log buttons), so every file of
+    a run - CSVs, log, plots and animation - is named the same way:
+    `<stem>_<label>.<ext>` with the Step 5 "Save as" label, or
+    `<stem>_<timestamp>.<ext>` when no label is given. If the resulting name
+    is already taken, a numeric suffix (_2, _3, ...) is appended.
+    """
+    import os
+    full_stem = stem
+    safe_label = _sanitize_filename_part(label) if label else ""
+    if safe_label:
+        full_stem += f"_{safe_label}"
+    else:
+        full_stem += f"_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    path = os.path.join(str(output_dir), f"{full_stem}.{ext}")
+    n = 2
+    while os.path.exists(path):
+        path = os.path.join(str(output_dir), f"{full_stem}_{n}.{ext}")
+        n += 1
+    return path
+
+
+def _unique_animation_path(output_dir, resource, year, label=None):
+    """Save path for an animation GIF: `animation_<resource>_<year>` plus the
+    label or a timestamp (see _unique_save_path)."""
+    return _unique_save_path(
+        output_dir, f"animation_{resource.lower()}_{year}", "gif", label)
+
+
+def _plot_stem(*parts, max_len=90):
+    """File-name stem for a saved plot: the non-empty parts joined with '_',
+    reduced to safe characters and shortened."""
+    text = "_".join(str(p) for p in parts if p not in (None, ""))
+    return _sanitize_filename_part(text)[:max_len].strip("_") or "plot"
+
+
+_SAVE_PLOT_HINT = (
+    "<div style='font-size:12px;color:#555;margin:6px 0 2px;max-width:860px'>"
+    "\U0001f4a1 To save a plot as an <b>image (PNG)</b>, hover over it and click the "
+    "<b>camera icon</b> in the plot's toolbar (top-right); the image goes to your "
+    "browser's download folder. The button below saves the interactive plot as an "
+    "<b>HTML file</b> in <code>Data/Output_data</code>; the \u201cSave as\u201d label "
+    "from Step 5 is added to the file name (a timestamp if the label is empty)."
+    "</div>")
+
+
+class _PlotSaver:
+    """
+    'Save this plot (HTML)' button shown above the plots of one interactive
+    plot panel. The panel registers every figure it displays with add(); the
+    button saves exactly those figures (one file each) to output_dir, named
+    like the run's other files (Step 5 label or timestamp). Without an
+    output_dir nothing is shown.
+    """
+    def __init__(self, output_dir, label_getter=None):
+        self.output_dir = output_dir
+        self.label_getter = label_getter
+        self.items = []
+        self.btn = widgets.Button(
+            description="\U0001f4be Save this plot (HTML)",
+            layout=widgets.Layout(width="auto"),
+            tooltip="Save the plot shown below as an interactive HTML file "
+                    "in the output folder")
+        self.msg = widgets.HTML("")
+        self.box = widgets.VBox(
+            [widgets.HTML(_SAVE_PLOT_HINT), self.btn, self.msg],
+            layout=widgets.Layout(display="none"))
+        self.btn.on_click(self._save)
+
+    def reset(self):
+        self.items = []
+        self.msg.value = ""
+        self.box.layout.display = "none"
+
+    def add(self, fig, stem):
+        if self.output_dir is not None:
+            self.items.append((fig, stem))
+
+    def show(self):
+        n = len(self.items)
+        if n == 0:
+            self.box.layout.display = "none"
+            return
+        self.btn.description = ("\U0001f4be Save this plot (HTML)" if n == 1
+                                else f"\U0001f4be Save these {n} plots (HTML)")
+        self.box.layout.display = None
+
+    def _save(self, _):
+        import html as _html
+        label = (self.label_getter() if self.label_getter else "") or ""
+        lines = []
+        for fig, stem in self.items:
+            try:
+                path = _unique_save_path(self.output_dir, f"plot_{stem}", "html",
+                                         label.strip())
+                fig.write_html(path)
+                lines.append(f"\u2705 Saved: {_html.escape(path)}")
+            except Exception as exc:
+                lines.append(f"\u274c Save failed: {_html.escape(str(exc))}")
+        self.msg.value = ("<div style='font-size:12px;margin:2px 0'>"
+                          + "<br>".join(lines) + "</div>")
 
 
 def _build_animation_gif(png_bytes, title=None, duration_ms=350):
@@ -635,6 +803,35 @@ def update_widgets_visibility(plot_type, start_day_widget, end_day_widget, level
             level_widget.value = cur if cur in new_options else new_options[0]
 
 
+def _fit_select_box(widget, options, max_rows=5):
+    """Size a SelectMultiple to its content: one row per option up to
+    *max_rows* (a vertical scrollbar beyond that), and wide enough for the
+    longest name so that no label is cut off.
+
+    The width allows for the description label ("Habitats:", "Plants:") and
+    a vertical scrollbar, and horizontal scrolling is always switched off
+    (CSS class frc-fitsel, see _THEME_CSS in io_utils): a horizontal scrollbar
+    can hide a row, and for a single long name it covered the name completely.
+    The box is capped at the width of its container (max-width: 100%); a name
+    longer than that wraps onto a second line inside its row (CSS white-space),
+    so the whole name stays readable."""
+    opts = [str(o) for o in options]
+    n = max(len(opts), 1)
+    longest = max((len(o) for o in opts), default=10)
+    max_ch = 120
+    width_ch = min(longest + 4, max_ch)
+    # description label (~90 px) + vertical scrollbar and padding (~30 px)
+    widget.layout.width = f"calc({width_ch}ch + 120px)"
+    widget.layout.max_width = "100%"
+    widget.layout.min_width = "200px"
+    # at least 2 rows: a multi-select box of 1 row can render as a dropdown
+    rows = max(min(n, max_rows), 2)
+    # a name that is wrapped needs a second line
+    if longest + 4 > max_ch:
+        rows += 1
+    widget.add_class("frc-fitsel")
+    widget.rows = rows
+
 def update_resource_options_habitat(resource, ComboHabP_years, ComboHabN_years, ComboHabS_years, year_widget, habitat_widget):
     """Update year and habitat widgets for selected resource type (habitat-level)."""
     df = get_resource_df(resource, analysis_level = "Habitat", ComboHabP_years=ComboHabP_years, ComboHabN_years=ComboHabN_years, ComboHabS_years=ComboHabS_years)
@@ -648,7 +845,7 @@ def update_resource_options_habitat(resource, ComboHabP_years, ComboHabN_years, 
     habitat_options = sorted(df["hab"].unique())
     habitat_widget.options = habitat_options
     habitat_widget.value = [habitat_options[0]]
-    habitat_widget.rows = min(len(habitat_options), 10)  # dynamic height
+    _fit_select_box(habitat_widget, habitat_options)  # fits content, scrolls beyond 5
 
     return df
 
@@ -749,8 +946,20 @@ def plot_daily_production_plant(df, plant, year, resource_type="resource"):
 
 # Plant-level visualization ui
 
-def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
-    """Interactive widget for plant-level daily production and DOY shift plots."""
+def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years,
+                             production_warnings=None,
+                             output_dir=None, label_getter=None):
+    """
+    Interactive widget for plant-level daily production and DOY shift plots.
+
+    production_warnings : dict[str, str], optional
+        Plant name -> warning message, for species where one or more of
+        pollen/nectar/sugar was never measured (masked to 0.0 rather than a
+        confirmed zero) but the species could still be modelled with its
+        other, known resources. Shown next to that plant's plot so the
+        caveat is visible here too, not just in the simulation log.
+    """
+    production_warnings = production_warnings or {}
 
     MIN_YEARS_DOY = 5
 
@@ -788,7 +997,7 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
         plants = sorted(df["plant"].unique())
         plant_widget.options = plants
         plant_widget.value   = [plants[0]]
-        plant_widget.rows    = min(len(plants), 10)
+        _fit_select_box(plant_widget, plants)  # fits content, scrolls beyond 5
 
     update_options(resource_widget.value)
 
@@ -808,6 +1017,15 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
             plant_widget.value = tuple(plant_widget.options)
         _view_state["was_trend"] = is_trend
 
+    # --- Save-plot button (HTML) shown above the plots
+    saver = _PlotSaver(output_dir, label_getter)
+
+    def _show_fig(fig, name=None):
+        display(fig)
+        saver.add(fig, _plot_stem(
+            "species", plot_type_widget.value, resource_widget.value, name,
+            None if "trend" in plot_type_widget.value else year_widget.value))
+
     # --- Observers
     def _clear_stale_display(change=None):
         # Any settings widget changing means the currently-shown plot no
@@ -817,6 +1035,7 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
         with output:
             clear_output()
         status_label.value = ""
+        saver.reset()
 
     resource_widget.observe(
         lambda change: update_options(change["new"])
@@ -837,6 +1056,7 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
     def generate_plot(b):
         plot_button.disabled = True
         plot_button.description = "⏳ Generating..."
+        saver.reset()
         with output:
             clear_output()
         status_label.value = ""
@@ -857,7 +1077,7 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
                         if err:
                             print(f"⚠️  {err}")
                         else:
-                            display(fig)
+                            _show_fig(fig)
                             if stats_df is not None:
                                 print("\nPer-species OLS regression results:")
                                 display(stats_df.style
@@ -873,11 +1093,17 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
                                          ComboN_years=ComboN_years,
                                          ComboS_years=ComboS_years)
                     for plant in plant_widget.value:
+                        warning = production_warnings.get(plant)
+                        if warning:
+                            display(widgets.HTML(
+                                "<div style='background:#fff3cd;border:1px solid #ffc107;"
+                                "border-radius:6px;padding:4px 10px;margin:2px 0 6px;"
+                                f"font-size:12px;max-width:860px'>⚠️ {warning}</div>"))
                         fig = plot_daily_production_plant(
                             df, plant=plant,
                             year=year_widget.value,
                             resource_type=resource_widget.value)
-                        display(fig)
+                        _show_fig(fig, plant)
                     status_label.value = (
                         f"<span style='{STATUS_STYLE}'>✅ "
                         f"{plot_type_widget.value} - {resource_widget.value}</span>")
@@ -887,12 +1113,13 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
                 print("Error:", e)
             status_label.value = ""
         finally:
+            saver.show()
             plot_button.disabled = False
             plot_button.description = "Generate plot"
 
 
     # --- Layout (mirrors habitat widget order)
-    plot_button = widgets.Button(description="Generate plot")
+    plot_button = widgets.Button(description="Generate plot", button_style="primary")
     plot_button.on_click(generate_plot)
 
     ui = widgets.VBox([
@@ -902,6 +1129,7 @@ def interactive_plant_plots(ComboP_years, ComboN_years, ComboS_years):
         plant_widget,
         plot_button,
         status_label,
+        saver.box,
         output
     ])
 
@@ -1184,7 +1412,10 @@ def plot_pie_contributions_habitat(df, habitat, year, start_day=1, end_day=365, 
     colors = [big_palette[i % len(big_palette)] for i in range(len(totals))]
 
     # --- Title
-    title = f"{group_col.capitalize()} contributions to {resource_type} production in habitat '{habitat}' ({year}, days {start_day}-{end_day})"
+    title = (f"{group_col.capitalize()} contributions to {resource_type} production in "
+             f"habitat '{habitat}' ({year}, days {start_day}-{end_day})"
+             f"<br><sup>Slice size = each group's share of the total for this period, "
+             f"not an absolute amount - hover a slice for its total.</sup>")
 
     # --- Create pie chart
     fig = go.Figure(go.Pie(
@@ -1199,6 +1430,129 @@ def plot_pie_contributions_habitat(df, habitat, year, start_day=1, end_day=365, 
 
     fig.update_layout(title=title, legend_title_text=group_col, width=900, height=700)
     return fig
+
+_PIE_BODY_PX = 440     # height reserved for the pie itself
+
+
+def _ph(n_items):
+    """Total figure height: fixed pie area + ~22 px per legend row below it."""
+    return _PIE_BODY_PX + 70 + 22 * n_items
+
+
+def _py(n_items):
+    """Bottom edge (paper fraction) of the pie area; legend sits below it."""
+    return 1.0 - (_PIE_BODY_PX / _ph(n_items))
+
+
+def plot_habitat_composition_pie(cover_map, habitat_name):
+    """
+    Interactive pie chart of a habitat's species composition, using each
+    species' AverageCover share (%) as stored in the habitat's own input
+    CSV - the same value the model uses to scale each species' production
+    curve before summing to the habitat level (see
+    floral_resource_habitat_curve()). If the listed shares don't add up
+    to 100%, the remainder is shown as a single "Other non-flowering
+    species" slice (ground covered by species not tracked in this
+    habitat's composition list).
+
+    Parameters
+    ----------
+    cover_map : dict
+        {plant_name: average_cover_percent}. Entries with a missing/NaN/
+        zero share are skipped.
+    habitat_name : str
+        Used in the chart title only.
+
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure, or None if there is nothing to plot.
+    """
+    items = [(p, v) for p, v in cover_map.items() if pd.notna(v) and v > 0]
+    if not items:
+        return None
+    items.sort(key=lambda kv: kv[1], reverse=True)
+
+    total = sum(v for _, v in items)
+    remainder = 100.0 - total
+    has_other = remainder > 0.5   # ignore rounding noise below this
+    if has_other:
+        items.append(("Other non-flowering species", remainder))
+
+    hover_text = [f"{p}<br>Share: {v:.1f}%" for p, v in items]
+    labels_with_pct = [f"{p} ({v:.1f}%)" for p, v in items]
+    shares = [v for _, v in items]
+
+    big_palette = (
+        px.colors.qualitative.Set3 +
+        px.colors.qualitative.Set2 +
+        px.colors.qualitative.Set1 +
+        px.colors.qualitative.Dark24 +
+        px.colors.qualitative.Light24
+    )
+    n_species = len(items) - (1 if has_other else 0)
+    colors = [big_palette[i % len(big_palette)] for i in range(n_species)]
+    if has_other:
+        colors.append("#c9c9c9")   # neutral gray for the "other" slice
+
+    fig = go.Figure(go.Pie(
+        labels=labels_with_pct,
+        values=shares,
+        hoverinfo="text",
+        hovertext=hover_text,
+        textinfo="none",
+        marker=dict(colors=colors),
+        domain=dict(x=[0.05, 0.95], y=[_py(len(items)), 1.0]),
+        showlegend=True,
+    ))
+    fig.update_layout(
+        title=(f"Species composition - {habitat_name}"
+               f"<br><sup>Share of each species in the habitat mix "
+               f"(AverageCover, as used by the model).</sup>"),
+        legend_title_text="Species",
+        legend=dict(font=dict(size=12), orientation="v", x=0.0, xanchor="left",
+                    y=_py(len(items)) - 0.01, yanchor="top"),
+        width=900, height=_ph(len(items)),
+        margin=dict(t=70, b=10, l=10, r=10),
+    )
+    return fig
+
+
+def plot_share_pie(items, title, subtitle="", grey_labels=()):
+    """
+    Generic interactive pie of (label, percent) pairs. Labels listed in
+    grey_labels (e.g. "Other non-flowering species") get neutral greys
+    instead of palette colours. Returns a Figure, or None if empty.
+    """
+    items = [(l, v) for l, v in items if pd.notna(v) and v > 0]
+    if not items:
+        return None
+    palette = (px.colors.qualitative.Set3 + px.colors.qualitative.Set2 +
+               px.colors.qualitative.Set1 + px.colors.qualitative.Dark24 +
+               px.colors.qualitative.Light24)
+    greys = {"Other non-flowering species": "#c9c9c9", "Non-modelled land": "#e3e3e3",
+             "Area without a defined habitat": "#e3e3e3"}
+    colors, k = [], 0
+    for l, _ in items:
+        if l in grey_labels:
+            colors.append(greys.get(l, "#d5d5d5"))
+        else:
+            colors.append(palette[k % len(palette)]); k += 1
+    fig = go.Figure(go.Pie(
+        labels=[f"{l} ({v:.1f}%)" for l, v in items],
+        values=[v for _, v in items],
+        hoverinfo="text",
+        hovertext=[f"{l}<br>Share: {v:.1f}%" for l, v in items],
+        textinfo="none", marker=dict(colors=colors), showlegend=True,
+        domain=dict(x=[0.05, 0.95], y=[_py(len(items)), 1.0])))
+    fig.update_layout(
+        title=title + (f"<br><sup>{subtitle}</sup>" if subtitle else ""),
+        legend_title_text="",
+        legend=dict(font=dict(size=12), orientation="v", x=0.0, xanchor="left",
+                    y=_py(len(items)) - 0.01, yanchor="top"),
+        width=900, height=_ph(len(items)),
+        margin=dict(t=70, b=10, l=10, r=10))
+    return fig
+
 
 def plot_total_production_within_habitat(df, habitat, year, start_day=1, end_day=365, level="plant", resource_type="Resource"):
     """
@@ -1312,7 +1666,8 @@ def total_production_per_habitat(df, habitats, year, start_day=1, end_day=365, r
 
 # Habitat-level visualization ui
 
-def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years):
+def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years,
+                              output_dir=None, label_getter=None):
     """Interactive widget for habitat-level plots with resource-dependent input dataframe."""
     
     # --- Widgets
@@ -1366,6 +1721,15 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                               full_level_options=_HAB_LEVEL_OPTIONS,
                               restricted_levels=_HAB_RESTRICTED_LVLS)
 
+    # --- Save-plot button (HTML) shown above the plots
+    saver = _PlotSaver(output_dir, label_getter)
+
+    def _show_fig(fig, name=None):
+        display(fig)
+        saver.add(fig, _plot_stem(
+            "habitat", plot_type_widget.value, resource_widget.value, name,
+            year_widget.value, level_widget.value))
+
     # --- Observers
     def _clear_stale_display(change=None):
         # Same fix as species level and landscape level: any settings
@@ -1374,6 +1738,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
         with output:
             clear_output()
         status_label.value = ""
+        saver.reset()
 
     resource_widget.observe(
         lambda change: update_resource_options_habitat(
@@ -1404,6 +1769,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
     def generate_plot(b):
         plot_button.disabled = True
         plot_button.description = "⏳ Generating..."
+        saver.reset()
         with output:
             clear_output()
             try:
@@ -1419,7 +1785,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                             resource_type=resource_widget.value,
                             level=level_widget.value
                         )
-                        display(fig)
+                        _show_fig(fig, hab)
                 elif plot_type_widget.value == "Daily shares":
                     for hab in habitat_widget.value:
                         fig = plot_daily_shares_habitat(
@@ -1427,7 +1793,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                             level=level_widget.value,
                             resource_type=resource_widget.value
                         )
-                        display(fig)
+                        _show_fig(fig, hab)
                 elif plot_type_widget.value == "Pie contributions":
                     for hab in habitat_widget.value:
                         fig = plot_pie_contributions_habitat(
@@ -1437,7 +1803,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                             level=level_widget.value,
                             resource_type=resource_widget.value
                         )
-                        display(fig)
+                        _show_fig(fig, hab)
                 elif plot_type_widget.value == "Comparison between habitats":
                     fig = total_production_per_habitat(
                         df, habitats=list(habitat_widget.value),
@@ -1446,7 +1812,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                         end_day=end_day_slider.value,
                         resource_type=resource_widget.value
                     )
-                    display(fig)
+                    _show_fig(fig)
             except Exception as e:
                 print("Error:", e)
                 status_label.value = ""
@@ -1455,10 +1821,11 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
                     f"<span style='{STATUS_STYLE}'>✅ "
                     f"{plot_type_widget.value} - {resource_widget.value}</span>")
             finally:
+                saver.show()
                 plot_button.disabled = False
                 plot_button.description = "Generate plot"
 
-    plot_button = widgets.Button(description="Generate plot")
+    plot_button = widgets.Button(description="Generate plot", button_style="primary")
     plot_button.on_click(generate_plot)
 
     # --- Layout
@@ -1472,6 +1839,7 @@ def interactive_habitat_plots(ComboHabP_years, ComboHabN_years, ComboHabS_years)
         end_day_box,
         plot_button,
         status_label,
+        saver.box,
         output
     ])
 
@@ -1777,7 +2145,9 @@ def plot_pie_contributions_landscape(df, year, start_day=1, end_day=365, level="
         title = f"Habitat contributions to {resource_type} production at the landscape level ({year}, days {start_day}-{end_day})"
     else:
         title = f"Plant contributions to {resource_type} production ({level}-level aggregation) at the landscape level ({year}, days {start_day}-{end_day})"
-    
+    title += ("<br><sup>Slice size = each group's share of the total for this period, "
+              "not an absolute amount - hover a slice for its total.</sup>")
+
     # Pie chart
     fig = go.Figure(go.Pie(
         labels=labels_with_pct,  # legend shows name + %
@@ -1887,7 +2257,7 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
                                 raster_array=None, raster_description=None,
                                 hab_pollen_curves=None, hab_nectar_curves=None,
                                 hab_sugar_curves=None, output_dir=None,
-                                pixel_size=(1, 1)):
+                                pixel_size=(1, 1), label_getter=None):
     """Interactive widget for landscape-level plots with resource-dependent input dataframe."""
 
     # --- Widgets
@@ -2054,6 +2424,15 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
                               full_level_options=_LAND_LEVEL_OPTIONS,
                               restricted_levels=_LAND_RESTRICTED_LVLS)
 
+    # --- Save-plot button (HTML) shown above the plots
+    saver = _PlotSaver(output_dir, label_getter)
+
+    def _show_fig(fig):
+        display(fig)
+        saver.add(fig, _plot_stem(
+            "landscape", plot_type_widget.value, resource_widget.value,
+            year_widget.value, level_widget.value))
+
     # --- Observers
     def _clear_stale_display(change=None):
         # Shared by every settings widget below (not just plot_type): any
@@ -2066,6 +2445,7 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
         with anim_output:
             clear_output()
         status_label.value = ""
+        saver.reset()
 
     resource_widget.observe(
         lambda change: update_resource_options_landscape(
@@ -2118,6 +2498,7 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
         plot_button.description = ("⏳ Building..." if is_anim else
                                    "⏳ Rendering..." if is_snap else "⏳ Generating...")
         _button_restored = [False]   # flag: button already reset before display(fig)
+        saver.reset()
         with output:
             clear_output()
         try:
@@ -2178,11 +2559,9 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
                 gif_bytes = _build_animation_gif(png_bytes, title=title + _size_note)
                 save_msg = ""
                 if output_dir is not None:
-                    import os
-                    fname = os.path.join(
-                        str(output_dir),
-                        f"animation_{anim_resource_w.value.lower()}"
-                        f"_{anim_year_w.value}.gif")
+                    fname = _unique_animation_path(
+                        output_dir, anim_resource_w.value, anim_year_w.value,
+                        label=(label_getter() if label_getter else ""))
                     with open(fname, "wb") as f:
                         f.write(gif_bytes)
                     save_msg = f"✅ Saved: {fname}"
@@ -2250,6 +2629,9 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
                     # per-frame payload to worry about. Plotly's own
                     # toolbar (camera icon) already saves it as a PNG.
                     fig.show()
+                    saver.add(fig, _plot_stem(
+                        "landscape_snapshot", anim_resource_w.value,
+                        anim_year_w.value, f"DOY{snap_day_slider.value}"))
                 status_label.value = (
                     f"<span style='{STATUS_STYLE}'>✅ Snapshot rendered "
                     f"- {anim_resource_w.value} - {anim_year_w.value} - "
@@ -2266,21 +2648,21 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
             with output:
                 clear_output()
                 if plot_type_widget.value == "Daily production":
-                    display(plot_daily_production_landscape(
+                    _show_fig(plot_daily_production_landscape(
                         df, year=year_widget.value, level=level_widget.value,
                         show_landscape=True, resource_type=resource_widget.value))
                 elif plot_type_widget.value == "Daily shares":
-                    display(plot_daily_shares_landscape(
+                    _show_fig(plot_daily_shares_landscape(
                         df, year=year_widget.value, level=level_widget.value,
                         resource_type=resource_widget.value))
                 elif plot_type_widget.value == "Pie contributions":
-                    display(plot_pie_contributions_landscape(
+                    _show_fig(plot_pie_contributions_landscape(
                         df, year=year_widget.value,
                         start_day=start_day_slider.value,
                         end_day=end_day_slider.value,
                         level=level_widget.value, resource_type=resource_widget.value))
                 elif plot_type_widget.value == "Production contributions":
-                    display(plot_total_production_within_landscape(
+                    _show_fig(plot_total_production_within_landscape(
                         df, year=year_widget.value,
                         start_day=start_day_slider.value,
                         end_day=end_day_slider.value,
@@ -2300,12 +2682,13 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
                     f"<span style='{STATUS_STYLE}'>✅ Animation generated "
                     f"- {anim_resource_w.value} - {anim_year_w.value}</span>")
         finally:
+            saver.show()
             if not _button_restored[0]:   # only restore if animation didn't already do it
                 plot_button.disabled = False
                 plot_button.description = ("Generate animation" if is_anim else
                                            "Generate snapshot" if is_snap else "Generate plot")
 
-    plot_button = widgets.Button(description="Generate plot")
+    plot_button = widgets.Button(description="Generate plot", button_style="primary")
     plot_button.on_click(generate_plot)
 
     ui = widgets.VBox([
@@ -2325,6 +2708,7 @@ def interactive_landscape_plots(LandP_years, LandN_years, LandS_years,
         plot_button,
         display_btn,
         status_label,
+        saver.box,
         anim_output,
         output
     ])

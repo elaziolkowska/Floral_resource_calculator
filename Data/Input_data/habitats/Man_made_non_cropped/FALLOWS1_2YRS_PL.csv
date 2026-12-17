@@ -1,14 +1,13 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;7.37
-Lamium album;255;10.33
-Lamium purpureum;257;9.00
-Linaria vulgaris;276;6.50
-Raphanus raphanistrum;502;11.33
-Sinapis arvensis;593;8.83
-Sonchus arvensis;607;6.50
-Stachys palustris;614;19.67
-Taraxacum officinale;634;4.33
-Trifolium pratense;664;8.50
-Trifolium repens;666;4.00
-Vicia cracca;693;14.33
-
+Achillea millefolium;607;7.37
+Lamium album;142;10.33
+Lamium purpureum;426;9.00
+Linaria vulgaris;629;6.50
+Raphanus raphanistrum;237;11.33
+Sinapis arvensis;642;8.83
+Sonchus arvensis;643;6.50
+Stachys palustris;644;19.67
+Taraxacum officinale;300;4.33
+Trifolium pratense;310;8.50
+Trifolium repens;311;4.00
+Vicia cracca;651;14.33

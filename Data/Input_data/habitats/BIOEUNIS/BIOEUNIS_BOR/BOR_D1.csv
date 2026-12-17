@@ -1,20 +1,14 @@
 Plant;PlantNo;AverageCover
-Andromeda polifolia;2036;7
-Betula nana;1018;2
-Calluna vulgaris;76;7
-Chamaedaphne calyculata;1028;8
-Drosera rotundifolia;162;1
-Empetrum nigrum aggr.;2212;8
-Eriophorum vaginatum;4011;12
-Pinus sylvestris;396;2
-Rhododendron tomentosum;1121;4
-Rubus chamaemorus;525;8
-Vaccinium microcarpum;1161;1
-Vaccinium oxycoccos;686;4
-Vaccinium uliginosum;1162;4
-
-
-
-
-
-
+Andromeda polifolia;590;7
+Betula nana;818;2
+Calluna vulgaris;39;7
+Chamaedaphne calyculata;769;8
+Drosera rotundifolia;830;1
+Empetrum nigrum aggr.;838;8
+Eriophorum vaginatum;664;12
+Pinus sylvestris;199;2
+Rhododendron tomentosum = Ledum palustre;665;4
+Rubus chamaemorus;257;8
+Vaccinium microcarpum;1115;1
+Vaccinium oxycoccos;323;4
+Vaccinium uliginosum;673;4

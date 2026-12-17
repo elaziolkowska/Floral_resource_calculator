@@ -1,24 +1,22 @@
 Plant;PlantNo;AverageCover
-Anthyllis vulneraria;1004;0.5
-Calluna vulgaris;76;0.4
-Campanula rotundifolia;85;0.5
-Cirsium acaulon;2133;1
-Festuca ovina;2248;6.4
-Galium verum;207;0.9
-Helianthemum nummularium;226;1.2
-Hippocrepis comosa;1078;1
-Hypochaeris radicata;240;0.7
-Leontodon hispidus;267;0.9
-Linum catharticum;2388;0.8
-Lotus corniculatus;286;1.5
-Medicago lupulina;329;0.4
-Origanum vulgare;367;0.4
-Pilosella officinarum;393;2
-Plantago lanceolata;401;1.1
-Rumex acetosella;1128;0.8
-Sanguisorba minor;559;1.8
-Scabiosa columbaria;2043;0.7
-Teucrium chamaedrys;1148;0.7
-Thymus praecox;1152;1.9
-
-
+Anthyllis vulneraria;754;0.5
+Calluna vulgaris;39;0.4
+Campanula rotundifolia;821;0.5
+Cirsium acaulon;892;1
+Festuca ovina;1036;6.4
+Galium verum;740;0.9
+Helianthemum nummularium;914;1.2
+Hippocrepis comosa;;1
+Hypochaeris radicata;921;0.7
+Leontodon hispidus;628;0.9
+Linum catharticum;1059;0.8
+Lotus corniculatus;630;1.5
+Medicago lupulina;169;0.4
+Origanum vulgare;477;0.4
+Pilosella officinarum;196;2
+Plantago lanceolata;681;1.1
+Rumex acetosella;260;0.8
+Sanguisorba minor;963;1.8
+Scabiosa columbaria;277;0.7
+Teucrium chamaedrys;604;0.7
+Thymus praecox;1110;1.9

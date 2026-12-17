@@ -233,8 +233,9 @@
 <h1 class="title">Floral Resource Calculator (FRC Tool) - README</h1>
 </header>
 <p align="center">
-<img src="notebooks/assets/floral.png" height="100">
+  <img src="notebooks/assets/floral.png" height="100">
 </p>
+
 <h1 id="floral-resource-calculator-frc-tool">Floral Resource Calculator
 (FRC Tool)</h1>
 <p>The <strong>Floral Resource Calculator (FRC Tool)</strong> is a
@@ -242,10 +243,18 @@ Python-based tool for calculating daily nectar, sugar and pollen
 production at the species, habitat (flora) and landscape levels,
 delivered as an interactive web application powered by
 <strong>Voilà</strong>.</p>
-<p><strong>Contact:</strong> Ziółkowska Elżbieta —
-e.ziolkowska@uj.edu.pl</p>
+<p><strong>Contact:</strong> Ziółkowska Elżbieta – <a
+href="mailto:e.ziolkowska@uj.edu.pl">e.ziolkowska@uj.edu.pl</a></p>
+<p><strong>Who is it for?</strong> The FRC Tool is a research and
+scenario-analysis tool for ecologists, landscape and environmental
+analysts who want to estimate how much pollen, nectar and sugar plants,
+habitats and landscapes can supply through the season. Its results are
+<em>model estimates</em>, not field measurements: where they support
+practical decisions, read them together with the reliability labels and
+the limitations described in <em>Intended use and limitations</em>
+below. No programming is needed to use the application.</p>
 <hr />
-<h2 id="project-description">📦 Project Description</h2>
+<h2 id="-project-description">📦 Project Description</h2>
 <p>The FRC Tool integrates data on pollen, nectar and sugar quantities
 produced by individual floral units with information on floral unit
 density, flowering phenology, habitat plant composition, and habitat
@@ -253,24 +262,77 @@ configuration within a landscape. This enables prediction of the
 spatio-temporal availability of floral resources at three spatial
 scales:</p>
 <ul>
-<li><strong>Species level</strong> — daily production curves for
+<li><strong>Species level</strong> – daily production curves for
 individual plant species, plus year-by-year trends in flowering start
 and end dates (DOY shift analysis)</li>
-<li><strong>Habitat level</strong> — production aggregated across all
-plants within a habitat type</li>
-<li><strong>Landscape level</strong> — production weighted by habitat
+<li><strong>Habitat level</strong> – production aggregated across all
+plants within a habitat type (62 predefined habitats; you can also add
+your own, or test a scenario by editing the species composition of a
+predefined habitat)</li>
+<li><strong>Landscape level</strong> – production weighted by habitat
 area shares within a real landscape, including interactive animated
 seasonal maps</li>
 </ul>
 <p>Flowering phenology is modelled using a two-stage Growing Degree Day
-(GDD) approach — a separate model for flowering onset and for flowering
-duration — driven by automatically-fetched ERA5-Land temperature data
+(GDD) approach – a separate model for flowering onset and for flowering
+duration – driven by automatically-fetched ERA5-Land temperature data
 (via Open-Meteo), site-specific temperature records, or bypassed
 entirely when observed phenological dates are provided. Every species
 carries a <strong>phenology model reliability label</strong> for each
 stage, visible at the point of species selection.</p>
 <hr />
-<h2 id="project-structure">📁 Project Structure</h2>
+<h2 id="️-intended-use-and-limitations">⚠️ Intended use and
+limitations</h2>
+<p>(Also described in Section 1.7 of <a
+href="https://raw.githubusercontent.com/elaziolkowska/Floral_resource_calculator/main/FRC_manual.pdf"><code>FRC_manual.pdf</code></a>.)</p>
+<ul>
+<li><strong>Species coverage.</strong> The tool can simulate the species
+for which production per floral unit, floral unit density and a
+phenology model are all available (200 of the 417 entries in the
+production file, which has 415 distinct <code>PlantNo</code> values; two
+entries are second infraspecific entries that share the
+<code>PlantNo</code> of their species). Other species in a habitat's
+composition are listed as not simulatable, with the reason, and do not
+contribute.</li>
+<li><strong>Trees and shrubs.</strong> Floral unit abundance of trees
+and shrubs is expressed per m² of ground fully occupied by the species
+(full crown cover). For 23 species it was derived from per-tree counts
+and crown projection area or from another basis, mostly from few trees
+at a single site. For insect-pollinated trees and shrubs this probably
+overestimates the resources per unit area, and the oak values
+(<em>Quercus robur</em>, <em>Q. petraea</em>, <em>Q. pubescens</em>) are
+particularly uncertain. Treat tree-dominated results as upper estimates
+(see Supplementary Information, Sections S2.2 and S6 of the accompanying
+manuscript).</li>
+<li><strong>What changes with place and year.</strong> Temperature
+drives <em>when</em> a species flowers (start, end and the peak phase),
+so location and year change the shape and timing of the daily curve. The
+amount released per species follows from production per floral unit, and
+floral unit density, which are fixed species-level values in the tool;
+so the seasonal total of a species does not change with temperature,
+only its distribution over the season.</li>
+<li><strong>Phenology reliability.</strong> Flowering dates are
+predicted with a two-stage GDD model calibrated on ERA5-Land
+temperature. Each species carries a reliability label per stage
+(reliable, low confidence, assumed default, poor fit, no valid fit;
+species labelled no data, bimodal or unstable selection cannot be
+simulated); the <em>Phenology model quality filter</em> removes weaker
+tiers from the calculation (it limits which species are used; it is not
+a species picker).</li>
+<li><strong>Habitat composition.</strong> A habitat is described by the
+cover of its species; the cover of a habitat can add up to more than 100
+% where vegetation layers overlap. A habitat you modify in the
+application is a scenario, not a description of real vegetation. The
+tool does not model competition between species.</li>
+<li><strong>Landscape level.</strong> Habitat totals are weighted by
+their area share; area without a defined habitat contributes nothing,
+and pixels with the raster's NoData value (for example the corners
+outside a circular clip) are not counted in the landscape area.</li>
+<li><strong>Values.</strong> Daily values are in mg per m² per day. Pie
+charts show relative shares, not absolute amounts.</li>
+</ul>
+<hr />
+<h2 id="-project-structure">📁 Project Structure</h2>
 <pre><code>Floral_resource_calculator/
 │
 ├── Data/
@@ -280,12 +342,12 @@ stage, visible at the point of species selection.</p>
 │   │   ├── test_landscape/                  ← example landscape raster and description files
 │   │   ├── test_phenology/                  ← example temperature and phenology CSV files
 │   │   ├── species_lookup.csv               ← species IDs, names, genus, family
-│   │   ├── FRC_phenology_input.csv     ← two-stage GDD parameters + reliability labels
+│   │   ├── FRC_phenology_input.csv          ← two-stage GDD parameters + reliability labels
 │   │   ├── production_per_floral_unit.csv   ← pollen/nectar/sugar production per floral unit
 │   │   ├── floral_unit_density.csv          ← floral unit density per species
 │   │   ├── habitats_list.csv                ← list of defined habitat types
-│   │   └── Supplementary_GDD_modelling_results.xlsx  ← per-species GDD model fit diagnostics (why a species' reliability label is what it is)
-│   └── Output_data/                         ← simulation results saved here
+│   │   └── Supplementary_GDD_modelling_results.xlsx  ← per-species GDD model fit diagnostics, 7 sheets: README, Combined_summary, Onset_full, Duration_full, Methods_notes, Reliability_labels, Column_dictionary (why a species&#39; reliability label is what it is)
+│   └── Output_data/                         ← simulation results (CSV, GIF, log files) saved here
 │
 ├── src/                                     ← Python source modules
 │   ├── env_utils.py
@@ -300,9 +362,12 @@ stage, visible at the point of species selection.</p>
 ├── docker-compose.yml                       ← Docker launch config (see below)
 ├── Dockerfile
 ├── requirements.txt                         ← human-edited pip dependency list (unpinned)
-├── requirements-lock.txt                    ← fully pinned lockfile — this is what Docker actually installs from
+├── requirements-lock.txt                    ← fully pinned lockfile – this is what Docker actually installs from
 ├── environment.yml                          ← conda dependencies (used by conda install, see below)
 ├── FRC_manual.pdf                           ← comprehensive user manual with worked examples
+├── CITATION.cff                             ← how to cite the tool
+├── LICENSE                                  ← MIT License (code)
+├── README.md / README.html                  ← this file
 │
 └── notebooks/
     ├── FRC_voila.ipynb                      ← launch this with Voilà
@@ -310,176 +375,263 @@ stage, visible at the point of species selection.</p>
     └── assets/
         └── floral.png</code></pre>
 <hr />
-<h2 id="installation">⚙️ Installation</h2>
-<p>Two options are available: <strong>Docker</strong> (recommended — no
+<h2 id="️-installation">⚙️ Installation</h2>
+<p>Two options are available: <strong>Docker</strong> (recommended – no
 Python setup required) or <strong>conda</strong> (traditional).</p>
-<h3 id="download-the-project">1. Download the project</h3>
-<p>Download or clone the entire <code>Floral_resource_calculator</code> folder from
-GitHub.</p>
+<h3 id="1-download-the-project">1. Download the project</h3>
+<p>Get the whole <code>Floral_resource_calculator</code> folder from
+GitHub – all of it, not single files:</p>
+<ul>
+<li><strong>Without Git (simplest):</strong> on the repository page
+click the green <strong>Code</strong> button → <strong>Download
+ZIP</strong>, then unzip it (right-click → <em>Extract All</em> on
+Windows). Do not run the tool from inside the zip file.</li>
+<li><strong>With Git:</strong>
+<code>git clone https://github.com/elaziolkowska/Floral_resource_calculator.git</code></li>
+</ul>
+<p>Put the folder somewhere you can write to (for example
+<code>Documents</code> or <code>D:\Projects</code>); results are saved
+inside it. You need an internet connection for the installation and,
+later, for the Open-Meteo weather download and the map.</p>
+<p>Which option? If you can install Docker Desktop on your computer, use
+<strong>Option A</strong>. If you cannot (for example no administrator
+rights, or an institutional policy), use <strong>Option B</strong>.</p>
 <hr />
-<h2 id="option-a-docker-recommended">🐳 Option A — Docker
+<h2 id="-option-a--docker-recommended">🐳 Option A – Docker
 (recommended)</h2>
 <p>No Python installation needed.</p>
-<h3 id="a.-install-docker-desktop">2a. Install Docker Desktop</h3>
+<h3 id="2a-install-docker-desktop">2a. Install Docker Desktop</h3>
+<blockquote>
+<p><strong>Do I need a Docker account?</strong> No account is needed to
+run the tool: when Docker Desktop asks you to sign in, you can skip it
+(by default Docker Desktop can be used without signing in, unless your
+institution enforces sign-in). Docker Desktop is free for personal use,
+education and small organisations; larger organisations need a paid plan
+under Docker's licence terms, so if you use a university or company
+computer, check your IT department's policy. If Docker is not an option,
+use the conda route (Option B) instead.</p>
+</blockquote>
 <p><strong>Windows:</strong></p>
 <ol type="1">
-<li><p>Download Docker Desktop from <a
-href="https://www.docker.com/products/docker-desktop">https://www.docker.com/products/docker-desktop</a>.</p></li>
-<li><p>Run the installer. When prompted, leave “Use WSL 2 instead of
-Hyper-V” checked (the default).</p></li>
-<li><p>Restart your computer if asked.</p></li>
-<li><p>Open Docker Desktop from the Start menu. Wait for the whale icon
-in the system tray (bottom-right, near the clock) to stop animating and
-show a steady icon — the engine can take a minute or two to
-start.</p></li>
-<li><p>Confirm it’s working by opening PowerShell and running:</p>
+<li>Download Docker Desktop from <a
+href="https://www.docker.com/products/docker-desktop"><span>https://www.docker.com/products/docker-desktop</span></a>.</li>
+<li>Run the installer. When prompted, leave "Use WSL 2 instead of
+Hyper-V" checked (the default).</li>
+<li>Restart your computer if asked.</li>
+<li>Open Docker Desktop from the Start menu. Wait for the whale icon in
+the system tray (bottom-right, near the clock) to stop animating and
+show a steady icon – the engine can take a minute or two to start.</li>
+<li>Confirm it's working by opening PowerShell and running:
 <pre><code>docker ps</code></pre>
-<p>An empty table (no error) means Docker is ready.</p></li>
+An empty table (no error) means Docker is ready.</li>
 </ol>
 <p><strong>macOS/Linux:</strong> Download and install Docker Desktop
 from the link above and start it; no virtualization setup is normally
 required on these platforms.</p>
+<blockquote>
+<p><strong>First-time Windows setup can take a while.</strong> Docker
+needs hardware virtualization and the Windows WSL 2 feature; this is a
+one-time job per computer but may need a restart or two. To avoid
+repeated restarts, work through the steps below in order and restart
+only when a step asks for it. On recent Windows 10/11, running
+<code>wsl --install</code> in PowerShell as Administrator enables the
+required Windows features and installs WSL in one go (one restart).
+Docker is the most demanding part of the installation; once it works,
+later launches are a single command.</p>
+</blockquote>
 <h4
 id="if-you-get-virtualization-support-not-detected-windows-personal-machine">If
-you get “virtualization support not detected” (Windows, personal
+you get "virtualization support not detected" (Windows, personal
 machine)</h4>
 <p>This means the CPU virtualization feature (Intel VT-x / AMD-V) that
-Docker needs isn’t turned on yet. You can usually fix this yourself on a
+Docker needs isn't turned on yet. You can usually fix this yourself on a
 personal machine:</p>
-<p><strong>Step 1 — Check what’s actually disabled</strong></p>
+<p><strong>Step 1 – Check what's actually disabled</strong></p>
 <p>Open Task Manager → <strong>Performance</strong> tab →
-<strong>CPU</strong>. Look near the bottom for “Virtualization”: - If it
-says <strong>Enabled</strong>, the hardware/BIOS is fine and the problem
-is a missing Windows feature — skip to Step 3. - If it says
-<strong>Disabled</strong>, enable it in the BIOS first — continue to
-Step 2.</p>
-<p><strong>Step 2 — Enable virtualization in BIOS/UEFI (only if Task
-Manager showed “Disabled”)</strong></p>
+<strong>CPU</strong>. Look near the bottom for "Virtualization":</p>
+<ul>
+<li>If it says <strong>Enabled</strong>, the hardware/BIOS is fine and
+the problem is a missing Windows feature – skip to Step 3.</li>
+<li>If it says <strong>Disabled</strong>, enable it in the BIOS first –
+continue to Step 2.</li>
+</ul>
+<p><strong>Step 2 – Enable virtualization in BIOS/UEFI (only if Task
+Manager showed "Disabled")</strong></p>
 <ol type="1">
 <li>Restart your computer.</li>
 <li>As it boots, press the key for your BIOS/UEFI setup (commonly
 <code>F2</code>, <code>Del</code>, <code>F10</code>, or <code>Esc</code>
-— check your PC/motherboard manual if unsure).</li>
+- check your PC/motherboard manual if unsure).</li>
 <li>Look for <strong>Intel VT-x</strong>, <strong>Virtualization
 Technology</strong>, <strong>AMD-V</strong>, or <strong>SVM
-Mode</strong> — usually under “CPU Configuration” or “Advanced”.</li>
+Mode</strong> – usually under "CPU Configuration" or "Advanced".</li>
 <li>Enable it, then save and exit (often <code>F10</code>).</li>
 <li>Windows boots normally. Re-check Task Manager to confirm it now
-shows “Enabled”.</li>
+shows "Enabled".</li>
 </ol>
-<p><strong>Step 3 — Enable required Windows features</strong></p>
+<p><strong>Step 3 – Enable required Windows features</strong></p>
 <p>Open PowerShell <strong>as Administrator</strong> and run:</p>
 <pre><code>dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
-<p>Then <strong>restart your computer</strong> — required for this to
+<p>Then <strong>restart your computer</strong> – required for this to
 take effect.</p>
-<p><strong>Step 4 — Set WSL2 as default and update it</strong></p>
+<p><strong>Step 4 – Set WSL2 as default and update it</strong></p>
 <p>After restarting, in PowerShell run:</p>
 <pre><code>wsl --set-default-version 2
 wsl --update
 wsl --status</code></pre>
-<p><strong>Step 5 — Start Docker Desktop again</strong></p>
+<p><strong>Step 5 – Start Docker Desktop again</strong></p>
 <p>Open Docker Desktop; it should now start cleanly. Confirm with
 <code>docker ps</code>.</p>
 <p>If it still fails, check Windows Security → <strong>Device
 Security</strong> → <strong>Core Isolation</strong> and temporarily
-disable “Memory Integrity” — it can occasionally conflict with Docker’s
+disable "Memory Integrity" – it can occasionally conflict with Docker's
 virtualization even when everything above is correctly enabled.</p>
-<h3 id="a.-build-and-launch">3a. Build and launch</h3>
+<h3 id="3a-build-and-launch">3a. Build and launch</h3>
+<p><strong>Before you start:</strong> Docker Desktop is open and its
+engine is running (steady whale icon; the first start can take a minute
+or two), and you have the project folder from step 1.</p>
+<p><strong>Where do I type these commands?</strong> Not inside Docker
+Desktop. Its <em>Builds</em> section and its built-in assistant
+(<em>Gordon</em>) are not needed and do not start the tool – a common
+first mistake is to click <em>Builds</em> because the instruction says
+“build”. Docker Desktop only needs to be <strong>open and
+running</strong> (steady whale icon). The commands below are typed in a
+terminal window opened <strong>in the project folder</strong>:</p>
+<ul>
+<li><strong>Windows:</strong> open the
+<code>Floral_resource_calculator</code> folder in File Explorer, click
+into the address bar at the top, type <code>powershell</code> and press
+Enter. A PowerShell window opens already in the right folder.</li>
+<li><strong>macOS:</strong> right-click the
+<code>Floral_resource_calculator</code> folder → <em>New Terminal at
+Folder</em> (or open Terminal and <code>cd</code> to the folder).</li>
+<li><strong>Linux:</strong> open a terminal in the folder (or
+<code>cd</code> to it).</li>
+</ul>
+<p>Then type (or paste) the following and press Enter:</p>
 <div class="sourceCode" id="cb5"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> path/to/Floral_resource_calculator</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span>   <span class="co"># first time (downloads image, ~few minutes)</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up           <span class="co"># subsequent launches</span></span></code></pre></div>
-<p>The included <code>docker-compose.yml</code> automatically mounts
-your local <code>Data/Input_data</code> and
-<code>Data/Output_data</code> folders into the container — so simulation
-results are saved directly back to <code>Data/Output_data</code> on your
-own computer.</p>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span>   <span class="co"># first time (downloads and builds the image, a few minutes)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up           <span class="co"># subsequent launches</span></span></code></pre></div>
+<p>The first build downloads and installs everything the tool needs,
+takes several minutes (longer on a slow connection) and prints a lot of
+text; that is normal. The tool is ready when the terminal shows a line
+like <code>Voilà is running at:</code> followed by an address. Leave
+this terminal window open while you use the tool – closing it stops the
+tool. If Windows asks about network access (firewall), allow it.</p>
+<p>If you see an error such as <em>“cannot connect to the Docker
+daemon”</em> or <em>“error during connect”</em>, Docker Desktop is not
+running yet: start it, wait for the steady whale icon, and repeat the
+command. If PowerShell says <code>docker</code> is not recognized, close
+and reopen PowerShell (or restart the computer) after the Docker
+installation.</p>
+<p>The included <code>docker-compose.yml</code> mounts your local
+<code>Data/Output_data</code> and <code>Data/Input_data</code> folders
+into the container. Simulation results (CSV files, animations, log
+files) are therefore saved directly to <code>Data/Output_data</code> on
+your own computer, and habitats you keep with <strong>Save to habitat
+list</strong> are stored in <code>Data/Input_data</code> on your
+computer and are still there after the container is removed or rebuilt.
+Edited input files are used without rebuilding.</p>
 <blockquote>
 <p><strong>Maintainer note:</strong> the Docker build installs from
 <code>requirements-lock.txt</code>, not <code>requirements.txt</code>.
 If you add or change a package, update <code>requirements.txt</code>
-first, then regenerate the lockfile (e.g. from a working environment:
-<code>pip freeze &gt; requirements-lock.txt</code>) — otherwise the
-Docker build won’t pick up the change.</p>
+first, then regenerate the lockfile (e.g. from a working environment:
+<code>pip freeze &gt; requirements-lock.txt</code>) – otherwise the
+Docker build won't pick up the change.</p>
 </blockquote>
-<h3 id="a.-open-the-application">4a. Open the application</h3>
+<h3 id="4a-open-the-application">4a. Open the application</h3>
+<p>Open a web browser and go to:</p>
 <pre><code>http://127.0.0.1:8866</code></pre>
+<p>Loading the page the first time can take 10–30 seconds. When it
+appears you see the tool's logo and the six steps; <strong>Step
+0</strong> should show ✅ for all input files (see <em>First run</em>
+below).</p>
 <blockquote>
-<p>Use <code>127.0.0.1</code> rather than <code>localhost</code> — on
+<p>Use <code>127.0.0.1</code> rather than <code>localhost</code> – on
 some Windows/Docker setups, <code>localhost</code> does not resolve
 correctly to the container even though the app is running fine.</p>
 </blockquote>
-<p>To stop: <code>docker compose down</code></p>
+<p>To stop: press <code>Ctrl+C</code> in the terminal window, then run
+<code>docker compose down</code>. To use the tool again later: open
+Docker Desktop, open a terminal in the project folder and run
+<code>docker compose up</code> (no <code>--build</code> needed unless
+the code changed).</p>
 <p>If port 8866 is already used on your machine, edit
-<code>docker-compose.yml</code>, change <code>"8866:8866"</code> to
-e.g. <code>"8867:8866"</code>, then open
-<code>http://127.0.0.1:8867</code> instead.</p>
+<code>docker-compose.yml</code>, change <code>"8866:8866"</code> to e.g.
+<code>"8867:8866"</code>, then open <code>http://127.0.0.1:8867</code>
+instead.</p>
 <hr />
-<h2 id="option-b-conda-traditional">🐍 Option B — conda
+<h2 id="-option-b--conda-traditional">🐍 Option B – conda
 (traditional)</h2>
-<h3 id="b.-install-anaconda-or-miniconda">2b. Install Anaconda or
+<h3 id="2b-install-anaconda-or-miniconda">2b. Install Anaconda or
 Miniconda</h3>
 <ul>
 <li><strong>Anaconda:</strong> <a
-href="https://www.anaconda.com/download">https://www.anaconda.com/download</a></li>
+href="https://www.anaconda.com/download"><span>https://www.anaconda.com/download</span></a></li>
 <li><strong>Miniconda:</strong> <a
-href="https://docs.conda.io/en/latest/miniconda.html">https://docs.conda.io/en/latest/miniconda.html</a></li>
+href="https://docs.conda.io/en/latest/miniconda.html"><span>https://docs.conda.io/en/latest/miniconda.html</span></a></li>
 </ul>
-<h3 id="b.-open-the-conda-terminal">3b. Open the conda terminal</h3>
+<h3 id="3b-open-the-conda-terminal">3b. Open the conda terminal</h3>
 <ul>
 <li><strong>Windows:</strong> open <strong>Anaconda Prompt</strong> from
 the Start menu</li>
 <li><strong>macOS/Linux:</strong> open <strong>Terminal</strong></li>
 </ul>
-<h3 id="b.-create-and-activate-the-environment">4b. Create and activate
+<h3 id="4b-create-and-activate-the-environment">4b. Create and activate
 the environment</h3>
+<p>In the conda terminal, go to the project folder (on Windows, if the
+folder is on another drive, use
+<code>cd /d D:\path\to\Floral_resource_calculator</code>). Creating the
+environment downloads many packages and can take 10 minutes or more; it
+is done only once.</p>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> path/to/Floral_resource_calculator</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-f</span> environment.yml</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate FRC_environment</span></code></pre></div>
 <blockquote>
-<p>⚠️ <strong>Windows users — rasterio:</strong>
+<p>⚠️ <strong>Windows users – rasterio:</strong>
 <code>environment.yml</code> installs <code>rasterio</code> via
 conda-forge, which resolves GDAL linking correctly on Windows in most
-cases. If launching the app (step 6b) fails with
+cases. If launching the app (step 5b) fails with
 <code>ImportError: DLL load failed... The specified procedure could not be found</code>,
-see <em>If you get a rasterio “DLL load failed” error</em> right after
-the launch step below — this is almost always caused by QGIS or another
+see <em>If you get a rasterio "DLL load failed" error</em> right after
+the launch step below – this is almost always caused by QGIS or another
 GDAL install on your system PATH, not by this environment itself.</p>
 </blockquote>
-<h3 id="b.-launch-the-voilà-application">5b. Launch the Voilà
+<h3 id="5b-launch-the-voilà-application">5b. Launch the Voilà
 application</h3>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> path/to/Floral_resource_calculator/notebooks</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">voila</span> FRC_voila.ipynb <span class="at">--show_tracebacks</span><span class="op">=</span>True</span></code></pre></div>
 <blockquote>
 <p>Tracebacks are enabled by default here so that if something goes
-wrong, you see the actual Python error instead of Voilà’s generic “There
-was an error when executing cell” message — match whatever you see
+wrong, you see the actual Python error instead of Voilà's generic "There
+was an error when executing cell" message - match whatever you see
 against the Troubleshooting section below.</p>
 </blockquote>
 <h4 id="if-you-get-a-rasterio-dll-load-failed-error">If you get a
-rasterio “DLL load failed” error</h4>
+rasterio "DLL load failed" error</h4>
 <p>If the traceback shown in your browser ends with something like:</p>
 <pre><code>ImportError: DLL load failed while importing _base: The specified procedure could not be found.</code></pre>
 <p>this means Windows loaded a GDAL DLL from <strong>somewhere other
-than this conda environment</strong> — most commonly from a QGIS or
+than this conda environment</strong> – most commonly from a QGIS or
 standalone OSGeo4W installation on your system PATH. rasterio scans your
 entire PATH for anything named <code>gdal*.dll</code> when it starts up,
 and if an older, incompatible GDAL from QGIS/OSGeo4W gets found, Windows
 may load functions from that one instead of the matching one installed
-in your conda environment — even though your environment itself is set
+in your conda environment – even though your environment itself is set
 up correctly.</p>
-<p><strong>Step 1 — Confirm this is the cause</strong></p>
+<p><strong>Step 1 – Confirm this is the cause</strong></p>
 <p>With your environment active, run:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">where</span><span class="op">.</span><span class="fu">exe</span> gdal<span class="op">*.</span><span class="fu">dll</span></span></code></pre></div>
-<p>If this lists more than one file — especially anything under
+<p>If this lists more than one file – especially anything under
 <code>C:\OSGeo4W64\</code> or a QGIS install folder, alongside the one
 under <code>...\anaconda3\envs\&lt;your_env_name&gt;\Library\bin\</code>
-— that’s the conflict.</p>
-<p><strong>Step 2 — Strip the conflicting folder from PATH, but only
+– that's the conflict.</p>
+<p><strong>Step 2 – Strip the conflicting folder from PATH, but only
 within this environment</strong></p>
 <p>This keeps QGIS/OSGeo4W working normally everywhere else on your
 system; it only changes what this specific conda environment sees.</p>
@@ -488,51 +640,67 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>@<span class="st">&#39;</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>Path <span class="op">=</span> <span class="op">(</span><span class="va">$env</span><span class="op">:</span>Path <span class="op">-</span>split <span class="st">&#39;;&#39;</span> <span class="op">|</span> <span class="fu">Where-Object</span> <span class="op">{</span> <span class="va">$_</span> <span class="op">-</span>notlike <span class="st">&#39;*OSGeo4W*&#39;</span> <span class="op">})</span> <span class="op">-</span>join <span class="st">&#39;;&#39;</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;@ | Out-File -FilePath &quot;$env:CONDA_PREFIX\etc\conda\activate.d\strip_osgeo_path.ps1&quot; -Encoding utf8</span></span></code></pre></div>
-<p><strong>Step 3 — Reactivate and relaunch</strong></p>
+<p><strong>Step 3 – Reactivate and relaunch</strong></p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>conda deactivate</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>conda activate <span class="op">&lt;</span>your_env_name<span class="op">&gt;</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">where</span><span class="op">.</span><span class="fu">exe</span> gdal<span class="op">*.</span><span class="fu">dll</span></span></code></pre></div>
 <p>This should now list only the <code>gdal.dll</code> inside your conda
-environment’s own folder. Re-run
-<code>voila FRC_voila.ipynb --show_tracebacks=True</code> — the import
+environment's own folder. Re-run
+<code>voila FRC_voila.ipynb --show_tracebacks=True</code> – the import
 should now succeed.</p>
 <blockquote>
-<p>If you don’t have QGIS/OSGeo4W installed but still see this error,
-run <code>where.exe gdal*.dll</code> anyway — the same conflict can come
-from another conda environment’s <code>Library\bin</code> being on PATH.
+<p>If you don't have QGIS/OSGeo4W installed but still see this error,
+run <code>where.exe gdal*.dll</code> anyway – the same conflict can come
+from another conda environment's <code>Library\bin</code> being on PATH.
 Adjust the <code>-notlike</code> filter above to match whatever folder
 shows up instead of <code>*OSGeo4W*</code>.</p>
 </blockquote>
-<p>Open <code>http://localhost:8866</code> in your browser.</p>
+<p>Then open <code>http://localhost:8866</code> in your browser. To stop
+the application, press <code>Ctrl+C</code> in the terminal.</p>
 <hr />
-<h2 id="using-the-frc-tool">🖥️ Using the FRC Tool</h2>
-<p>The application is organised into six steps. A comprehensive user
-manual with worked examples at every level is included in this
-repository as <a href="FRC_manual.pdf"><code>FRC_manual.pdf</code></a>. Brief
-step descriptions are also shown inline in the application.</p>
-<h3 id="step-0-environment-setup">Step 0 — Environment setup</h3>
+<h2 id="-first-run">🚀 First run</h2>
+<p>To check that everything works, follow the worked examples in <a
+href="https://raw.githubusercontent.com/elaziolkowska/Floral_resource_calculator/main/FRC_manual.pdf"><code>FRC_manual.pdf</code></a>
+with the example data shipped in <code>Data/Input_data</code>:
+<strong>Section 3.1</strong> (species level, with the example
+temperature record) or <strong>Section 4.1</strong> (habitat level).
+<strong>Step 0</strong> of the tool should show ✅ for all input
+files.</p>
+<hr />
+<h2 id="️-using-the-frc-tool">🖥️ Using the FRC Tool</h2>
+<p>The application is organised into six steps. Each step has a short
+instruction box and a status label; the step bar at the top shows what
+is still to be done. A comprehensive user manual with worked examples at
+every level is included in this repository as <a
+href="https://raw.githubusercontent.com/elaziolkowska/Floral_resource_calculator/main/FRC_manual.pdf"><code>FRC_manual.pdf</code></a>.
+Brief step descriptions are also shown inline in the application.</p>
+<h3 id="step-0--environment-setup">Step 0 – Environment setup</h3>
 <p>Confirms all required input files are found. If any item shows ❌,
 check that your data directory is complete.</p>
-<h3 id="step-1-phenology-data-source">Step 1 — Phenology data
+<h3 id="step-1--phenology-data-source">Step 1 – Phenology data
 source</h3>
 <p>Choose how flowering dates are determined:</p>
 <ul>
-<li><strong>Open-Meteo (auto-fetch)</strong> — two-stage GDD model
-driven by daily temperature fetched automatically from Open-Meteo’s
-ERA5-Land reanalysis (global coverage, ~0.1°, from 1950) — the same
+<li><strong>Open-Meteo (auto-fetch)</strong> – two-stage GDD model
+driven by daily temperature fetched automatically from Open-Meteo's
+ERA5-Land reanalysis (global coverage, ~0.1°, from 1950) – the same
 climate data source the phenology models were calibrated against. No
 file upload needed and works anywhere in the world. Drag the map marker
-or type coordinates directly. Data source: Open-Meteo, CC BY 4.0.</li>
-<li><strong>Temperature CSV</strong> — two-stage GDD model using
-site-specific daily temperatures (semicolon-separated; columns:
-<code>Day</code>, <code>Month</code>, <code>Year</code>,
-<code>TempMean</code>). Example in
+or type coordinates directly (decimal degrees, e.g. 50.0 and 20.0; the
+defaults are latitude 50, longitude 20). Data source: Open-Meteo, CC BY
+4.0.</li>
+<li><strong>Temperature CSV</strong> – two-stage GDD model using
+site-specific daily temperatures (separator semicolon, comma or tab;
+columns: <code>Day</code>, <code>Month</code>, <code>Year</code>,
+<code>TempMean</code>, where <code>TempMean</code> is the daily mean
+temperature in °C). Example in
 <code>Input_data/test_phenology/</code>.</li>
-<li><strong>Observed phenology CSV</strong> — measured dates used
+<li><strong>Observed phenology CSV</strong> – measured dates used
 directly, bypassing the GDD model entirely; simulations restricted to
-plants in the file (semicolon-separated; columns: <code>Plant</code>,
-<code>Year</code>, <code>Fstart_DOY</code>, <code>Fend_DOY</code>,
+plants in the file (separator semicolon, comma or tab; columns:
+<code>Plant</code>, <code>PlantNo</code>, <code>Year</code>,
+<code>Fstart_DOY</code>, <code>Fend_DOY</code>,
 <code>Fstartpeak_DOY</code>, <code>Fendpeak_DOY</code>). Example in
 <code>Input_data/test_phenology/</code>.</li>
 </ul>
@@ -540,73 +708,123 @@ plants in the file (semicolon-separated; columns: <code>Plant</code>,
 <p><strong>Peak-phase timing:</strong> for the two GDD-modelled sources
 above (not Observed phenology CSV, which supplies real peak dates
 directly), when the peak phase starts and ends within the flowering
-window defaults to 27.5% / 72.5% of flowering length — calculated as the
-mean across Jachuła et al.’s field observations. This can be overridden
+window defaults to 27.5% / 72.5% of flowering length – calculated as the
+mean across Jachuła et al.'s field observations. This can be overridden
 per species via two <strong>optional</strong> columns in
-<code>FRC_phenology_input.csv</code>:
-<code>PEAK_START_FRACTION</code> and <code>PEAK_END_FRACTION</code>.
-Leave blank to use the default; fill in for a species where you have a
-better basis for its actual peak timing.</p>
+<code>FRC_phenology_input.csv</code>: <code>PEAK_START_FRACTION</code>
+and <code>PEAK_END_FRACTION</code>. Leave blank to use the default; fill
+in for a species where you have a better basis for its actual peak
+timing.</p>
 </blockquote>
-<h3 id="step-2-simulation-years">Step 2 — Simulation years</h3>
-<p>Pre-filled with the year range covered by your phenology source. DOY
-shift trend plots require at least 5 years.</p>
-<h3 id="step-3-level-of-analysis-and-phenology-model-quality">Step 3 —
+<h3 id="step-2--simulation-years">Step 2 – Simulation years</h3>
+<p>Pre-filled with the year range covered by your phenology source. A
+changed range is used only after you click <strong>Apply years</strong>;
+<strong>Return to default</strong> restores the full range. DOY shift
+trend plots require at least 5 years.</p>
+<h3 id="step-3--level-of-analysis-and-phenology-model-quality">Step 3 –
 Level of analysis and phenology model quality</h3>
-<p>Select the spatial level. At all levels, a <strong>Phenology model
-quality filter</strong> is available. Each species’ onset and end stage
-each carry a reliability tier — reliable &gt; low confidence &gt;
-assumed default &gt; poor fit — and the filter options progressively
-exclude the weaker tiers:</p>
+<p>Select the spatial level and what to simulate:</p>
 <ul>
-<li><strong>All species</strong> — include all simulatable species
+<li><strong>Species</strong> – pick one or more species from the
+list.</li>
+<li><strong>Habitat</strong> – pick one or more of the 62 predefined
+habitats, or add your own with <strong>Add new habitat?</strong> (a
+composition CSV with columns <code>Plant</code>, <code>PlantNo</code>,
+<code>AverageCover</code>). An added habitat is available for the
+current session; <strong>Save to habitat list</strong> keeps it for
+later sessions (it is stored in <code>Data/Input_data</code>).
+<strong>Edit composition</strong> in the <em>Habitat composition</em>
+tab lets you change, remove or add species of a predefined habitat to
+test a scenario; the result is a separate “… (modified)” habitat and the
+original stays unchanged (manual, Sections 4.2–4.3). The habitat view
+has the tabs <em>Overview</em>, <em>Habitat composition</em> and
+<em>Phenology modelling details</em>; in <em>Habitat composition</em>
+the buttons <strong>Rescale to original total</strong>, <strong>Reset to
+original</strong> and <strong>Use modified composition in this
+session</strong> act on an edited composition (see the manual).</li>
+<li><strong>Landscape</strong> – <strong>Raster + description
+CSV</strong> (a land-cover raster plus a CSV mapping each raster
+<code>Value</code> to a habitat code <code>Hab</code>; <strong>you
+prepare this mapping yourself</strong>, <code>Hab</code> must be a code
+from <code>habitats_list.csv</code>, and <code>-1</code> means no
+habitat) or <strong>Precomputed CSV</strong> (habitat areas and shares,
+no raster). Only the raster mode supports the animation and snapshot.
+Examples are in <code>Data/Input_data/test_landscape/</code>; the
+formats are in the table below and in the manual (Sections 1.6,
+5.0–5.2).</li>
+</ul>
+<p>At all levels, a <strong>Phenology model quality filter</strong> is
+available. Each species' onset and end stage each carry a reliability
+tier – reliable &gt; low confidence &gt; assumed default &gt; poor fit
+(a fifth tier, "no valid fit", is kept only under <em>All species</em>)
+– and the filter options progressively exclude the weaker tiers:</p>
+<ul>
+<li><strong>All species</strong> – include all simulatable species
 (default)</li>
-<li><strong>Poor fit excluded</strong> — exclude species where either
+<li><strong>Poor fit excluded</strong> – exclude species where either
 stage has a poor fit (negative cross-validated R²)</li>
-<li><strong>Assumed default excluded</strong> — exclude species where
+<li><strong>Assumed default excluded</strong> – exclude species where
 either stage had too few observations for a real fit and fell back to a
-literature-based default temperature</li>
-<li><strong>Poor fit and assumed default excluded</strong> — exclude
+default base temperature (5 °C for onset, 10 °C for duration) with a
+directly computed threshold</li>
+<li><strong>Poor fit and assumed default excluded</strong> – exclude
 both of the above; only reliable and low-confidence fits remain</li>
-<li><strong>Reliable only</strong> — only species where both stages have
+<li><strong>Reliable only</strong> – only species where both stages have
 a real, well-supported fit</li>
 </ul>
 <p>The filter counts update dynamically to reflect only species present
 in the selected habitat(s). At <strong>Habitat</strong> and
 <strong>Landscape</strong> level, a live preview line ("N of M species
 will be used…") updates instantly as soon as you change the habitat
-selection or the filter dropdown — no confirmation step needed. At
+selection or the filter dropdown – no confirmation step needed. At
 <strong>Species</strong> level, the same dropdown instead narrows which
 species appear in the pick-list below it, live as you change it; you
 still choose the exact species to simulate from that list yourself.</p>
 <blockquote>
 <p><strong>Filter logic:</strong> a species is included only if
 <strong>both</strong> the onset and the duration stage meet the selected
-quality level.</p>
+quality level. The filter limits which species are used in the
+calculation; it does not select species for you (at Species level it
+only narrows the pick-list).</p>
 </blockquote>
-<h3 id="step-4-resource-distribution">Step 4 — Resource
+<h3 id="step-4--resource-distribution">Step 4 – Resource
 distribution</h3>
-<p>Sets the <strong>share of a plant’s total seasonal
-production</strong> allocated to each flowering phase — beginning, peak,
-end — directly implementing the <em>f</em> term of Equation 1 (Jachuła
-et al. 2021). Defaults: <strong>15% / 70% / 15%</strong>. The three
-values are automatically scaled to sum to 100%, so entering
-e.g. <code>15/70/15</code> or <code>0.15/0.70/0.15</code> gives the same
-result. Because each phase’s share is spread evenly across that phase’s
-own length (not a fixed rate multiplier), the split holds regardless of
-how long each phase actually turns out to be, and the daily curve sums
-to the full nominal total (production per floral unit × density) rather
-than only part of it.</p>
-<h3 id="step-5-run-simulation">Step 5 — Run simulation</h3>
-<p>Click <strong>▶ Run simulation</strong>. For each plant, the
-predicted flowering start and end DOY per simulated year is printed
-alongside the reliability label. Results appear below with an
-interactive plot panel and download buttons — one CSV per resource,
-with the exact set of variants (totals vs. by-species/habitat
-breakdowns) depending on the level; see <code>FRC_manual.pdf</code>
-for the full breakdown of what each file contains.</p>
+<p>Sets the <strong>share of a plant's total seasonal
+production</strong> allocated to each flowering phase – beginning, peak,
+end – directly implementing the <em>f</em> term of Equation 1 (Jachuła
+et al. 2021). Defaults: <strong>15% / 70% / 15%</strong> (a changed
+split is used only after <strong>Apply distribution</strong>;
+<strong>Return to defaults</strong> restores it). The End share is
+calculated automatically so that the three shares sum to 100%. Because
+each phase's share is spread evenly across that phase's own length (not
+a fixed rate multiplier), the split holds regardless of how long each
+phase actually turns out to be, and the daily curve sums to the full
+nominal total (production per floral unit × density) rather than only
+part of it.</p>
+<h3 id="step-5--run-simulation">Step 5 – Run simulation</h3>
+<p>Optionally enter a <strong>Save as</strong> label (it is added to the
+names of all files saved in this run – CSVs, log file, plots and
+animation; if left empty, a timestamp is used instead), then click
+<strong>▶ Run simulation</strong>. Results appear in three tabs:</p>
+<ul>
+<li><strong>Plots</strong> – the interactive plots (see below), each
+with a <strong>💾 Save this plot (HTML)</strong> button above it.</li>
+<li><strong>Simulation details</strong> – the run messages, including
+the predicted flowering start and end DOY per plant and simulated year
+with the reliability label.</li>
+<li><strong>Downloads</strong> – one CSV per resource (pollen, nectar,
+sugar) and file variant (totals vs. by-species/habitat breakdowns,
+depending on the level) and <strong>💾 Save simulation as log
+file</strong>, a plain-text record of the run. Hover over a button to
+see what the file contains.</li>
+</ul>
+<p>Files are saved to <code>Data/Output_data</code>; an existing file is
+never overwritten. <strong>↺ Reset all settings</strong> returns the
+tool to its start state. See <a
+href="https://raw.githubusercontent.com/elaziolkowska/Floral_resource_calculator/main/FRC_manual.pdf"><code>FRC_manual.pdf</code></a>
+for the full description of every file.</p>
 <hr />
-<h2 id="output-visualisations">📊 Output visualisations</h2>
+<h2 id="-output-visualisations">📊 Output visualisations</h2>
 <table>
 <thead>
 <tr class="header">
@@ -625,76 +843,83 @@ for the full breakdown of what each file contains.</p>
 </tr>
 <tr class="even">
 <td>Daily shares</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 </tr>
 <tr class="odd">
 <td>Pie contributions</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 </tr>
 <tr class="even">
 <td>Comparison / Production contributions</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 </tr>
 <tr class="odd">
 <td>Flowering start DOY trend (OLS)</td>
 <td style="text-align: center;">✓</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
 </tr>
 <tr class="even">
 <td>Flowering end DOY trend (OLS)</td>
 <td style="text-align: center;">✓</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
 </tr>
 <tr class="odd">
 <td>Spatio-temporal animation</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: center;">✓</td>
 </tr>
 <tr class="even">
 <td>Landscape snapshot (single day)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: center;">✓</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>spatio-temporal animation</strong> and
-<strong>landscape snapshot</strong> (landscape level, raster input
-only — not available with a precomputed habitat-areas CSV) both show
-resource production across the landscape as a heatmap.</p>
+<p>Day-of-year labels such as “DOY 365 – Dec 30” follow a fixed calendar
+convention explained by the ⓘ next to the DOY controls and in the
+manual.</p>
+<p>The plots in this table are interactive Plotly figures with hover
+text and a camera-icon toolbar button to save the view as a PNG in your
+browser's download folder. The <strong>💾 Save this plot (HTML)</strong>
+button above a plot saves it as an interactive HTML file in
+<code>Data/Output_data</code>, named with the <em>Save as</em> label or
+a timestamp. Nothing else is saved automatically except the animation.
+The <strong>spatio-temporal animation</strong> is the exception (see
+below).</p>
+<p>The <strong>spatio-temporal animation</strong> and <strong>landscape
+snapshot</strong> (landscape level, raster input only – not available
+with a precomputed habitat-areas CSV) both show resource production
+across the landscape as a heatmap.</p>
 <ul>
 <li><strong>Animation</strong>: click <strong>Generate
 animation</strong> to build daily frames across a chosen DOY range and
 step (Daily/Every 3 days/Weekly/Bi-weekly), then <strong>🖼️ Display
 animation</strong> to view them with Play/Pause and a scrub slider.
 Generating also auto-saves a self-contained <code>.gif</code> to the
-output folder — no separate save step needed. The interactive view has
-no hover tooltips (it's a plain image swapped per frame, not an
-interactive plot).</li>
+output folder, named with the <em>Save as</em> label (or a timestamp) –
+no separate save step needed. The interactive view has no hover tooltips
+(it's a plain image swapped per frame, not an interactive plot).</li>
 <li><strong>Landscape snapshot</strong>: the same idea for exactly one
-day — click <strong>Generate plot</strong> for an immediate,
-interactive Plotly figure with hover text (habitat name + production
-value) and a camera-icon toolbar button to save it as a PNG. No
-separate display step or auto-saved file.</li>
+day – click <strong>Generate plot</strong> for an immediate, interactive
+Plotly figure with hover text (habitat name + production value) and a
+camera-icon toolbar button to save it as a PNG. The <strong>💾 Save this
+plot (HTML)</strong> button saves it as an HTML file; no separate
+display step.</li>
 </ul>
 <hr />
-<h2 id="input-data-format-reference">🗂️ Input Data Format Reference</h2>
+<h2 id="️-input-data-format-reference">🗂️ Input Data Format
+Reference</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th>File</th>
@@ -707,124 +932,189 @@ separate display step or auto-saved file.</li>
 <tr class="odd">
 <td><code>species_lookup.csv</code></td>
 <td><code>,</code></td>
-<td><code>SPECIES_ID</code>, <code>SPECIES_NAME</code>,
-<code>genus</code>, <code>family</code></td>
-<td>—</td>
+<td><code>PlantNo</code>, <code>SPECIES_NAME</code>, <code>genus</code>,
+<code>family</code></td>
+<td><code>SUBSPECIES_ID</code>, <code>SUBSPECIES_NAME</code> – a
+subspecies or cultivar of the species in that row; the rows of one
+species share its <code>PlantNo</code>. Used only as additional names
+for matching by name.</td>
 </tr>
 <tr class="even">
 <td><code>FRC_phenology_input.csv</code></td>
 <td><code>,</code></td>
-<td><code>PlantNo</code>, <code>Tbase_start</code>, <code>GDD_start</code>,
-<code>Tbase_duration</code>, <code>Tupper_duration</code>,
-<code>GDD_duration</code>, <code>RELIABILITY_start</code>,
-<code>RELIABILITY_end</code></td>
-<td><code>PEAK_START_FRACTION</code>, <code>PEAK_END_FRACTION</code> —
+<td><code>PlantNo</code>, <code>Tbase_start</code>,
+<code>GDD_start</code>, <code>Tbase_duration</code>,
+<code>Tupper_duration</code>, <code>GDD_duration</code>,
+<code>RELIABILITY_start</code>, <code>RELIABILITY_end</code></td>
+<td><code>PEAK_START_FRACTION</code>, <code>PEAK_END_FRACTION</code> –
 per-species override of the default 27.5%/72.5% peak-timing split (see
-Step 1 above). Leave blank to use the default.</td>
+Step 1 above). Leave blank to use the default.
+<code>RMSE_start_days</code>, <code>MAE_start_days</code>,
+<code>RMSE_end_days</code>, <code>MAE_end_days</code>,
+<code>n_used_start</code>, <code>n_used_end</code> – model-fit
+diagnostics shown in the phenology tables, not used in the
+calculation.</td>
 </tr>
 <tr class="odd">
 <td><code>production_per_floral_unit.csv</code></td>
 <td><code>;</code></td>
 <td><code>PlantNo</code>, <code>Plant</code>, <code>Pollen_ug</code>,
 <code>Nectar_ug</code>, <code>Sugar_ug</code></td>
-<td>—</td>
+<td>–</td>
 </tr>
 <tr class="even">
 <td><code>floral_unit_density.csv</code></td>
 <td><code>;</code></td>
 <td><code>PlantNo</code>, <code>Plant</code>, <code>Density</code></td>
-<td>—</td>
+<td>–</td>
 </tr>
 <tr class="odd">
 <td><code>habitats_list.csv</code></td>
 <td><code>;</code></td>
 <td><code>Habitat_code</code>, <code>Habitat_name</code>,
 <code>RGB</code></td>
-<td>—</td>
+<td>–</td>
 </tr>
 <tr class="even">
+<td><strong>Files you provide yourself</strong> (the name of the file is
+not important, only its structure)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
 <td>Temperature CSV</td>
-<td><code>;</code></td>
+<td><code>;</code>, <code>,</code> or tab</td>
 <td><code>Day</code>, <code>Month</code>, <code>Year</code>,
 <code>TempMean</code></td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Phenology CSV</td>
-<td><code>;</code></td>
-<td><code>Plant</code>, <code>Year</code>, <code>Fstart_DOY</code>,
-<code>Fend_DOY</code>, <code>Fstartpeak_DOY</code>,
-<code>Fendpeak_DOY</code></td>
-<td>—</td>
+<td>–</td>
 </tr>
 <tr class="even">
+<td>Phenology CSV</td>
+<td><code>;</code>, <code>,</code> or tab</td>
+<td><code>Plant</code>, <code>PlantNo</code>, <code>Year</code>,
+<code>Fstart_DOY</code>, <code>Fend_DOY</code>,
+<code>Fstartpeak_DOY</code>, <code>Fendpeak_DOY</code></td>
+<td>–</td>
+</tr>
+<tr class="odd">
 <td>Habitat description CSV</td>
-<td><code>;</code> or <code>,</code></td>
+<td><code>;</code>, <code>,</code> or tab</td>
 <td><code>Value</code>, <code>Hab</code>, <code>LE_name</code>,
 <code>RGB</code></td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Habitat plant composition CSV</td>
-<td><code>;</code></td>
-<td><code>Plant</code>, <code>AverageCover</code></td>
-<td>—</td>
+<td>– (<code>Hab</code> = habitat code from
+<code>habitats_list.csv</code>, or <code>-1</code>)</td>
 </tr>
 <tr class="even">
+<td>Habitat plant composition CSV</td>
+<td><code>;</code>, <code>,</code> or tab</td>
+<td><code>Plant</code>, <code>PlantNo</code>,
+<code>AverageCover</code></td>
+<td>–</td>
+</tr>
+<tr class="odd">
 <td>Precomputed landscape CSV</td>
-<td><code>;</code> or <code>,</code></td>
+<td><code>;</code>, <code>,</code> or tab</td>
 <td><code>hab</code>, <code>count</code>, <code>area</code>,
 <code>share</code></td>
-<td>—</td>
+<td>–</td>
 </tr>
 </tbody>
 </table>
+<p>The files you provide yourself (the five rows below the “Files you
+provide yourself” line) accept a semicolon, comma or tab as separator,
+detected automatically from the header line; column names must be
+spelled exactly as shown, numbers need a decimal point, and the file
+name does not matter. The tool's own data files (the first five rows)
+keep the separators shown and normally need no editing.
+<code>habitats_list.csv</code> needs only <code>Habitat_code</code>,
+<code>Habitat_name</code> and <code>RGB</code>
+(<code>RRR-GGG-BBB</code>). <code>RGB</code> is used only at landscape
+level, to display the habitat map with the correct colours if the
+habitat is used in a landscape later; otherwise it can be ignored.</p>
+<p><strong>Species are matched by <code>PlantNo</code>.</strong> In the
+phenology CSV and the habitat plant composition CSV,
+<code>PlantNo</code> is required and must be the identifier from
+<code>species_lookup.csv</code> (the same as in the production, density
+and phenology files). The tool uses <code>PlantNo</code> to find each
+species and shows it under its name in the FRC database, so differences
+in spelling do not matter. If <code>PlantNo</code> is empty or unknown,
+the tool tries the species name (ignoring case, extra spaces and listed
+synonyms) and reports what it did; leave <code>PlantNo</code> empty only
+for species that are not in the FRC database. Such species are listed as
+not simulated. A row whose name is a different species in the database
+than its <code>PlantNo</code> is skipped and reported, so that it can be
+corrected; and rows that refer to the same <code>PlantNo</code> are
+merged (covers summed).</p>
 <hr />
-<h2 id="troubleshooting">🔧 Troubleshooting</h2>
+<h2 id="-troubleshooting">🔧 Troubleshooting</h2>
 <blockquote>
 <p>Both launch methods now run with <code>--show_tracebacks=True</code>
-by default, so if something breaks you’ll see the actual Python error
-directly in the browser instead of the generic “There was an error when
-executing cell” message. Match what you see against the entries
+by default, so if something breaks you'll see the actual Python error
+directly in the browser instead of the generic "There was an error when
+executing cell" message. Match what you see against the entries
 below.</p>
 </blockquote>
-<p><strong>Docker: “virtualization support not detected” on
-startup</strong> — see the detailed walkthrough under <em>Option A —
-Docker → If you get “virtualization support not detected”</em>
+<p><strong>Docker: "virtualization support not detected" on
+startup</strong> – see the detailed walkthrough under <em>Option A –
+Docker → If you get "virtualization support not detected"</em>
 above.</p>
-<p><strong>Docker: app doesn’t load in browser but the container is
-running</strong> — try <code>http://127.0.0.1:8866</code> instead of
+<p><strong>Docker: app doesn't load in browser but the container is
+running</strong> – try <code>http://127.0.0.1:8866</code> instead of
 <code>http://localhost:8866</code>; this is a known Docker
 Desktop/Windows quirk unrelated to the app itself.</p>
-<p><strong>Docker: port 8866 already in use</strong> — change host port
-in <code>docker-compose.yml</code> (e.g. <code>"8867:8866"</code>) and
+<p><strong>Docker: port 8866 already in use</strong> – change host port
+in <code>docker-compose.yml</code> (e.g. <code>"8867:8866"</code>) and
 open <code>http://127.0.0.1:8867</code>.</p>
-<p><strong>Docker: rebuild after code changes</strong> — run
+<p><strong>Docker: “cannot connect to the Docker daemon” /
+<code>docker</code> not recognized</strong> – Docker Desktop is not
+running yet, or PowerShell was opened before the installation finished;
+start Docker Desktop, wait for the steady whale icon, reopen PowerShell
+and try again.</p>
+<p><strong>Docker: rebuild after code changes</strong> – run
 <code>docker compose up --build</code>.</p>
-<p><strong>conda: Voilà does not open</strong> — try
+<p><strong>Docker: where do I type the commands?</strong> – in
+PowerShell/Terminal opened in the project folder (see 3a), not in Docker
+Desktop's <em>Builds</em> section; Docker Desktop just needs to be
+running.</p>
+<p><strong>Step 0 shows ❌ for an input file</strong> – the
+<code>Data/Input_data</code> folder is incomplete or was not unpacked
+fully; download the whole project again (see step 1) and do not move
+single files out of it.</p>
+<p><strong>A habitat I added is gone after restarting</strong> – added
+habitats are session-only unless you click <strong>Save to habitat
+list</strong>; saved habitats are stored in
+<code>Data/Input_data</code>, which <code>docker-compose.yml</code>
+mounts, so they survive restarts and rebuilds. If you use your own older
+<code>docker-compose.yml</code> without the <code>Input_data</code>
+line, add it (see 3a).</p>
+<p><strong>“Missing '…' column. Found: […]” when processing a
+file</strong> – a column name is misspelled or missing; compare with the
+Input Data Format Reference above and Section 1.6 of the manual.</p>
+<p><strong>conda: Voilà does not open</strong> – try
 <code>voila FRC_voila.ipynb --port=8867</code> or open
 <code>http://localhost:8867</code> manually.</p>
-<p><strong><code>rasterio</code> import error on Windows (“DLL load
-failed… specified procedure could not be found”)</strong> — see the
-detailed walkthrough under <em>If you get a rasterio “DLL load failed”
+<p><strong><code>rasterio</code> import error on Windows ("DLL load
+failed... specified procedure could not be found")</strong> – see the
+detailed walkthrough under <em>If you get a rasterio "DLL load failed"
 error</em> below.</p>
-<p><strong><code>ipyleaflet</code> map not rendering</strong> — run
+<p><strong><code>ipyleaflet</code> map not rendering</strong> – run
 <code>jupyter nbextension enable --py --sys-prefix ipyleaflet</code>.</p>
 <p><strong><code>ModuleNotFoundError</code> for any FRC module</strong>
-— ensure Voilà is launched from the <code>notebooks/</code>
+– ensure Voilà is launched from the <code>notebooks/</code>
 directory.</p>
-<p><strong>Landscape aggregation fails with “No share for
-habitats”</strong> — habitat codes in the raster description CSV must
+<p><strong>Landscape aggregation fails with "No share for
+habitats"</strong> – habitat codes in the raster description CSV must
 exactly match those in <code>habitats_list.csv</code>.</p>
-<p><strong>Animation is very slow or produces a large file</strong> —
+<p><strong>Animation is very slow or produces a large file</strong> –
 use a coarser frame step (Every 3 days or Weekly) and/or narrow the DOY
 range. Rasters larger than 300×300 pixels are automatically
 downsampled.</p>
-<p><strong>Kernel dies during simulation</strong> — reduce year range or
+<p><strong>Kernel dies during simulation</strong> – reduce year range or
 species selection; a very large combination of species × years can use
 significant memory.</p>
 <hr />
-<h2 id="references">📚 References</h2>
+<h2 id="-references">📚 References</h2>
 <ul>
 <li><a href="https://voila.readthedocs.io/">Voilà Documentation</a></li>
 <li><a href="https://jupyter.org/documentation">Jupyter Notebook
@@ -832,25 +1122,82 @@ Documentation</a></li>
 <li><a href="https://docs.anaconda.com/">Anaconda User Guide</a></li>
 <li><a href="https://open-meteo.com/">Open-Meteo Historical Weather
 API</a></li>
+<li>Filipiak, M., Walczyńska, A., Denisow, B., Petanidou, T. &amp;
+Ziółkowska, E. (2022). Phenology and production of pollen, nectar, and
+sugar in 1612 plant species from various environments. <em>Ecology</em>,
+103, e3705. <a
+href="https://doi.org/10.1002/ecy.3705"><span>https://doi.org/10.1002/ecy.3705</span></a></li>
+<li>Jachuła, J., Denisow, B. &amp; Wrzesień, M. (2021). Habitat
+heterogeneity helps to mitigate pollinator nectar sugar deficit and
+discontinuity in an agricultural landscape. <em>Science of the Total
+Environment</em>, 782, 146909. <a
+href="https://doi.org/10.1016/j.scitotenv.2021.146909"><span>https://doi.org/10.1016/j.scitotenv.2021.146909</span></a></li>
+<li>Jachuła, J., Denisow, B., Wrzesień, M. &amp; Ziółkowska, E. (2022).
+The need for weeds: Man-made, non-cropped habitats complement crops and
+natural habitats in providing honey bees and bumble bees with pollen
+resources. <em>Science of the Total Environment</em>, 840, 156551. <a
+href="https://doi.org/10.1016/j.scitotenv.2022.156551"><span>https://doi.org/10.1016/j.scitotenv.2022.156551</span></a></li>
+<li>Ovaskainen, O., Meyke, E., Lo, C., Tikhonov, G., Delgado, M.d.M.,
+Roslin, T. et al. (2020). Chronicles of nature calendar, a long-term and
+large-scale multitaxon database on phenology. <em>Scientific Data</em>,
+7, 47. <a
+href="https://doi.org/10.1038/s41597-020-0376-z"><span>https://doi.org/10.1038/s41597-020-0376-z</span></a></li>
 </ul>
 <hr />
-<h2 id="license">📄 License</h2>
-<p>This tool is released under the <a href="LICENSE">MIT License</a> —
+<h2 id="️-version-and-how-to-cite">🏷️ Version and how to cite</h2>
+<p><strong>Version 1.1.0, 17 December 2026.</strong> The input databases
+in this version cover 417 plant entries (415 distinct species); 200 of
+them can currently be simulated, and 62 predefined habitats are
+available. The input files in <code>Data/Input_data/</code> are derived
+from Supplementary Data S1 of the accompanying manuscript. In this
+version the pollen production of <em>Pinus sylvestris</em> was
+recalculated from stand-level production (9,495.9 µg per inflorescence),
+and the abundance of 23 trees and shrubs was derived from per-tree
+counts and crown projection area or from another basis (see
+Supplementary Information, Section S2).</p>
+<p>Please cite both the tool and the accompanying manuscript:</p>
+<ul>
+<li>Ziółkowska, E. (2026). <em>Floral Resource Calculator (FRC
+Tool)</em>, version 1.1.0. Zenodo. <a
+href="https://doi.org/10.5281/zenodo.22643445"><span>https://doi.org/10.5281/zenodo.22643445</span></a>.
+Citation metadata are in <a
+href="CITATION.cff"><code>CITATION.cff</code></a>.</li>
+<li>Ziółkowska, E., Jachuła, J., Filipiak, Z., Walczyńska, A., Sowa, G.,
+Mikołajczyk, Ł. &amp; Filipiak, M. (2026). From plants to landscapes: a
+daily-resolution framework for modelling floral resource dynamics under
+land-use and climate change. Manuscript.</li>
+</ul>
+<p>The databases are versioned and will be updated as new data become
+available; please state the version you used.</p>
+<hr />
+<h2 id="-license">📄 License</h2>
+<p>This tool is released under the <a href="LICENSE">MIT License</a> –
 see the <code>LICENSE</code> file for the full text.</p>
 <p>The MIT license covers the <em>code</em>. Some bundled reference data
 have their own terms:</p>
 <ul>
 <li>Weather fetched via <strong>Open-Meteo: Coordinates</strong>
-(ERA5-Land reanalysis) is licensed <strong>CC BY 4.0</strong> by
-<a href="https://open-meteo.com/">Open-Meteo</a> and is fetched live
-from their API, not redistributed here.</li>
-<li>Species-level phenology, production, and density parameters
-(<code>Data/Input_data/</code>) were derived from the published
-methodology and field observations cited above (Jachuła et al. 2021) —
-please cite that work if you reuse this data independently of the
-tool.</li>
+(ERA5-Land reanalysis) is licensed <strong>CC BY 4.0</strong> by <a
+href="https://open-meteo.com/">Open-Meteo</a> and is fetched live from
+their API, not redistributed here.</li>
+<li>Production per floral unit and floral unit density
+(<code>production_per_floral_unit.csv</code>,
+<code>floral_unit_density.csv</code> in <code>Data/Input_data/</code>)
+are based on literature records compiled by Filipiak et al. (2022),
+corrected and supplemented with other literature, unpublished data and
+expert knowledge. The source of every value, and every correction, is
+documented in Supplementary Data S1 of the accompanying manuscript.
+Equation 1 follows Jachuła et al. (2021). The flowering-phenology models
+(<code>FRC_phenology_input.csv</code>) are fitted to a database that
+integrates five sources: PEP725 (Pan European Phenology Project), the
+wild-plant phenology network of the Deutscher Wetterdienst (DWD),
+Ovaskainen et al. (2020), Filipiak et al. (2022) together with records
+from Jagiellonian University (UJ), and field observations by Jachuła et
+al. (2021, 2022); the sources and the modelling are described in the
+Supplementary Information (Section S3). Please cite these works if you
+reuse the data independently of the tool.</li>
 </ul>
 <hr />
-<p>© 2026 — Floral Resource Calculator (FRC Tool)</p>
+<p>© 2026 – Floral Resource Calculator (FRC Tool)</p>
 </body>
 </html>

@@ -26,6 +26,7 @@ from env_utils import (
     PEAK_END_FRACTION,
     UNRELIABLE_LABELS,
     find_habitat_file,
+    read_habitat_composition,
     prod_model_data_readin,
     dens_model_data_readin,
     phen_model_data_readin,
@@ -255,8 +256,9 @@ def get_plant_data(plant, df_plants_all, prod, dens, phen):
 
     plant_no = int(df_plants_all.loc[df_plants_all["plant"] == plant, "plant_no"].iloc[0])
 
-    if plant_no not in prod.index or plant_no not in dens.index:
-        return *_fail, "Missing production or density data."
+    # Production is always looked up by PlantNo from the shared file
+    if plant_no not in prod.index:
+        return *_fail, "Missing production data (not in production_per_floral_unit.csv)."
 
     prow = prod.loc[plant_no]
     unknown = [name for name, col in
@@ -269,7 +271,10 @@ def get_plant_data(plant, df_plants_all, prod, dens, phen):
             f"(as opposed to a confirmed zero) - treated as 0 in this run.")
 
     resource_levels = prod_model_data_readin(plant_no, prod)
-    flo_density     = dens_model_data_readin(plant_no, dens)
+
+    if plant_no not in dens.index:
+        return *_fail, "Missing density data (not in floral_unit_density.csv)."
+    flo_density = dens_model_data_readin(plant_no, dens)
 
     if plant_no not in phen.index:
         return *_fail, "Phenology data missing."
@@ -619,7 +624,8 @@ def floral_resource_habitat_curve(hab_code, ComboP_years, ComboN_years, ComboS_y
     habitat_pollen_curve, habitat_nectar_curve, habitat_sugar_curve
     """
     hab_file_path = find_habitat_file(input_data, hab_code)
-    hab_df = pd.read_csv(hab_file_path, sep=";", decimal=".")
+    # Species are resolved by PlantNo (names set to the FRC name).
+    hab_df = read_habitat_composition(hab_file_path, input_data)
 
     if debug:
         print(f"\n=== Habitat {hab_code} ===")

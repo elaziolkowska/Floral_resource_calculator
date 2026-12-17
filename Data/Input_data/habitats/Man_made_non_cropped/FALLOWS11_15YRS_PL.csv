@@ -1,20 +1,16 @@
 Plant;PlantNo;AverageCover
-Achillea millefolium;9;5.03
-Agrostis capillaris;1000;4.3
-Artemisia vulgaris;54;12.1
-Calamagrostis epigejos;2102;5.75
-Cirsium arvense;110;6.635
-Convolvulus arvensis;125;7.1
-Geum urbanum;220;5.38
-Hypericum perforatum;1081;7.5
-Lolium perenne;1090;7.8
-Rumex acetosella;1128;4.785
-Rumex crispus;1129;4.775
-Solidago canadensis;604;8.035
-Tanacetum vulgare;3004;9.045
-Urtica dioica;2690;5.15
-Vicia cracca;693;5.26
-
-
-
-
+Achillea millefolium;607;5.03
+Agrostis capillaris;988;4.3
+Artemisia vulgaris;24;12.1
+Calamagrostis epigejos;;5.75
+Cirsium arvense;619;6.635
+Convolvulus arvensis;621;7.1
+Geum urbanum;118;5.38
+Hypericum perforatum;131;7.5
+Lolium perenne;1061;7.8
+Rumex acetosella;260;4.785
+Rumex crispus;1091;4.775
+Solidago canadensis;551;8.035
+Tanacetum vulgare;647;9.045
+Urtica dioica;319;5.15
+Vicia cracca;651;5.26

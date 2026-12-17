@@ -1,16 +1,14 @@
 Plant;PlantNo;AverageCover
-Avenella flexuosa;4133;0.9
-Betula pubescens;66;1.4
-Calluna vulgaris;76;1.7
-Empetrum nigrum;168;1.6
-Eriophorum vaginatum;4011;1.1
-Juniperus communis;4004;0.9
-Oxalis acetosella;369;1.6
-Picea abies;391;23.6
-Pinus sylvestris;396;29.2
-Sorbus aucuparia;610;1
-Vaccinium myrtillus;685;7.6
-Vaccinium uliginosum;1162;1.2
-Vaccinium vitis-idaea;687;4.5
-
-
+Avenella flexuosa;816;0.9
+Betula pubescens;33;1.4
+Calluna vulgaris;39;1.7
+Empetrum nigrum aggr.;838;1.6
+Eriophorum vaginatum;664;1.1
+Juniperus communis;138;0.9
+Oxalis acetosella;187;1.6
+Picea abies;195;23.6
+Pinus sylvestris;199;29.2
+Sorbus aucuparia;292;1
+Vaccinium myrtillus;322;7.6
+Vaccinium uliginosum;673;1.2
+Vaccinium vitis-idaea;324;4.5

@@ -14,12 +14,9 @@ authors:
     given-names: "Elżbieta"
     affiliation: "Institute of Geography and Spatial Management, Jagiellonian University"
     email: "e.ziolkowska@uj.edu.pl"
-# TODO before publishing: add any co-authors who contributed to the tool
-# itself (as opposed to the underlying production/phenology datasets,
-# which are covered separately in LICENSE and README.md's References).
-version: 1.0.0
-# TODO: set this to the actual date you tag/publish the release.
-date-released: "2026-09-03"
+version: 1.1.0
+doi: "10.5281/zenodo.22643445"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/elaziolkowska/Floral_resource_calculator"
 keywords:
@@ -31,9 +28,52 @@ keywords:
   - nectar
   - pollen
   - agri-environment
-# TODO: once you have full bibliographic details for Jachuła et al.
-# 2021 (the source of Equation 1 and the field-observation data - see
-# README.md's References section), add it here as a `references:`
-# entry with type, title, journal, volume, and DOI, so citing tools
-# pick it up as related work. Left out for now rather than filled in
-# with incomplete/guessed details.
+references:
+  - type: manuscript
+    authors:
+      - family-names: "Ziółkowska"
+        given-names: "E."
+      - family-names: "Jachuła"
+        given-names: "J."
+      - family-names: "Filipiak"
+        given-names: "Z."
+      - family-names: "Walczyńska"
+        given-names: "A."
+      - family-names: "Sowa"
+        given-names: "G."
+      - family-names: "Mikołajczyk"
+        given-names: "Ł."
+      - family-names: "Filipiak"
+        given-names: "M."
+    title: "From plants to landscapes: a daily-resolution framework for modelling floral resource dynamics under land-use and climate change"
+    year: 2026
+  - type: article
+    authors:
+      - family-names: "Jachuła"
+        given-names: "J."
+      - family-names: "Denisow"
+        given-names: "B."
+      - family-names: "Wrzesień"
+        given-names: "M."
+    title: "Habitat heterogeneity helps to mitigate pollinator nectar sugar deficit and discontinuity in an agricultural landscape"
+    journal: "Science of the Total Environment"
+    volume: 782
+    year: 2021
+    doi: "10.1016/j.scitotenv.2021.146909"
+  - type: article
+    authors:
+      - family-names: "Filipiak"
+        given-names: "M."
+      - family-names: "Walczyńska"
+        given-names: "A."
+      - family-names: "Denisow"
+        given-names: "B."
+      - family-names: "Petanidou"
+        given-names: "T."
+      - family-names: "Ziółkowska"
+        given-names: "E."
+    title: "Phenology and production of pollen, nectar, and sugar in 1612 plant species from various environments"
+    journal: "Ecology"
+    volume: 103
+    year: 2022
+    doi: "10.1002/ecy.3705"

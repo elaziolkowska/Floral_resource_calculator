@@ -119,6 +119,21 @@ def clip_valid_raster_area(raster_array, transform=None, nodata=np.nan):
     return clipped, clipped_transform
 
 
+def read_csv_flexible(csv_bytes):
+    """Read a user-supplied CSV from bytes. The separator (comma, semicolon or
+    tab) is detected from the header line, so users need not match one format.
+    A UTF-8 BOM is tolerated; falls back to latin-1 if the text is not UTF-8."""
+    csv_bytes = bytes(csv_bytes)   # FileUpload content may be a memoryview
+    try:
+        text = csv_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = csv_bytes.decode("latin-1")
+    header = text.splitlines()[0] if text.strip() else ""
+    counts = {s: header.count(s) for s in (";", ",", "\t")}
+    sep = max(counts, key=counts.get) if max(counts.values()) > 0 else ";"
+    return pd.read_csv(io.StringIO(text), sep=sep)
+
+
 def prepare_landscape_description(csv_bytes, nodata_value, unique_values, sep=";"):
     """
     Read landscape description CSV from bytes, add NoData row if absent,
@@ -135,7 +150,7 @@ def prepare_landscape_description(csv_bytes, nodata_value, unique_values, sep=";
     -------
     df_filtered : pd.DataFrame
     """
-    df = pd.read_csv(io.BytesIO(csv_bytes), sep=sep)
+    df = read_csv_flexible(csv_bytes)   # sep argument kept for compatibility
 
     if nodata_value not in df["Value"].values:
         df.loc[-1] = [nodata_value, "-1", "NoData", "000-000-000"]
@@ -144,7 +159,8 @@ def prepare_landscape_description(csv_bytes, nodata_value, unique_values, sep=";
     return df[df["Value"].isin(unique_values)].reset_index(drop=True)
 
 
-def land_raster_properties(raster_array, pixelSizeX, pixelSizeY, land_raster_description):
+def land_raster_properties(raster_array, pixelSizeX, pixelSizeY, land_raster_description,
+                           nodata_value=None):
     """
     Compute per-habitat pixel count, area, and landscape share.
 
@@ -154,11 +170,23 @@ def land_raster_properties(raster_array, pixelSizeX, pixelSizeY, land_raster_des
     pixelSizeX, pixelSizeY : float   Pixel dimensions in map units.
     land_raster_description : pd.DataFrame
         Must contain columns 'Value' and 'Hab'.
+    nodata_value : int or None
+        The raster's NoData pixel value as it appears in *raster_array* (i.e.
+        after rounding to int).  Pixels with this value are excluded from the
+        landscape-area denominator because they fall outside the actual study
+        area (e.g. bounding-box corners of a circular clip).  Passing None
+        (default) leaves the behaviour unchanged.
+
+        Important: hab "-1" in the description file can legitimately represent
+        real land-use classes that produce no resources (water, roads, …); those
+        pixels ARE part of the landscape.  Exclusion is therefore based on the
+        numeric pixel value, not on the hab code.
 
     Returns
     -------
     df : pd.DataFrame
-        Columns: hab, count, area, share (%).
+        Columns: hab, count, area, share (%), valid_pixels.
+        count and area include the NoData pixels; share and valid_pixels do not.
     """
     # Single-pass unique value counting
     unique_vals, counts = np.unique(raster_array, return_counts=True)
@@ -176,8 +204,37 @@ def land_raster_properties(raster_array, pixelSizeX, pixelSizeY, land_raster_des
     df_raw = pd.DataFrame(data)
     df = (df_raw.groupby("hab", as_index=False)["count"].sum())
     df["area"]  = df["count"] * pixelSizeX * pixelSizeY
-    total_area  = df["area"].sum()
+
+    # Exclude the raster's NoData pixels from the landscape-area denominator.
+    # For circular or masked rasters, NoData pixels fill the bounding-box corners
+    # outside the study area.  Including them inflated the denominator by 4/π
+    # (~27 %) for 5-km-radius circles and caused all per-m² outputs to be
+    # underestimated by ~21 % (factor π/4).
+    if nodata_value is not None:
+        nd_mask_raw = df_raw["value"] == nodata_value
+        nd_count    = int(df_raw.loc[nd_mask_raw, "count"].sum())
+    else:
+        nd_count = 0
+
+    total_pixels = int(counts.sum())
+    valid_count  = total_pixels - nd_count
+    df["valid_pixels"] = valid_count
+
+    total_area = valid_count * pixelSizeX * pixelSizeY
+    if total_area == 0:          # safety: no valid pixels (should not normally happen)
+        total_area = df["area"].sum()
     df["share"] = df["area"] / total_area * 100.0
+
+    # NoData pixels have no share (they are outside the landscape).  The description
+    # file often links the NoData value to hab "-1", together with real land-use
+    # classes without resources (water, roads, ...).  The share of that hab row is
+    # therefore computed from its non-NoData pixels only.  Identified by pixel value.
+    if nodata_value is not None and nd_count > 0:
+        nd_hab = str(val_to_hab.get(nodata_value, "Unknown"))
+        m = df["hab"].astype(str) == nd_hab
+        df.loc[m, "share"] = ((df.loc[m, "count"] - nd_count) * pixelSizeX * pixelSizeY
+                              / total_area * 100.0)
+
     return df
 
 
